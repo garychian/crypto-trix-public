@@ -7,6 +7,7 @@
  *
  * Inputs : public/data/{holdings,cn-fund,capital,fund-checkins}.json, public/data/snapshots/*.json
  * Outputs: public/data/snapshots/<close-date>-us.json / -cn.json  (today's snapshots, overwritten per date)
+ *          public/data/snapshots/us-index.json                     (complete US dates for the allocation picker)
  *          public/data/summaries.json                              (newest first)
  * Prints : SUMMARIES_CHANGED or SUMMARIES_UP_TO_DATE (sync-site.sh greps for "CHANGED").
  *
@@ -195,6 +196,29 @@ const loadSnaps = (suffix) => {
 const usSnaps = loadSnaps('us');
 const cnSnaps = loadSnaps('cn');
 const latestDate = usSnaps.length ? usSnaps[usSnaps.length - 1].date : null;
+
+function isCompleteUsSnap(s) {
+  if (!s || !s.date || !Array.isArray(s.holdings) || !s.holdings.length) return false;
+  if (s.total_usd == null || s.cash_usd == null) return false;
+  if (!Number.isFinite(Number(s.total_usd)) || !Number.isFinite(Number(s.cash_usd))) return false;
+  return s.holdings.every((h) => {
+    const ticker = String(h && h.ticker ? h.ticker : '').toUpperCase();
+    if (!ticker || ticker === 'SGOV' || ticker === 'IQQ' || ticker === 'TBIL') return false;
+    if (h.mv != null && Number.isFinite(Number(h.mv))) return true;
+    return Number.isFinite(Number(h.price)) && Number.isFinite(Number(h.shares));
+  });
+}
+{
+  const dates = usSnaps.filter(isCompleteUsSnap).map((s) => s.date).sort((a, b) => b.localeCompare(a));
+  const index = {
+    as_of: dates[0] || null,
+    count: dates.length,
+    dates,
+    note: '仅包含有完整美股收盘快照的日期（股票市值 + 现金）。缺失交易日不插值、不编造仓位。SGOV 计为现金，不在持仓内。后续打卡由本脚本自动追加。',
+    source: 'public/data/snapshots/*-us.json',
+  };
+  if (writeIfChanged(path.join(SNAP, 'us-index.json'), index)) changed = true;
+}
 const lastOnOrBefore = (arr, d) => [...arr].reverse().find((s) => s.date <= d) || null;
 const lastBefore = (arr, d) => [...arr].reverse().find((s) => s.date < d) || null;
 

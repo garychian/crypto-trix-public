@@ -16,6 +16,12 @@ import {
 import { initEquityChart } from './equity-chart.js';
 import { renderAllocation } from './allocation-chart.js';
 import { computeYtd, computePeriod, loadCheckins, settledDailyPnl } from './lib/capital.js';
+import {
+  loadUsAllocIndex,
+  loadUsAllocSnapshot,
+  bindAllocDateControl,
+} from './lib/allocation-history.js';
+
 
 
 /** Three "灯塔" waypoints on the path to $2M FI (pinned-tweet framing). */
@@ -59,6 +65,8 @@ let prices = {};
 let volData = { date: null, map: {} };
 // Live ~15-min-delayed IV30 from /api/iv (CBOE). Per-ticker fallback: vol_data.json.
 let liveIV = { map: {}, asOf: null, source: null };
+let allocHistory = null; // date picker; null until index loads
+
 // IVR needs ~1y of IV history (no free source) → only show vol_data.json IVR while fresh.
 const IVR_MAX_AGE_DAYS = 14;
 function volDataAgeDays() {
@@ -367,6 +375,65 @@ function costOf(h) {
   return h.costTotal != null ? h.costTotal : h.cost != null ? h.cost * h.shares : null;
 }
 
+
+const ALLOC_OPTS = { maxNamed: Infinity, twoColFrom: 9 }; // every stock its own slice, no 其他
+
+function latestAllocData() {
+  return {
+    items: holdings
+      .map((h) => ({ label: h.ticker, value: mvOf(h) }))
+      .filter((x) => x.value != null),
+    cash: cashUSD,
+  };
+}
+
+function renderFundAllocation() {
+  const el = document.getElementById('alloc-chart');
+  if (!el) return;
+  if (allocHistory && !allocHistory.isLatest()) return; // keep the historical snapshot in view
+  const asOf = (holdingsMeta && holdingsMeta.as_of) || '';
+  renderAllocation(el, latestAllocData(), {
+    ...ALLOC_OPTS,
+    meta: (n) => (asOf ? '最新 · ' + asOf + ' 收盘 · 持仓 ' + n + ' 只 + 现金' : '持仓 ' + n + ' 只 + 现金'),
+  });
+}
+
+async function showHistoricalAllocation(date) {
+  const el = document.getElementById('alloc-chart');
+  if (!el) return;
+  const data = await loadUsAllocSnapshot(date);
+  if (!data) {
+    // Do not invent an allocation; stay on the last good view.
+    const meta = el.querySelector('[data-alloc-meta]');
+    if (meta) meta.textContent = date + ' 暂无完整快照';
+    return;
+  }
+  renderAllocation(el, { items: data.items, cash: data.cash }, {
+    ...ALLOC_OPTS,
+    meta: (n) => data.date + ' 收盘 · 历史仓位 · 持仓 ' + n + ' 只 + 现金',
+    centerSub: data.date + ' 收盘',
+  });
+}
+
+async function initAllocHistory() {
+  const panel = document.getElementById('alloc-chart');
+  if (!panel) return;
+  try {
+    const index = await loadUsAllocIndex();
+    const latest = (holdingsMeta && holdingsMeta.as_of) || index.as_of;
+    allocHistory = bindAllocDateControl(panel, {
+      dates: index.dates,
+      latest,
+      onSelect: async (date, isLatest) => {
+        if (isLatest) renderFundAllocation();
+        else await showHistoricalAllocation(date);
+      },
+    });
+  } catch (err) {
+    console.warn('allocation history unavailable', err);
+  }
+}
+
 function computeAndRender() {
   if (!holdings.length) return;
 
@@ -467,12 +534,7 @@ function computeAndRender() {
   document.getElementById('d-cash-sub').textContent =
     cashUSD != null ? usd(cashUSD) + ' 现金' : '';
 
-  renderAllocation(document.getElementById('alloc-chart'), {
-    items: holdings
-      .map((h) => ({ label: h.ticker, value: mvOf(h) }))
-      .filter((x) => x.value != null),
-    cash: cashUSD,
-  }, { maxNamed: Infinity, twoColFrom: 9 }); // every stock its own slice, no 其他
+  renderFundAllocation();
 
   // Account-level returns (deposit-aware) — see lib/capital.js
   const setAcct = (id, subId, r, subText, { showDeposit } = {}) => {
@@ -777,6 +839,7 @@ async function boot() {
   prices = await fetchPrices(syms, { hist: true, snapshot });
   await ivP;
   computeAndRender();
+  initAllocHistory();
   await initEquityChart(document.getElementById('equity-chart'), {
     anchorTotal: snapshotTotal ?? data.total_assets_usd,
     deposits: (capital && capital.deposits) || [],

@@ -135,12 +135,10 @@ export function renderAllocation(el, data, opts = {}) {
     }
     el.hidden = false;
     const holdingN = (data.items || []).length;
-
-    el.innerHTML =
-      '<div class="panel-head">' +
-      '<h2 id="alloc-title">' + esc(o.title) + '</h2>' +
-      '<span class="muted">' + esc(o.meta(holdingN)) + '</span>' +
-      '</div>' +
+    const metaText = o.meta(holdingN);
+    const keep = el.querySelector('[data-alloc-keep]');
+    const bodyHost = el.querySelector('[data-alloc-body]');
+    const chartBody =
       '<div class="alloc-body">' +
       '<div class="alloc-donut">' +
       '<svg viewBox="0 0 200 200" role="img" aria-label="持仓与现金占比环形图"></svg>' +
@@ -151,23 +149,38 @@ export function renderAllocation(el, data, opts = {}) {
       '<ul class="alloc-legend' + (slices.length >= o.twoColFrom ? ' cols2' : '') + '" style="--rows:' + Math.ceil(slices.length / 2) + '">' +
       slices
         .map(
-          (s, i) =>
+          (sl, i) =>
             '<li class="alloc-row" data-i="' + i + '" tabindex="0"' +
-            (s.detail ? ' title="' + esc(s.detail) + '"' : '') + '>' +
-            '<span class="al-dot" style="background:' + s.color + '"></span>' +
-            '<span class="al-name">' + esc(s.name) +
-            (s.kind === 'other'
-              ? '<small>' + s.count + ' 只</small>'
-              : s.sub
-                ? '<small>' + esc(s.sub) + '</small>'
+            (sl.detail ? ' title="' + esc(sl.detail) + '"' : '') + '>' +
+            '<span class="al-dot" style="background:' + sl.color + '"></span>' +
+            '<span class="al-name">' + esc(sl.name) +
+            (sl.kind === 'other'
+              ? '<small>' + sl.count + ' 只</small>'
+              : sl.sub
+                ? '<small>' + esc(sl.sub) + '</small>'
                 : '') +
             '</span>' +
-            '<span class="al-val">' + esc(o.fmtLegend(s.value)) + '</span>' +
-            '<span class="al-pct">' + s.pct.toFixed(1) + '%</span>' +
+            '<span class="al-val">' + esc(o.fmtLegend(sl.value)) + '</span>' +
+            '<span class="al-pct">' + sl.pct.toFixed(1) + '%</span>' +
             '</li>'
         )
         .join('') +
       '</ul></div>';
+
+    if (keep && bodyHost) {
+      const titleEl = keep.querySelector('#alloc-title');
+      const metaEl = keep.querySelector('[data-alloc-meta]');
+      if (titleEl) titleEl.textContent = o.title;
+      if (metaEl) metaEl.textContent = metaText;
+      bodyHost.innerHTML = chartBody;
+    } else {
+      el.innerHTML =
+        '<div class="panel-head">' +
+        '<h2 id="alloc-title">' + esc(o.title) + '</h2>' +
+        '<span class="muted">' + esc(metaText) + '</span>' +
+        '</div>' +
+        chartBody;
+    }
 
     const svg = el.querySelector('svg');
     const center = el.querySelector('.alloc-center');
@@ -265,7 +278,9 @@ export function renderAllocation(el, data, opts = {}) {
         setActive(active === i ? -1 : i); // tap toggles on touch devices
       });
     });
-    document.addEventListener('click', () => setActive(-1));
+    if (el._allocDocClick) document.removeEventListener('click', el._allocDocClick);
+    el._allocDocClick = () => setActive(-1);
+    document.addEventListener('click', el._allocDocClick);
 
     showTotal();
 

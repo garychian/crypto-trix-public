@@ -99,7 +99,21 @@
     </section>
 
     <section class="panel alloc-panel" id="alloc-chart" aria-labelledby="alloc-title" hidden>
-      <!-- filled by allocation-chart.js -->
+      <div class="panel-head" data-alloc-keep>
+        <div class="alloc-head-text">
+          <h2 id="alloc-title">仓位分布 Allocation</h2>
+          <span class="muted" data-alloc-meta></span>
+        </div>
+        <div class="alloc-date-ctrl" data-alloc-controls hidden>
+          <button type="button" id="alloc-date-prev" aria-label="上一个收盘日">‹</button>
+          <label class="alloc-date-label">
+            <span class="sr-only">选择收盘日</span>
+            <select id="alloc-date" aria-label="仓位分布收盘日"></select>
+          </label>
+          <button type="button" id="alloc-date-next" aria-label="下一个收盘日">›</button>
+        </div>
+      </div>
+      <div data-alloc-body></div>
     </section>
 
     <section class="panel dividend-panel" id="dividend-card" aria-label="股息收入"></section>
