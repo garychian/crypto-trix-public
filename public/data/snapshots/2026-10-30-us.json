@@ -9,98 +9,112 @@
       "shares": 100,
       "price": 399.81,
       "mv": 39981,
-      "cost_total": 21537.42
+      "cost_total": 21537.42,
+      "cost": 215.37
     },
     {
       "ticker": "QQQ",
       "shares": 15.14,
       "price": 690.49,
       "mv": 10454.02,
-      "cost_total": 9093.31
+      "cost_total": 9093.31,
+      "cost": 600.61
     },
     {
       "ticker": "GOOGL",
       "shares": 31,
       "price": 279.84,
       "mv": 8675.04,
-      "cost_total": 3726.34
+      "cost_total": 3726.34,
+      "cost": 120.2
     },
     {
       "ticker": "VOO",
       "shares": 14,
       "price": 694.81,
       "mv": 9727.34,
-      "cost_total": 7382.91
+      "cost_total": 7382.91,
+      "cost": 527.35
     },
     {
       "ticker": "MSFT",
       "shares": 17,
       "price": 521.91,
       "mv": 8872.47,
-      "cost_total": 6026.45
+      "cost_total": 6026.45,
+      "cost": 354.5
     },
     {
       "ticker": "NVDA",
       "shares": 42,
       "price": 204.64,
       "mv": 8594.88,
-      "cost_total": 5300.63
+      "cost_total": 5300.63,
+      "cost": 126.21
     },
     {
       "ticker": "AMD",
       "shares": 8,
       "price": 504.8,
       "mv": 4038.4,
-      "cost_total": -490.37
+      "cost_total": -490.37,
+      "cost": -61.3
     },
     {
       "ticker": "META",
       "shares": 6,
       "price": 614.99,
       "mv": 3689.94,
-      "cost_total": 484.88
+      "cost_total": 484.88,
+      "cost": 80.81
     },
     {
       "ticker": "AMZN",
       "shares": 17,
       "price": 240.35,
       "mv": 4085.95,
-      "cost_total": 3435.04
+      "cost_total": 3435.04,
+      "cost": 202.06
     },
     {
       "ticker": "BRK.B",
       "shares": 7,
       "price": 542.49,
       "mv": 3797.43,
-      "cost_total": 3549.41
+      "cost_total": 3549.41,
+      "cost": 507.06
     },
     {
       "ticker": "SPCX",
       "shares": 20,
       "price": 134.72,
       "mv": 2694.4,
-      "cost_total": 2736
+      "cost_total": 2736,
+      "cost": 136.8
     },
     {
       "ticker": "PLTR",
       "shares": 15,
       "price": 184.11,
       "mv": 2761.65,
-      "cost_total": 53.8
+      "cost_total": 53.8,
+      "cost": 3.59
     },
     {
       "ticker": "AAPL",
       "shares": 6,
       "price": 344.63,
       "mv": 2067.78,
-      "cost_total": 884.4
+      "cost_total": 884.4,
+      "cost": 147.4
     },
     {
       "ticker": "EUV",
       "shares": 50,
       "price": 20.39,
       "mv": 1019.5,
-      "cost_total": 1302.7
+      "cost_total": 1302.7,
+      "cost": 26.05
     }
   ]
 }

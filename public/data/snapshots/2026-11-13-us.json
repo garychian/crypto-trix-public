@@ -10,6 +10,7 @@
       "price": 390.22,
       "mv": 37851.34,
       "cost_total": 20491.32,
+      "cost": 211.25,
       "display_shares": 97,
       "shares_source": "exact"
     },
@@ -19,6 +20,7 @@
       "price": 679.89,
       "mv": 11904.87,
       "cost_total": 11534.54,
+      "cost": 658.74,
       "display_shares": 17.51,
       "shares_source": "exact"
     },
@@ -28,6 +30,7 @@
       "price": 295.77,
       "mv": 9816.82,
       "cost_total": 4292.98,
+      "cost": 129.34,
       "display_shares": 33,
       "shares_source": "inferred"
     },
@@ -37,6 +40,7 @@
       "price": 693.38,
       "mv": 9859.41,
       "cost_total": 7382.91,
+      "cost": 519.22,
       "display_shares": 14,
       "shares_source": "inferred"
     },
@@ -46,6 +50,7 @@
       "price": 523.88,
       "mv": 7432.93,
       "cost_total": 5491.05,
+      "cost": 387.01,
       "display_shares": 14,
       "shares_source": "inferred"
     },
@@ -55,6 +60,7 @@
       "price": 162.85,
       "mv": 6839.7,
       "cost_total": 5300.63,
+      "cost": 126.21,
       "display_shares": 42,
       "shares_source": "exact"
     },
@@ -64,6 +70,7 @@
       "price": 534.06,
       "mv": 4272.48,
       "cost_total": -490.37,
+      "cost": -61.3,
       "display_shares": 8,
       "shares_source": "exact"
     },
@@ -73,6 +80,7 @@
       "price": 641.69,
       "mv": 3873.01,
       "cost_total": 484.88,
+      "cost": 80.34,
       "display_shares": 6,
       "shares_source": "inferred"
     },
@@ -82,6 +90,7 @@
       "price": 266.66,
       "mv": 4533.22,
       "cost_total": 3435.04,
+      "cost": 202.06,
       "display_shares": 17,
       "shares_source": "exact"
     },
@@ -91,6 +100,7 @@
       "price": 592.94,
       "mv": 4150.58,
       "cost_total": 3549.41,
+      "cost": 507.06,
       "display_shares": 7,
       "shares_source": "exact"
     },
@@ -100,6 +110,7 @@
       "price": 139.11,
       "mv": 4173.3,
       "cost_total": 3969,
+      "cost": 132.3,
       "display_shares": 30,
       "shares_source": "exact"
     },
@@ -109,6 +120,7 @@
       "price": 167.99,
       "mv": 2519.85,
       "cost_total": 53.8,
+      "cost": 3.59,
       "display_shares": 15,
       "shares_source": "exact"
     },
@@ -118,6 +130,7 @@
       "price": 356.27,
       "mv": 2171.47,
       "cost_total": 884.4,
+      "cost": 145.1,
       "display_shares": 6,
       "shares_source": "inferred"
     },
@@ -127,6 +140,7 @@
       "price": 19.21,
       "mv": 960.5,
       "cost_total": 1302.7,
+      "cost": 26.05,
       "display_shares": 50,
       "shares_source": "exact"
     }

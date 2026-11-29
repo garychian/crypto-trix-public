@@ -77,3 +77,113 @@ test('incomplete or cash-equivalent stock rows are rejected rather than shown', 
   );
   assert.equal(snapshotToAllocData({ date: '2026-11-26', cash_usd: 1, total_usd: 1, holdings: [] }), null);
 });
+
+import { unitCostOf, costTotalOf, snapshotToHoldingsView, round2 } from '../src/lib/allocation-history.js';
+
+const holdings = JSON.parse(fs.readFileSync(path.join(root, 'public/data/holdings.json'), 'utf8'));
+
+test('every complete snapshot has reconstructable shares, unit cost, and cost total', () => {
+  const files = fs.readdirSync(snapDir).filter((f) => f.endsWith('-us.json'));
+  for (const f of files) {
+    const s = load(f);
+    const view = snapshotToHoldingsView(s);
+    assert.ok(view, f);
+    assert.equal(view.date, s.date);
+    assert.equal(view.rows.length, s.holdings.length);
+    for (const row of view.rows) {
+      assert.ok(row.ticker && row.ticker !== 'SGOV' && row.ticker !== 'IQQ' && row.ticker !== 'TBIL', f + ' ' + row.ticker);
+      assert.ok(row.shares != null && Number.isFinite(row.shares), f + ' ' + row.ticker + ' shares');
+      assert.ok(row.cost_total != null && Number.isFinite(row.cost_total), f + ' ' + row.ticker + ' cost_total');
+      assert.ok(row.cost != null && Number.isFinite(row.cost), f + ' ' + row.ticker + ' unit cost');
+      assert.equal(row.cost, round2(row.cost_total / row.shares));
+    }
+  }
+});
+
+test('latest 11/27 unit costs and shares still match the official Day 133 ledger', () => {
+  const s = load('2026-11-27-us.json');
+  const view = snapshotToHoldingsView(s);
+  assert.equal(s.total_usd, 142661.14);
+  assert.equal(s.cash_usd, 34685.5);
+  assert.equal(holdings.as_of, '2026-11-27');
+  assert.equal(holdings.day, 133);
+  assert.equal(holdings.total_assets_usd, 142661.14);
+  assert.equal(holdings.cash_usd, 34685.5);
+  const official = Object.fromEntries(holdings.holdings.map((h) => [h.ticker, h]));
+  assert.equal(view.rows.length, holdings.holdings.length);
+  for (const row of view.rows) {
+    const o = official[row.ticker];
+    assert.ok(o, row.ticker);
+    assert.equal(row.shares, o.shares);
+    assert.equal(row.cost_total, o.costTotal);
+    assert.equal(row.cost, o.cost);
+    assert.equal(row.mv, o.mv);
+  }
+  const qqq = view.rows.find((r) => r.ticker === 'QQQ');
+  const nvda = view.rows.find((r) => r.ticker === 'NVDA');
+  assert.equal(qqq.shares, 23.509493);
+  assert.equal(qqq.display_shares, 23.51);
+  assert.equal(qqq.cost, 652.62);
+  assert.equal(qqq.cost_total, 15342.68);
+  assert.equal(nvda.shares, 20);
+  assert.equal(nvda.cost, 151.55);
+  assert.equal(nvda.cost_total, 3031.05);
+  assert.ok(!view.rows.some((r) => r.ticker === 'SGOV' || r.ticker === 'IQQ'));
+});
+
+test('11/20 and 11/23 mid-range trade dates keep booked QQQ-equivalent and NVDA cost basis', () => {
+  const d20 = snapshotToHoldingsView(load('2026-11-20-us.json'));
+  const d23 = snapshotToHoldingsView(load('2026-11-23-us.json'));
+  const q20 = d20.rows.find((r) => r.ticker === 'QQQ');
+  const q23 = d23.rows.find((r) => r.ticker === 'QQQ');
+  const n20 = d20.rows.find((r) => r.ticker === 'NVDA');
+  const n23 = d23.rows.find((r) => r.ticker === 'NVDA');
+  // 11/20: IQQ buy booked as QQQ-equivalent; NVDA trim to 5 shares at existing 126.21 basis
+  assert.equal(q20.shares, 23.84715);
+  assert.equal(q20.display_shares, 23.85);
+  assert.equal(q20.shares_source, 'inferred');
+  assert.equal(q20.cost_total, 15631.82);
+  assert.equal(q20.cost, 655.5);
+  assert.equal(n20.shares, 5);
+  assert.equal(n20.cost, 126.21);
+  assert.equal(n20.cost_total, 631.05);
+  // 11/23: sell 110 IQQ → −3.722256 QQQ-eq at average cost; buy 15 NVDA @ 160
+  assert.equal(q23.shares, 20.124894);
+  assert.equal(q23.cost_total, 13191.88);
+  assert.equal(q23.cost, 655.5);
+  assert.equal(n23.shares, 20);
+  assert.equal(n23.cost, 151.55);
+  assert.equal(n23.cost_total, 3031.05);
+  assert.ok(!d20.rows.some((r) => r.ticker === 'IQQ' || r.ticker === 'SGOV'));
+  assert.ok(!d23.rows.some((r) => r.ticker === 'IQQ' || r.ticker === 'SGOV'));
+});
+
+test('early 2026-09-18 snapshot uses stored shares and cost_total, not close-derived cost', () => {
+  const s = load('2026-09-18-us.json');
+  const view = snapshotToHoldingsView(s);
+  const tsla = view.rows.find((r) => r.ticker === 'TSLA');
+  const qqq = view.rows.find((r) => r.ticker === 'QQQ');
+  const nvda = view.rows.find((r) => r.ticker === 'NVDA');
+  const amd = view.rows.find((r) => r.ticker === 'AMD');
+  assert.equal(tsla.shares, 101);
+  assert.equal(tsla.cost_total, 21911.95);
+  assert.equal(tsla.cost, 216.95);
+  assert.notEqual(tsla.cost, tsla.price);
+  assert.equal(qqq.shares, 15.14);
+  assert.equal(qqq.cost_total, 9090.66);
+  assert.equal(qqq.cost, 600.44);
+  assert.equal(nvda.shares, 36);
+  assert.equal(nvda.cost, 109.23);
+  assert.equal(nvda.cost_total, 3932.28);
+  assert.equal(amd.shares, 10);
+  assert.equal(amd.cost, 74.59);
+  assert.equal(s.cash_usd, 34188.41);
+  assert.equal(s.total_usd, 143528);
+});
+
+test('unit cost is never invented from the close price when cost basis is missing', () => {
+  const cost = unitCostOf({ ticker: 'QQQ', shares: 10, price: 650, mv: 6500 });
+  assert.equal(cost, null);
+  assert.equal(costTotalOf({ ticker: 'QQQ', shares: 10, price: 650, mv: 6500 }), null);
+  assert.equal(unitCostOf({ ticker: 'QQQ', shares: 10, cost_total: 6526.2 }), 652.62);
+});

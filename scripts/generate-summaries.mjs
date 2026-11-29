@@ -154,13 +154,21 @@ if (holdingsJ && holdingsJ.as_of && isWeekday(holdingsJ.as_of) && Array.isArray(
     total_usd: Number(holdingsJ.total_assets_usd),
     cash_usd: Number(holdingsJ.cash_usd),
     holdings: holdingsJ.holdings.map((h) => {
+      const costTotal = h.costTotal != null ? Number(h.costTotal) : null;
+      const unitCost =
+        h.cost != null && Number.isFinite(Number(h.cost))
+          ? Number(h.cost)
+          : costTotal != null && Number(h.shares)
+            ? r2(costTotal / Number(h.shares))
+            : null;
       const row = {
         ticker: h.ticker,
         shares: Number(h.shares),
         price: h.price != null ? Number(h.price) : null,
         mv: h.mv != null ? Number(h.mv) : h.price != null ? r2(Number(h.price) * Number(h.shares)) : null,
-        cost_total: h.costTotal != null ? Number(h.costTotal) : null,
+        cost_total: costTotal,
       };
+      if (unitCost != null && Number.isFinite(unitCost)) row.cost = unitCost;
       if (h.display_shares != null && Number.isFinite(Number(h.display_shares))) {
         row.display_shares = Number(h.display_shares);
       }

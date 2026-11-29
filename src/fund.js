@@ -375,6 +375,172 @@ function costOf(h) {
   return h.costTotal != null ? h.costTotal : h.cost != null ? h.cost * h.shares : null;
 }
 
+function usdCents(v) {
+  if (v == null || !Number.isFinite(v)) return '—';
+  const abs = Math.abs(v).toLocaleString('en-US', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+  return (v < 0 ? '−$' : '$') + abs;
+}
+
+function formatShareCount(shares, displayShares, source) {
+  if (shares == null || !Number.isFinite(shares)) {
+    return { text: '—', title: '该日股数无法从账本还原' };
+  }
+  const shown = displayShares != null && Number.isFinite(displayShares) ? displayShares : shares;
+  const text =
+    Math.abs(shown - Math.round(shown)) < 1e-9 ? String(Math.round(shown)) : String(Number(shown.toFixed(6)));
+  let title =
+    '账本股数 ' +
+    (Math.abs(shares - Math.round(shares)) < 1e-9 ? String(Math.round(shares)) : String(shares));
+  if (source === 'inferred') title += '（由市值 ÷ 当日收盘价倒推）';
+  else if (source === 'exact') title += '（整股，券商实数）';
+  return { text, title };
+}
+
+const LIVE_HOLDINGS_THEAD =
+  '<tr>' +
+  '<th class="l">标的</th>' +
+  '<th title="账本股数；推断股显示约分后的股数，悬停可见精确值">股数</th>' +
+  '<th title="券商摊薄成本（买入单价）">买入单价</th>' +
+  '<th title="买入价值 = 账本 costTotal（股数 × 买入单价）">买入价值</th>' +
+  '<th>现价</th>' +
+  '<th>涨跌</th>' +
+  '<th title="个股本周价格涨跌（不含现金、入金）">周涨跌</th>' +
+  '<th title="个股本月价格涨跌（不含现金、入金）">月涨跌</th>' +
+  '<th title="个股今年价格涨跌（不含现金、入金）">年涨跌</th>' +
+  '<th title="现市值 ÷ 券商摊薄成本 − 1；成本≤0 或超 +1000% 显示 —">较成本</th>' +
+  '<th>IV/HV</th>' +
+  '<th title="现价 ÷ 近四季 GAAP 摊薄 EPS">市盈率</th>' +
+  '<th title="现价 ÷ 未来四季一致预期 EPS">远期PE</th>' +
+  '<th title="市值 ÷ 近四季营收">市销率</th>' +
+  '<th>市值</th>' +
+  '<th class="l">备注</th>' +
+  '</tr>';
+
+const HIST_HOLDINGS_THEAD =
+  '<tr>' +
+  '<th class="l">标的</th>' +
+  '<th title="该收盘日账本股数；推断股显示约分后的股数，悬停可见精确值">股数</th>' +
+  '<th title="该收盘日券商摊薄成本（买入单价），不由收盘价倒推">买入单价</th>' +
+  '<th title="该收盘日买入价值（账本 costTotal）">买入价值</th>' +
+  '<th title="该日官方收盘价">收盘价</th>' +
+  '<th title="该日持仓市值">市值</th>' +
+  '<th title="收盘市值 ÷ 券商摊薄成本 − 1；成本≤0 或超 +1000% 显示 —">较成本</th>' +
+  '</tr>';
+
+function holdingsPanelEls() {
+  const panel = document.querySelector('.holdings-panel');
+  return {
+    panel,
+    title: document.getElementById('holdings-title') || (panel && panel.querySelector('h2')),
+    count: document.getElementById('holdings-count'),
+    meta: document.getElementById('holdings-view-meta'),
+    thead: panel && panel.querySelector('thead'),
+  };
+}
+
+function showLatestHoldingsMode() {
+  const els = holdingsPanelEls();
+  if (els.panel) els.panel.classList.remove('is-historical');
+  if (els.title) els.title.textContent = '持仓 Holdings';
+  if (els.meta) {
+    els.meta.hidden = true;
+    els.meta.textContent = '';
+  }
+  if (els.thead) els.thead.innerHTML = LIVE_HOLDINGS_THEAD;
+}
+
+function showHistoricalHoldingsMode(date, n) {
+  const els = holdingsPanelEls();
+  if (els.panel) els.panel.classList.add('is-historical');
+  if (els.title) els.title.textContent = '持仓 Holdings · 历史';
+  if (els.meta) {
+    els.meta.hidden = false;
+    els.meta.textContent = date + ' 收盘账本（非最新）';
+  }
+  if (els.count) els.count.textContent = n + ' 只';
+  if (els.thead) els.thead.innerHTML = HIST_HOLDINGS_THEAD;
+}
+
+function shareCells(h) {
+  const sh = formatShareCount(h.shares, h.display_shares ?? h.displayShares, h.shares_source ?? h.sharesSource);
+  const unit = h.cost != null && Number.isFinite(Number(h.cost)) ? usdCents(Number(h.cost)) : '—';
+  const total = h.cost_total != null && Number.isFinite(Number(h.cost_total))
+    ? usdCents(Number(h.cost_total))
+    : h.costTotal != null && Number.isFinite(Number(h.costTotal))
+      ? usdCents(Number(h.costTotal))
+      : '—';
+  const unitCls = unit === '—' ? 'muted' : Number(h.cost) < 0 ? 'down' : '';
+  const totRaw = h.cost_total != null ? Number(h.cost_total) : h.costTotal != null ? Number(h.costTotal) : null;
+  const totCls = total === '—' ? 'muted' : totRaw < 0 ? 'down' : '';
+  return (
+    '<td title="' +
+    escapeHTML(sh.title) +
+    '">' +
+    escapeHTML(sh.text) +
+    '</td>' +
+    '<td class="' +
+    unitCls +
+    '" title="券商摊薄成本">' +
+    unit +
+    '</td>' +
+    '<td class="' +
+    totCls +
+    '" title="买入价值 = 股数 × 买入单价（账本 costTotal）">' +
+    total +
+    '</td>'
+  );
+}
+
+function renderHistoricalHoldingsTable(data) {
+  const body = document.getElementById('d-rows');
+  if (!body || !data) return;
+  const rows = (data.holdings || []).slice().sort((a, b) => (b.mv || 0) - (a.mv || 0));
+  showHistoricalHoldingsMode(data.date, rows.length);
+  const total = data.total;
+  body.innerHTML = rows
+    .map((h) => {
+      const weight = total && h.mv != null ? (h.mv / total) * 100 : null;
+      const wBadge =
+        weight != null ? '<span class="w-badge">' + weight.toFixed(1) + '%</span>' : '';
+      const costRet = costRetOf(h.mv, h.cost_total);
+      const priceCell =
+        h.price != null
+          ? '<td>$' +
+            h.price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) +
+            '</td>'
+          : '<td class="muted">—</td>';
+      const mvCell = h.mv != null ? '<td>' + usdCents(h.mv) + '</td>' : '<td class="muted">—</td>';
+      return (
+        '<tr>' +
+        '<td class="l"><div class="t-tick"><span class="sym">' +
+        escapeHTML(h.ticker) +
+        '</span>' +
+        wBadge +
+        '</div></td>' +
+        shareCells(h) +
+        priceCell +
+        mvCell +
+        costCell({ costRet, costPer: h.cost }) +
+        '</tr>'
+      );
+    })
+    .join('');
+  const vn = document.getElementById('vol-note');
+  if (vn) {
+    const cashLine =
+      data.cash != null ? '当日现金 ' + usdCents(data.cash) + '（SGOV 计入现金，不在持仓列表）。' : '';
+    vn.innerHTML =
+      escapeHTML(
+        data.date +
+          ' 收盘持仓：股数、买入单价（券商摊薄成本）与买入价值来自该日官方账本，收盘价与市值为当日官方收盘。不编造缺失字段。'
+      ) +
+      (cashLine ? ' ' + escapeHTML(cashLine) : ' ') +
+      escapeHTML('上方总资产、当日盈亏等卡片仍为最新官方数据。');
+  }
+}
 
 const ALLOC_OPTS = { maxNamed: Infinity, twoColFrom: 9 }; // every stock its own slice, no 其他
 
@@ -413,6 +579,7 @@ async function showHistoricalAllocation(date) {
     meta: (n) => data.date + ' 收盘 · 历史仓位 · 持仓 ' + n + ' 只 + 现金',
     centerSub: data.date + ' 收盘',
   });
+  renderHistoricalHoldingsTable(data);
 }
 
 async function initAllocHistory() {
@@ -425,13 +592,192 @@ async function initAllocHistory() {
       dates: index.dates,
       latest,
       onSelect: async (date, isLatest) => {
-        if (isLatest) renderFundAllocation();
-        else await showHistoricalAllocation(date);
+        if (isLatest) {
+          renderFundAllocation();
+          renderLiveHoldingsRows();
+        } else {
+          await showHistoricalAllocation(date);
+        }
       },
     });
   } catch (err) {
     console.warn('allocation history unavailable', err);
   }
+}
+
+function renderLiveHoldingsRows() {
+  if (!holdings.length) return;
+  showLatestHoldingsMode();
+  const rows = holdings.map((h) => {
+    const p = getP(h);
+    const mv = mvOf(h);
+    const costRow = costOf(h);
+    const v = volData.map[h.ticker] || {};
+    const lv = liveIV.map[h.ticker];
+    const ivrFresh = volDataAgeDays() <= IVR_MAX_AGE_DAYS;
+    return {
+      ticker: h.ticker,
+      weight: h.weight,
+      price: p ? p.price : null,
+      cp: p ? p.changePct || 0 : null,
+      hasPrice: !!p,
+      iv: lv && lv.iv != null ? lv.iv : v.iv != null ? v.iv : null,
+      ivLive: !!(lv && lv.iv != null),
+      ivr: ivrFresh && v.ivr != null ? v.ivr : null,
+      hv: p && p.hv30 != null ? p.hv30 : v.hv != null ? v.hv : null,
+      dailyD:
+        p && mv != null
+          ? (mv * (p.changePct || 0)) / (100 + (p.changePct || 0))
+          : null,
+      costRet: costRetOf(mv, costRow),
+      cost: h.cost != null && Number.isFinite(Number(h.cost)) ? Number(h.cost) : null,
+      costPer: h.cost != null && Number.isFinite(Number(h.cost)) ? Number(h.cost) : null,
+      costTotal: costRow,
+      cost_total: costRow,
+      shares: h.shares,
+      display_shares: h.display_shares,
+      shares_source: h.shares_source,
+      wtd: periodRet(p, 'weeklyRef'),
+      mtd: periodRet(p, 'monthlyRef'),
+      ytd: periodRet(p, 'yearlyRef'),
+      val: valuationOf(h.ticker, p ? p.price : null),
+    };
+  });
+
+  rows.sort((a, b) => (b.weight || 0) - (a.weight || 0));
+  document.getElementById('holdings-count').textContent = rows.length + ' 只';
+
+  document.getElementById('d-rows').innerHTML = rows
+    .map((r) => {
+      const wBadge =
+        r.weight != null
+          ? '<span class="w-badge">' + r.weight.toFixed(1) + '%</span>'
+          : '';
+      if (!r.hasPrice) {
+        return (
+          '<tr>' +
+          '<td class="l"><div class="t-tick"><span class="sym">' +
+          r.ticker +
+          '</span>' +
+          wBadge +
+          '</div></td>' +
+          shareCells(r) +
+          '<td class="muted">—</td>'.repeat(11) +
+          '<td class="note-cell"><span class="tag tag-flat">加载中</span></td>' +
+          '</tr>'
+        );
+      }
+      const cls = r.cp > 0 ? 'up' : r.cp < 0 ? 'down' : 'muted';
+      const note = notes[r.ticker];
+      const tag = autoTag(r.cp);
+      const body = note ? escapeHTML(note) : autoNoteHTML(r);
+      const noteHTML = '<span class="tag ' + tag.cls + '">' + tag.t + '</span>' + body;
+      const vcls =
+        r.iv != null && r.hv != null
+          ? r.iv - r.hv >= 5
+            ? 'up'
+            : r.iv - r.hv <= -5
+              ? 'down'
+              : 'muted'
+          : 'muted';
+      const vtip =
+        'IV30 ' +
+        (r.iv != null ? r.iv.toFixed(1) : '—') +
+        '%' +
+        (r.iv != null ? (r.ivLive ? '（CBOE 延时）' : '（vol_data ' + (volData.date || '') + '）') : '') +
+        ' · HV30 ' +
+        (r.hv != null ? r.hv.toFixed(0) : '—') +
+        '% · IVR ' +
+        (r.ivr != null ? Math.round(r.ivr) + '（' + volData.date + '）' : '—');
+      const vcell =
+        r.iv != null || r.hv != null
+          ? '<td class="' +
+            vcls +
+            '" title="' +
+            vtip +
+            '">' +
+            (r.iv != null ? r.iv.toFixed(0) : '—') +
+            '/' +
+            (r.hv != null ? r.hv.toFixed(0) : '—') +
+            '</td>'
+          : '<td class="muted">—</td>';
+      return (
+        '<tr>' +
+        '<td class="l"><div class="t-tick"><span class="sym">' +
+        r.ticker +
+        '</span>' +
+        wBadge +
+        '</div></td>' +
+        shareCells(r) +
+        '<td>$' +
+        r.price.toLocaleString('en-US', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        }) +
+        '</td>' +
+        '<td class="' +
+        cls +
+        '" style="font-weight:700">' +
+        pctSigned(r.cp) +
+        '</td>' +
+        periodCell(r.wtd) +
+        periodCell(r.mtd) +
+        periodCell(r.ytd) +
+        costCell(r) +
+        vcell +
+        (r.val.index
+          ? ratioCell(r.val.pe, r.val.tips.pe, true) +
+            ratioCell(r.val.fpe, r.val.tips.fpe, true) +
+            ratioCell(r.val.ps, r.val.tips.ps, true) +
+            (r.val.mcap != null
+              ? '<td class="idx-val" title="' + r.val.tips.mcap + '"><span class="idx-tag">' + r.val.index + '</span>' +
+                compactUSD(r.val.mcap) + '</td>'
+              : '<td class="muted">—</td>')
+          : ratioCell(r.val.pe, r.val.etf ? 'ETF 不显示' : r.val.lossTTM ? '近四季亏损' : '') +
+            ratioCell(r.val.fpe, r.val.etf ? 'ETF 不显示' : '') +
+            ratioCell(r.val.ps, r.val.etf ? 'ETF 不显示' : '') +
+            (r.val.mcap != null
+              ? '<td>' + compactUSD(r.val.mcap) + '</td>'
+              : '<td class="muted"' + (r.val.etf ? ' title="ETF 不显示"' : '') + '>—</td>')) +
+        '<td class="note-cell">' +
+        noteHTML +
+        '</td>' +
+        '</tr>'
+      );
+    })
+    .join('');
+
+  const vn = document.getElementById('vol-note');
+  if (vn) {
+    const nLive = rows.filter((r) => r.ivLive).length;
+    const ivPart =
+      nLive > 0
+        ? 'IV=30日隐含波动率（CBOE 延时约15分钟' +
+          (nLive < rows.length ? '，缺失的用 vol_data ' + (volData.date || '') : '') +
+          '）'
+        : 'IV=隐含波动率（实时源暂不可用，用 vol_data ' + (volData.date || '—') + '）';
+    const ivrPart =
+      volDataAgeDays() <= IVR_MAX_AGE_DAYS
+        ? 'IVR 见悬停（vol_data ' + volData.date + '）'
+        : 'IVR 需一年 IV 历史，快照超 ' + IVR_MAX_AGE_DAYS + ' 天已隐藏';
+    const first =
+      ivPart + ' · HV=30日历史波动率（日收盘实算）· ' + ivrPart + ' · 绿=IV比HV高5点以上，权利金偏厚';
+    const valLine = valData.asOf
+      ? '估值：市盈率=现价/近四季GAAP摊薄EPS（SEC），远期PE=现价/未来四季一致预期EPS（Nasdaq/Zacks），市销率=市值/近四季营收；基本面 ' +
+        valData.asOf +
+        ' 更新，随实时价变动；QQQ/VOO 显示所跟踪指数（纳指100/标普500）估值：PE/远期PE 来自 WSJ·Birinyi，P/S 来自 multpl（仅标普500），市值=成分股总市值（slickcharts）；其他 ETF、亏损或无数据显示 —'
+      : '';
+    // keep the period-return explainer (2nd line) that ships in fund.html
+    if (!vn.dataset.line2) {
+      const parts = vn.innerHTML.split(/<br\s*\/?>/i);
+      vn.dataset.line2 = parts.length > 1 ? parts.slice(1).join('<br>') : '';
+    }
+    vn.innerHTML =
+      escapeHTML(first) +
+      (vn.dataset.line2 ? '<br>' + vn.dataset.line2 : '') +
+      (valLine ? '<br>' + escapeHTML(valLine) : '');
+  }
+
 }
 
 function computeAndRender() {
@@ -598,166 +944,8 @@ function computeAndRender() {
   const mtd = computePeriod(checkins, totalAssets, capital, 'month', periodRef);
   setAcct('d-mtd', 'd-mtd-sub', mtd, periodSub(mtd, '月初'), { showDeposit: true });
 
-  const rows = holdings.map((h) => {
-    const p = getP(h);
-    const mv = mvOf(h);
-    const costRow = costOf(h);
-    const v = volData.map[h.ticker] || {};
-    const lv = liveIV.map[h.ticker];
-    const ivrFresh = volDataAgeDays() <= IVR_MAX_AGE_DAYS;
-    return {
-      ticker: h.ticker,
-      weight: h.weight,
-      price: p ? p.price : null,
-      cp: p ? p.changePct || 0 : null,
-      hasPrice: !!p,
-      iv: lv && lv.iv != null ? lv.iv : v.iv != null ? v.iv : null,
-      ivLive: !!(lv && lv.iv != null),
-      ivr: ivrFresh && v.ivr != null ? v.ivr : null,
-      hv: p && p.hv30 != null ? p.hv30 : v.hv != null ? v.hv : null,
-      dailyD:
-        p && mv != null
-          ? (mv * (p.changePct || 0)) / (100 + (p.changePct || 0))
-          : null,
-      costRet: costRetOf(mv, costRow),
-      costPer: h.cost != null && Number.isFinite(Number(h.cost)) ? Number(h.cost) : null,
-      wtd: periodRet(p, 'weeklyRef'),
-      mtd: periodRet(p, 'monthlyRef'),
-      ytd: periodRet(p, 'yearlyRef'),
-      val: valuationOf(h.ticker, p ? p.price : null),
-    };
-  });
-
-  rows.sort((a, b) => (b.weight || 0) - (a.weight || 0));
-  document.getElementById('holdings-count').textContent = rows.length + ' 只';
-
-  document.getElementById('d-rows').innerHTML = rows
-    .map((r) => {
-      const wBadge =
-        r.weight != null
-          ? '<span class="w-badge">' + r.weight.toFixed(1) + '%</span>'
-          : '';
-      if (!r.hasPrice) {
-        return (
-          '<tr>' +
-          '<td class="l"><div class="t-tick"><span class="sym">' +
-          r.ticker +
-          '</span>' +
-          wBadge +
-          '</div></td>' +
-          '<td class="muted">—</td>'.repeat(11) +
-          '<td class="note-cell"><span class="tag tag-flat">加载中</span></td>' +
-          '</tr>'
-        );
-      }
-      const cls = r.cp > 0 ? 'up' : r.cp < 0 ? 'down' : 'muted';
-      const note = notes[r.ticker];
-      const tag = autoTag(r.cp);
-      const body = note ? escapeHTML(note) : autoNoteHTML(r);
-      const noteHTML = '<span class="tag ' + tag.cls + '">' + tag.t + '</span>' + body;
-      const vcls =
-        r.iv != null && r.hv != null
-          ? r.iv - r.hv >= 5
-            ? 'up'
-            : r.iv - r.hv <= -5
-              ? 'down'
-              : 'muted'
-          : 'muted';
-      const vtip =
-        'IV30 ' +
-        (r.iv != null ? r.iv.toFixed(1) : '—') +
-        '%' +
-        (r.iv != null ? (r.ivLive ? '（CBOE 延时）' : '（vol_data ' + (volData.date || '') + '）') : '') +
-        ' · HV30 ' +
-        (r.hv != null ? r.hv.toFixed(0) : '—') +
-        '% · IVR ' +
-        (r.ivr != null ? Math.round(r.ivr) + '（' + volData.date + '）' : '—');
-      const vcell =
-        r.iv != null || r.hv != null
-          ? '<td class="' +
-            vcls +
-            '" title="' +
-            vtip +
-            '">' +
-            (r.iv != null ? r.iv.toFixed(0) : '—') +
-            '/' +
-            (r.hv != null ? r.hv.toFixed(0) : '—') +
-            '</td>'
-          : '<td class="muted">—</td>';
-      return (
-        '<tr>' +
-        '<td class="l"><div class="t-tick"><span class="sym">' +
-        r.ticker +
-        '</span>' +
-        wBadge +
-        '</div></td>' +
-        '<td>$' +
-        r.price.toLocaleString('en-US', {
-          minimumFractionDigits: 2,
-          maximumFractionDigits: 2,
-        }) +
-        '</td>' +
-        '<td class="' +
-        cls +
-        '" style="font-weight:700">' +
-        pctSigned(r.cp) +
-        '</td>' +
-        periodCell(r.wtd) +
-        periodCell(r.mtd) +
-        periodCell(r.ytd) +
-        costCell(r) +
-        vcell +
-        (r.val.index
-          ? ratioCell(r.val.pe, r.val.tips.pe, true) +
-            ratioCell(r.val.fpe, r.val.tips.fpe, true) +
-            ratioCell(r.val.ps, r.val.tips.ps, true) +
-            (r.val.mcap != null
-              ? '<td class="idx-val" title="' + r.val.tips.mcap + '"><span class="idx-tag">' + r.val.index + '</span>' +
-                compactUSD(r.val.mcap) + '</td>'
-              : '<td class="muted">—</td>')
-          : ratioCell(r.val.pe, r.val.etf ? 'ETF 不显示' : r.val.lossTTM ? '近四季亏损' : '') +
-            ratioCell(r.val.fpe, r.val.etf ? 'ETF 不显示' : '') +
-            ratioCell(r.val.ps, r.val.etf ? 'ETF 不显示' : '') +
-            (r.val.mcap != null
-              ? '<td>' + compactUSD(r.val.mcap) + '</td>'
-              : '<td class="muted"' + (r.val.etf ? ' title="ETF 不显示"' : '') + '>—</td>')) +
-        '<td class="note-cell">' +
-        noteHTML +
-        '</td>' +
-        '</tr>'
-      );
-    })
-    .join('');
-
-  const vn = document.getElementById('vol-note');
-  if (vn) {
-    const nLive = rows.filter((r) => r.ivLive).length;
-    const ivPart =
-      nLive > 0
-        ? 'IV=30日隐含波动率（CBOE 延时约15分钟' +
-          (nLive < rows.length ? '，缺失的用 vol_data ' + (volData.date || '') : '') +
-          '）'
-        : 'IV=隐含波动率（实时源暂不可用，用 vol_data ' + (volData.date || '—') + '）';
-    const ivrPart =
-      volDataAgeDays() <= IVR_MAX_AGE_DAYS
-        ? 'IVR 见悬停（vol_data ' + volData.date + '）'
-        : 'IVR 需一年 IV 历史，快照超 ' + IVR_MAX_AGE_DAYS + ' 天已隐藏';
-    const first =
-      ivPart + ' · HV=30日历史波动率（日收盘实算）· ' + ivrPart + ' · 绿=IV比HV高5点以上，权利金偏厚';
-    const valLine = valData.asOf
-      ? '估值：市盈率=现价/近四季GAAP摊薄EPS（SEC），远期PE=现价/未来四季一致预期EPS（Nasdaq/Zacks），市销率=市值/近四季营收；基本面 ' +
-        valData.asOf +
-        ' 更新，随实时价变动；QQQ/VOO 显示所跟踪指数（纳指100/标普500）估值：PE/远期PE 来自 WSJ·Birinyi，P/S 来自 multpl（仅标普500），市值=成分股总市值（slickcharts）；其他 ETF、亏损或无数据显示 —'
-      : '';
-    // keep the period-return explainer (2nd line) that ships in fund.html
-    if (!vn.dataset.line2) {
-      const parts = vn.innerHTML.split(/<br\s*\/?>/i);
-      vn.dataset.line2 = parts.length > 1 ? parts.slice(1).join('<br>') : '';
-    }
-    vn.innerHTML =
-      escapeHTML(first) +
-      (vn.dataset.line2 ? '<br>' + vn.dataset.line2 : '') +
-      (valLine ? '<br>' + escapeHTML(valLine) : '');
+  if (!allocHistory || allocHistory.isLatest()) {
+    renderLiveHoldingsRows();
   }
 
   const holdBadge = holdingsSourceBadge(holdingsMeta);
@@ -855,8 +1043,13 @@ async function boot() {
     'holdings',
     {
       // export at a fixed desktop width so every column fits (no horizontal scroll in the PNG)
-      title: '持仓 Holdings',
-      sub: () => (document.getElementById('holdings-count') || {}).textContent || '',
+      title: () => (document.getElementById('holdings-title') || {}).textContent || '持仓 Holdings',
+      sub: () => {
+        const count = (document.getElementById('holdings-count') || {}).textContent || '';
+        const meta = document.getElementById('holdings-view-meta');
+        const hist = meta && !meta.hidden && meta.textContent ? meta.textContent : '';
+        return hist ? hist + ' · ' + count : count;
+      },
       exportWidth: 1200,
       maxExportWidth: 1600,
       exportClass: 'snap-export-holdings',

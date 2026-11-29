@@ -1,9 +1,17 @@
 /**
- * Historical 仓位分布 for the US fund page.
+ * Historical 仓位分布 + per-stock cost basis for the US fund page.
  * Only dates with a complete official close snapshot are selectable.
  * Missing sessions are omitted, never interpolated.
+ *
+ * Unit cost (买入单价) uses the site's booked convention: broker diluted
+ * average cost, cost = round(cost_total / shares, 2). Never derived from
+ * the close price. SGOV / IQQ / TBIL never appear as holdings rows.
  */
 const INDEX_URL = '/data/snapshots/us-index.json';
+
+export function round2(n) {
+  return Math.round(Number(n) * 100) / 100;
+}
 
 export function isCompleteUsSnapshot(s) {
   if (!s || !s.date || !Array.isArray(s.holdings) || !s.holdings.length) return false;
@@ -15,6 +23,30 @@ export function isCompleteUsSnapshot(s) {
     if (h.mv != null && Number.isFinite(Number(h.mv))) return true;
     return Number.isFinite(Number(h.price)) && Number.isFinite(Number(h.shares));
   });
+}
+
+export function costTotalOf(h) {
+  if (!h) return null;
+  if (h.cost_total != null && Number.isFinite(Number(h.cost_total))) return Number(h.cost_total);
+  if (h.costTotal != null && Number.isFinite(Number(h.costTotal))) return Number(h.costTotal);
+  const shares = Number(h.shares);
+  const unit = h.cost != null ? Number(h.cost) : null;
+  if (Number.isFinite(shares) && Number.isFinite(unit)) return round2(shares * unit);
+  return null;
+}
+
+/**
+ * Average cost per share (买入单价). Prefer a stored `cost` field when present
+ * and finite; otherwise derive from booked cost total / shares. Returns null
+ * rather than inventing a cost from the close price.
+ */
+export function unitCostOf(h) {
+  if (!h) return null;
+  if (h.cost != null && Number.isFinite(Number(h.cost))) return Number(h.cost);
+  const shares = Number(h.shares);
+  const total = costTotalOf(h);
+  if (!Number.isFinite(shares) || shares === 0 || !Number.isFinite(total)) return null;
+  return round2(total / shares);
 }
 
 export function snapshotToAllocData(s) {
@@ -31,6 +63,43 @@ export function snapshotToAllocData(s) {
     items,
     cash: Number(s.cash_usd),
     total: Number(s.total_usd),
+  };
+}
+
+/** Per-stock shares / unit cost / cost total for a complete US close snapshot. */
+export function snapshotToHoldingsView(s) {
+  if (!isCompleteUsSnapshot(s)) return null;
+  const rows = s.holdings.map((h) => {
+    const ticker = String(h.ticker).toUpperCase();
+    const shares = Number(h.shares);
+    const price = h.price != null && Number.isFinite(Number(h.price)) ? Number(h.price) : null;
+    const mv =
+      h.mv != null && Number.isFinite(Number(h.mv))
+        ? Number(h.mv)
+        : price != null && Number.isFinite(shares)
+          ? round2(price * shares)
+          : null;
+    const cost_total = costTotalOf(h);
+    const cost = unitCostOf(h);
+    const display_shares =
+      h.display_shares != null && Number.isFinite(Number(h.display_shares)) ? Number(h.display_shares) : null;
+    const shares_source = h.shares_source === 'exact' || h.shares_source === 'inferred' ? h.shares_source : null;
+    return {
+      ticker,
+      shares: Number.isFinite(shares) ? shares : null,
+      display_shares,
+      shares_source,
+      cost,
+      cost_total,
+      price,
+      mv,
+    };
+  });
+  return {
+    date: s.date,
+    cash: Number(s.cash_usd),
+    total: Number(s.total_usd),
+    rows,
   };
 }
 
@@ -56,12 +125,16 @@ export async function loadUsAllocSnapshot(date) {
   if (!res.ok) return null;
   const j = await res.json();
   if (!j || j.date !== date) return null;
-  return snapshotToAllocData(j);
+  const alloc = snapshotToAllocData(j);
+  if (!alloc) return null;
+  const view = snapshotToHoldingsView(j);
+  return { ...alloc, holdings: view ? view.rows : [] };
 }
 
 /**
  * Bind the date <select> + prev/next on the fund allocation panel.
- * Viewing a past date only updates the donut, never official holdings state.
+ * Viewing a past date updates the donut and the holdings breakdown for that
+ * close; it never writes official holdings state.
  * @returns {{selectDate:(d:string)=>Promise<void>, isLatest:()=>boolean}|null}
  */
 export function bindAllocDateControl(panel, opts) {
