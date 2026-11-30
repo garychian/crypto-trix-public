@@ -7,17 +7,73 @@
  * html-to-image is loaded lazily on first click (not part of the page-load bundle).
  * The card is cloned into an off-screen stage with its scroll boxes expanded (full rows + columns,
  * independent of scroll position / viewport), rendered at pixelRatio ≤2 (capped for iOS canvas limits),
- * then framed on a canvas: header (logo, title, Asia/Shanghai time), card, footer (@CryptoTrix1 · #NFA).
+ * then framed on a fixed 16:9 X-post canvas (3200×1800 = 2× 1600×900): header (logo, title, Asia/Shanghai time), card fitted without cropping, footer (@CryptoTrix1 · #NFA).
  * Delivery: desktop → download; mobile → navigator.share({files}) when supported, else a full-screen
  * preview (long-press to save) with share/download/close.
  */
 
 const BG = '#0B0D10';
 const GOLD = '#F0B90B';
-const PR = 2; // pixel ratio
-const FOOT = 54; // css px footer strip
-const MIN_W = 400; // css px; narrow cards are centred so the footer always fits
 const FONT = 'Inter, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif';
+
+/**
+ * Single-image X post frame. 16:9 is the widely recommended in-timeline ratio
+ * (1200×675 or 1600×900). Official X help (checked by independent 2026 write-ups
+ * against "How to post images or GIFs") says a single image between 2:1 and 3:4
+ * displays without cropping; 16:9 sits inside that range. Output is 2× 1600×900
+ * so the PNG stays sharp on high-density screens and still under the 5 MB photo cap.
+ */
+export const X_POST_EXPORT = {
+  cssWidth: 1600,
+  cssHeight: 900,
+  pixelRatio: 2,
+  width: 3200,
+  height: 1800,
+  aspect: '16:9',
+  padX: 36,
+  headerH: 72,
+  footerH: 48,
+  footerGap: 14,
+};
+
+export function xPostContentBox() {
+  const { cssWidth, cssHeight, padX, headerH, footerH, footerGap } = X_POST_EXPORT;
+  return {
+    x: padX,
+    y: headerH,
+    width: cssWidth - padX * 2,
+    height: cssHeight - headerH - footerGap - footerH,
+  };
+}
+
+export function exportPixelSize() {
+  const x = X_POST_EXPORT;
+  return {
+    width: x.width,
+    height: x.height,
+    aspect: x.aspect,
+    cssWidth: x.cssWidth,
+    cssHeight: x.cssHeight,
+    pixelRatio: x.pixelRatio,
+  };
+}
+
+/** Place a source card inside the 16:9 content box. Never crops; never upscales. */
+export function fitContentInFrame(srcW, srcH, box = xPostContentBox()) {
+  if (!(srcW > 0) || !(srcH > 0)) {
+    return { scale: 1, width: 0, height: 0, x: box.x, y: box.y };
+  }
+  const scale = Math.min(box.width / srcW, box.height / srcH, 1);
+  const width = srcW * scale;
+  const height = srcH * scale;
+  return {
+    scale,
+    width,
+    height,
+    x: box.x + (box.width - width) / 2,
+    y: box.y + (box.height - height) / 2,
+  };
+}
 
 const CAMERA_SVG =
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
@@ -129,7 +185,6 @@ async function inlineGoogleFonts() {
 
 const MAX_PIXELS = 16_000_000; // iOS Safari canvas area cap is 16,777,216 px — stay under it
 const MAX_SIDE = 16384;
-const HEAD = 84; // css px header band (logo, title, time)
 
 /**
  * Off-screen export copy of the card: scroll boxes expanded (overflow/max-height removed), sticky cells
@@ -218,16 +273,16 @@ function pageLabel() {
   return t.textContent.trim();
 }
 
-function frameSize(cssW, cssH) {
-  const padX = cssW >= 700 ? 36 : 24;
-  const W = Math.max(cssW + padX * 2, MIN_W);
-  const H = HEAD + cssH + 22 + FOOT;
-  return { W, H, padX };
+function frameSize() {
+  const x = X_POST_EXPORT;
+  const box = xPostContentBox();
+  return { W: x.cssWidth, H: x.cssHeight, padX: x.padX, box };
 }
 
 function pickRatio(W, H) {
-  let pr = Math.min(PR, Math.sqrt(MAX_PIXELS / (W * H)), MAX_SIDE / W, MAX_SIDE / H);
-  return Math.max(0.5, Math.floor(pr * 100) / 100);
+  const pr = X_POST_EXPORT.pixelRatio;
+  let capped = Math.min(pr, Math.sqrt(MAX_PIXELS / (W * H)), MAX_SIDE / W, MAX_SIDE / H);
+  return Math.max(0.5, Math.floor(capped * 100) / 100);
 }
 
 function fitText(g, text, maxW) {
@@ -238,10 +293,12 @@ function fitText(g, text, maxW) {
 }
 
 async function compose(card, cssW, cssH, pr, meta) {
-  const { W, H, padX } = frameSize(cssW, cssH);
+  const { W, H, padX } = frameSize();
+  const fit = fitContentInFrame(cssW, cssH);
   const c = document.createElement('canvas');
-  c.width = Math.round(W * pr);
-  c.height = Math.round(H * pr);
+  // Standard output is 3200×1800 (2× 1600×900). If pixelRatio is ever capped, scale with pr.
+  c.width = Math.round((X_POST_EXPORT.width / X_POST_EXPORT.pixelRatio) * pr);
+  c.height = Math.round((X_POST_EXPORT.height / X_POST_EXPORT.pixelRatio) * pr);
   const g = c.getContext('2d');
   g.scale(pr, pr);
 
@@ -272,11 +329,11 @@ async function compose(card, cssW, cssH, pr, meta) {
   // header: logo · title / brand line · capture time (Asia/Shanghai)
   const p = shanghaiParts();
   const logo = await loadImage('/favicon.svg');
-  const ly = 22;
-  if (logo) g.drawImage(logo, padX, ly, 40, 40);
+  const ly = 16;
+  if (logo) g.drawImage(logo, padX, ly, 36, 36);
   else {
     g.fillStyle = GOLD;
-    rrect(g, padX, ly, 40, 40, 10);
+    rrect(g, padX, ly, 36, 36, 9);
     g.fill();
   }
   g.textBaseline = 'alphabetic';
@@ -290,39 +347,41 @@ async function compose(card, cssW, cssH, pr, meta) {
   g.fillText('Asia/Shanghai · UTC+8', W - padX, ly + 36);
   const rightW = Math.max(g.measureText('Asia/Shanghai · UTC+8').width, 130) + 20;
 
-  const tx = padX + 54;
+  const tx = padX + 50;
   const maxTitle = W - padX - rightW - tx;
   g.textAlign = 'left';
   g.fillStyle = '#F2F4F7';
   g.font = `800 21px ${FONT}`;
   const brandOnly = meta.title === 'CryptoTrix';
-  g.fillText(fitText(g, meta.title, maxTitle), tx, ly + 19);
+  g.fillText(fitText(g, meta.title, maxTitle), tx, ly + 17);
   g.font = `600 12.5px ${FONT}`;
   let sx = tx;
   g.fillStyle = GOLD;
   const brand = brandOnly ? '@CryptoTrix1' : 'CryptoTrix';
-  g.fillText(brand, sx, ly + 38);
+  g.fillText(brand, sx, ly + 35);
   sx += g.measureText(brand).width;
   if (meta.sub) {
     g.fillStyle = '#9AA4B2';
-    g.fillText(fitText(g, '  ·  ' + meta.sub, maxTitle - (sx - tx)), sx, ly + 38);
+    g.fillText(fitText(g, '  ·  ' + meta.sub, maxTitle - (sx - tx)), sx, ly + 35);
   }
 
-  // card with a soft drop shadow
-  const x = Math.round((W - cssW) / 2);
-  const y = HEAD;
+  // card fitted into the 16:9 content box (contain, no crop, no upscale)
+  const x = fit.x;
+  const y = fit.y;
+  const dw = fit.width;
+  const dh = fit.height;
   g.save();
   g.shadowColor = 'rgba(0,0,0,0.45)';
   g.shadowBlur = 28;
   g.shadowOffsetY = 10;
   g.fillStyle = 'rgba(18,21,27,0.01)';
-  rrect(g, x + 2, y + 2, cssW - 4, cssH - 4, 16);
+  rrect(g, x + 2, y + 2, Math.max(0, dw - 4), Math.max(0, dh - 4), 16);
   g.fill();
   g.restore();
-  g.drawImage(card, x, y, cssW, cssH);
+  if (dw > 0 && dh > 0) g.drawImage(card, x, y, dw, dh);
 
-  // footer watermark
-  const fy = y + cssH + 22;
+  // footer watermark — pinned to the bottom of the 16:9 frame, not the card
+  const fy = H - X_POST_EXPORT.footerH;
   const line = g.createLinearGradient(padX, 0, W - padX, 0);
   line.addColorStop(0, 'rgba(240,185,11,0.45)');
   line.addColorStop(1, 'rgba(240,185,11,0.05)');
@@ -458,6 +517,39 @@ function metaFor(el, opts) {
   return { title, sub: [page, sub].filter(Boolean).join(' · ') };
 }
 
+function splitExportTable(clone, cols) {
+  const table = clone.querySelector('table.data') || clone.querySelector('table');
+  if (!table || !table.tHead || !table.tBodies[0]) return false;
+  const rows = [...table.tBodies[0].rows];
+  if (rows.length < 8 || cols < 2) return false;
+  const wrap = document.createElement('div');
+  wrap.className = 'snap-export-split';
+  const chunk = Math.ceil(rows.length / cols);
+  for (let i = 0; i < cols; i++) {
+    const part = table.cloneNode(false);
+    part.appendChild(table.tHead.cloneNode(true));
+    const tb = document.createElement('tbody');
+    rows.slice(i * chunk, (i + 1) * chunk).forEach((r) => tb.appendChild(r));
+    part.appendChild(tb);
+    const cell = document.createElement('div');
+    cell.appendChild(part);
+    wrap.appendChild(cell);
+  }
+  table.replaceWith(wrap);
+  return true;
+}
+
+/**
+ * If the holdings card is still taller than the 16:9 content box after compact CSS,
+ * split the rows into two side-by-side tables so tickers / shares / costs stay readable.
+ */
+function maybeFitHoldingsTable(clone) {
+  if (!clone || !clone.classList.contains('snap-export-holdings')) return;
+  const maxH = xPostContentBox().height;
+  if (clone.getBoundingClientRect().height <= maxH + 8) return;
+  splitExportTable(clone, 2);
+}
+
 /**
  * @param {Element} el
  * @param {string} name   file-name slug
@@ -475,10 +567,11 @@ export async function snapshotElement(el, name = 'card', opts = {}) {
     const meta = metaFor(el, opts);
     const built = buildExportClone(el, opts);
     stage = built.stage;
+    maybeFitHoldingsTable(built.clone);
     const rect = built.clone.getBoundingClientRect();
     const cssW = Math.ceil(rect.width);
     const cssH = Math.ceil(rect.height);
-    const { W, H } = frameSize(cssW, cssH);
+    const { W, H } = frameSize();
     const pr = pickRatio(W, H);
     const raw = await render(built.clone, pr);
     const { canvas, stamp } = await compose(raw, cssW, cssH, pr, meta);

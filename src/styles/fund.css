@@ -824,21 +824,22 @@ table.data td.idx-val { color: #AEB6C4; white-space: nowrap; }
    Desktop-style layout regardless of the capturing device's viewport (overrides the ≤760px rules),
    no frozen cells, zebra rows, gold header rule. The on-page table is unaffected. */
 .snap-export-holdings {
-  padding: 4px 4px 10px !important;
+  padding: 6px 8px 8px !important;
   border-color: rgba(240, 185, 11, 0.16) !important;
   background: linear-gradient(180deg, #151921 0%, #12151B 60%) !important;
 }
 .snap-export-holdings > .panel-head { display: none !important; }
+.snap-export-holdings .vol-note { display: none !important; }
 .snap-export-holdings table.data thead th {
-  padding: 14px 13px 12px;
+  padding: 8px 9px 7px;
   font-size: 10.5px;
   color: #B9A46A;
   background: transparent !important;
   box-shadow: inset 0 -1px 0 rgba(240, 185, 11, 0.32) !important;
 }
 .snap-export-holdings table.data tbody td {
-  padding: 12px 13px;
-  font-size: 14px;
+  padding: 7px 9px;
+  font-size: 13px;
   background: transparent !important;
   box-shadow: none !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
@@ -846,25 +847,52 @@ table.data td.idx-val { color: #AEB6C4; white-space: nowrap; }
 .snap-export-holdings table.data tbody tr:nth-child(even) td { background: rgba(255, 255, 255, 0.028) !important; }
 .snap-export-holdings table.sticky-first th:first-child,
 .snap-export-holdings table.sticky-first td:first-child {
-  padding-left: 18px;
-  padding-right: 10px;
+  padding-left: 14px;
+  padding-right: 8px;
   width: auto;
   white-space: nowrap;
 }
 .snap-export-holdings table.sticky-first .t-tick { flex-direction: row; align-items: baseline; gap: 4px; }
 .snap-export-holdings table.sticky-first .w-badge { margin-left: 6px; font-size: 11px; }
-/* notes on one line (equal row heights); if that would make the image wider than maxExportWidth,
-   snapshot.js adds .snap-export-wrap and they wrap inside a capped column instead */
+/* Live table: drop secondary / live-only columns so the 14-row book fits a 16:9
+   X frame at full type size. Kept: 标的, 股数, 买入单价, 买入价值, 现价, 涨跌, 周涨跌, 较成本.
+   Historical exports already use a short column set and are left as-is.
+   The on-page table is unaffected. */
+.snap-export-holdings:not(.is-historical) table.data th:nth-child(8),
+.snap-export-holdings:not(.is-historical) table.data td:nth-child(8),
+.snap-export-holdings:not(.is-historical) table.data th:nth-child(9),
+.snap-export-holdings:not(.is-historical) table.data td:nth-child(9),
+.snap-export-holdings:not(.is-historical) table.data th:nth-child(11),
+.snap-export-holdings:not(.is-historical) table.data td:nth-child(11),
+.snap-export-holdings:not(.is-historical) table.data th:nth-child(12),
+.snap-export-holdings:not(.is-historical) table.data td:nth-child(12),
+.snap-export-holdings:not(.is-historical) table.data th:nth-child(13),
+.snap-export-holdings:not(.is-historical) table.data td:nth-child(13),
+.snap-export-holdings:not(.is-historical) table.data th:nth-child(14),
+.snap-export-holdings:not(.is-historical) table.data td:nth-child(14),
+.snap-export-holdings:not(.is-historical) table.data th:nth-child(15),
+.snap-export-holdings:not(.is-historical) table.data td:nth-child(15),
+.snap-export-holdings:not(.is-historical) table.data th:nth-child(16),
+.snap-export-holdings:not(.is-historical) table.data td:nth-child(16) {
+  display: none !important;
+}
 .snap-export-holdings table.data td.note-cell {
   min-width: 0;
-  padding-right: 18px;
-  font-size: 12.5px;
-  line-height: 1.45;
+  padding-right: 14px;
+  font-size: 12px;
+  line-height: 1.4;
   white-space: nowrap;
 }
 .snap-export-holdings.snap-export-wrap table.data td.note-cell {
-  min-width: 260px;
-  max-width: 380px;
+  min-width: 200px;
+  max-width: 280px;
   white-space: normal;
 }
-.snap-export-holdings .vol-note { padding-left: 16px; padding-right: 16px; }
+.snap-export-split {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 2px 4px 6px;
+}
+.snap-export-split > div { flex: 1 1 0; min-width: 0; }
+.snap-export-split table { width: 100%; }

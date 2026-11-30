@@ -1,5 +1,5 @@
 import './nav.js';
-import { attachSnapshotButton } from './lib/snapshot.js';
+import { attachSnapshotButton, xPostContentBox } from './lib/snapshot.js';
 import { renderDividendCard } from './dividends.js';
 import { DEMO_NOTES } from './data/demo.js';
 import { loadHoldingsData, holdingsSourceBadge, markToMarketTotal } from './lib/holdings.js';
@@ -1050,8 +1050,8 @@ async function boot() {
         const hist = meta && !meta.hidden && meta.textContent ? meta.textContent : '';
         return hist ? hist + ' · ' + count : count;
       },
-      exportWidth: 1200,
-      maxExportWidth: 1600,
+      exportWidth: xPostContentBox().width,
+      maxExportWidth: xPostContentBox().width,
       exportClass: 'snap-export-holdings',
     },
   ],
