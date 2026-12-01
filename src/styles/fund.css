@@ -831,15 +831,15 @@ table.data td.idx-val { color: #AEB6C4; white-space: nowrap; }
 .snap-export-holdings > .panel-head { display: none !important; }
 .snap-export-holdings .vol-note { display: none !important; }
 .snap-export-holdings table.data thead th {
-  padding: 8px 9px 7px;
-  font-size: 10.5px;
+  padding: 10px 14px 9px;
+  font-size: 11px;
   color: #B9A46A;
   background: transparent !important;
   box-shadow: inset 0 -1px 0 rgba(240, 185, 11, 0.32) !important;
 }
 .snap-export-holdings table.data tbody td {
-  padding: 7px 9px;
-  font-size: 13px;
+  padding: 9px 14px;
+  font-size: 14px;
   background: transparent !important;
   box-shadow: none !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
@@ -854,26 +854,22 @@ table.data td.idx-val { color: #AEB6C4; white-space: nowrap; }
 }
 .snap-export-holdings table.sticky-first .t-tick { flex-direction: row; align-items: baseline; gap: 4px; }
 .snap-export-holdings table.sticky-first .w-badge { margin-left: 6px; font-size: 11px; }
-/* Live table: drop secondary / live-only columns so the 14-row book fits a 16:9
-   X frame at full type size. Kept: 标的, 股数, 买入单价, 买入价值, 现价, 涨跌, 周涨跌, 较成本.
-   Historical exports already use a short column set and are left as-is.
-   The on-page table is unaffected. */
+/* Live export: after dropping 股数 / 买入单价 / 买入价值 from the on-page table,
+   keep 标的, 现价, 涨跌, 周涨跌, 月涨跌, 年涨跌, 较成本 and hide the rest so the
+   16:9 frame stays readable and not sparse. Historical exports already use a
+   short column set (标的, 收盘价, 市值, 较成本). The on-page table is unaffected. */
 .snap-export-holdings:not(.is-historical) table.data th:nth-child(8),
 .snap-export-holdings:not(.is-historical) table.data td:nth-child(8),
 .snap-export-holdings:not(.is-historical) table.data th:nth-child(9),
 .snap-export-holdings:not(.is-historical) table.data td:nth-child(9),
+.snap-export-holdings:not(.is-historical) table.data th:nth-child(10),
+.snap-export-holdings:not(.is-historical) table.data td:nth-child(10),
 .snap-export-holdings:not(.is-historical) table.data th:nth-child(11),
 .snap-export-holdings:not(.is-historical) table.data td:nth-child(11),
 .snap-export-holdings:not(.is-historical) table.data th:nth-child(12),
 .snap-export-holdings:not(.is-historical) table.data td:nth-child(12),
 .snap-export-holdings:not(.is-historical) table.data th:nth-child(13),
-.snap-export-holdings:not(.is-historical) table.data td:nth-child(13),
-.snap-export-holdings:not(.is-historical) table.data th:nth-child(14),
-.snap-export-holdings:not(.is-historical) table.data td:nth-child(14),
-.snap-export-holdings:not(.is-historical) table.data th:nth-child(15),
-.snap-export-holdings:not(.is-historical) table.data td:nth-child(15),
-.snap-export-holdings:not(.is-historical) table.data th:nth-child(16),
-.snap-export-holdings:not(.is-historical) table.data td:nth-child(16) {
+.snap-export-holdings:not(.is-historical) table.data td:nth-child(13) {
   display: none !important;
 }
 .snap-export-holdings table.data td.note-cell {

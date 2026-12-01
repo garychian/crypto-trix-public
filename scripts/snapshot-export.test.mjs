@@ -1,11 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import {
   X_POST_EXPORT,
   exportPixelSize,
   fitContentInFrame,
   xPostContentBox,
 } from '../src/lib/snapshot.js';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const HIDDEN_HOLDINGS_COLS = ['股数', '买入单价', '买入价值'];
 
 test('every snap export uses the chosen X 16:9 pixel size (2× 1600×900)', () => {
   const s = exportPixelSize();
@@ -69,4 +75,40 @@ test('short narrow cards stay at native size and are centred in the frame', () =
   assert.equal(fit.height, 240);
   assert.ok(Math.abs(fit.x - (box.x + (box.width - 800) / 2)) < 0.51);
   assert.ok(Math.abs(fit.y - (box.y + (box.height - 240) / 2)) < 0.51);
+});
+
+test('page holdings tables and the X export omit 股数, 买入单价, and 买入价值', () => {
+  const html = fs.readFileSync(path.join(root, 'fund.html'), 'utf8');
+  const start = html.indexOf('id="holdings-scroll"');
+  const end = html.indexOf('</thead>', start);
+  assert.ok(start >= 0 && end > start, 'holdings thead should exist');
+  const thead = html.slice(start, end);
+  for (const col of HIDDEN_HOLDINGS_COLS) {
+    assert.equal(thead.includes('>' + col + '<'), false, 'fund.html thead should not show ' + col);
+  }
+
+  const js = fs.readFileSync(path.join(root, 'src/fund.js'), 'utf8');
+  const live = js.slice(js.indexOf('const LIVE_HOLDINGS_THEAD'), js.indexOf('const HIST_HOLDINGS_THEAD'));
+  const hist = js.slice(js.indexOf('const HIST_HOLDINGS_THEAD'), js.indexOf('function holdingsPanelEls'));
+  assert.ok(live.includes('LIVE_HOLDINGS_THEAD') && hist.includes('HIST_HOLDINGS_THEAD'));
+  for (const col of HIDDEN_HOLDINGS_COLS) {
+    assert.equal(live.includes('>' + col + '<'), false, 'live thead should not show ' + col);
+    assert.equal(hist.includes('>' + col + '<'), false, 'historical thead should not show ' + col);
+  }
+  assert.equal(js.includes('shareCells'), false, 'share/cost cells must not be rendered');
+  assert.equal(js.includes('成本 $'), false, '较成本 tooltip must not reveal unit cost');
+
+  const css = fs.readFileSync(path.join(root, 'src/styles/fund.css'), 'utf8');
+  const exportCss = css.slice(css.indexOf('.snap-export-holdings {'));
+  assert.ok(exportCss.includes('.snap-export-holdings'));
+  // Export must not list the hidden columns as kept, and must not leave them visible
+  assert.equal(exportCss.includes('Kept: 标的, 股数'), false);
+  for (const col of HIDDEN_HOLDINGS_COLS) {
+    assert.equal(
+      exportCss.includes('keep 标的, ' + col) || exportCss.includes(', ' + col + ','),
+      false,
+      'export CSS should not keep ' + col
+    );
+  }
+  assert.match(exportCss, /keep 标的, 现价, 涨跌/);
 });

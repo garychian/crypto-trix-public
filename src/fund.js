@@ -363,11 +363,11 @@ function costRetOf(mv, costRow) {
   return Number.isFinite(r) && r >= -100 && r <= COST_RET_MAX ? r : null;
 }
 function costCell(r) {
-  const per = r.costPer != null ? '成本 $' + r.costPer.toFixed(2) + '/股（券商摊薄成本）' : '无成本数据';
+  const tip = '现市值 ÷ 券商摊薄成本 − 1；成本≤0 或超 +' + COST_RET_MAX + '% 显示 —';
   if (r.costRet != null) {
-    return '<td class="' + moneyCls(r.costRet) + '" style="font-weight:700" title="' + per + '">' + pctSigned(r.costRet) + '</td>';
+    return '<td class="' + moneyCls(r.costRet) + '" style="font-weight:700" title="' + tip + '">' + pctSigned(r.costRet) + '</td>';
   }
-  const why = r.costPer == null ? per : per + '：成本≤0 或收益率超 +' + COST_RET_MAX + '%，百分比无意义';
+  const why = r.costPer == null ? '无成本数据，无法计算较成本' : tip;
   return '<td class="muted" title="' + why + '">—</td>';
 }
 
@@ -384,27 +384,9 @@ function usdCents(v) {
   return (v < 0 ? '−$' : '$') + abs;
 }
 
-function formatShareCount(shares, displayShares, source) {
-  if (shares == null || !Number.isFinite(shares)) {
-    return { text: '—', title: '该日股数无法从账本还原' };
-  }
-  const shown = displayShares != null && Number.isFinite(displayShares) ? displayShares : shares;
-  const text =
-    Math.abs(shown - Math.round(shown)) < 1e-9 ? String(Math.round(shown)) : String(Number(shown.toFixed(6)));
-  let title =
-    '账本股数 ' +
-    (Math.abs(shares - Math.round(shares)) < 1e-9 ? String(Math.round(shares)) : String(shares));
-  if (source === 'inferred') title += '（由市值 ÷ 当日收盘价倒推）';
-  else if (source === 'exact') title += '（整股，券商实数）';
-  return { text, title };
-}
-
 const LIVE_HOLDINGS_THEAD =
   '<tr>' +
   '<th class="l">标的</th>' +
-  '<th title="账本股数；推断股显示约分后的股数，悬停可见精确值">股数</th>' +
-  '<th title="券商摊薄成本（买入单价）">买入单价</th>' +
-  '<th title="买入价值 = 账本 costTotal（股数 × 买入单价）">买入价值</th>' +
   '<th>现价</th>' +
   '<th>涨跌</th>' +
   '<th title="个股本周价格涨跌（不含现金、入金）">周涨跌</th>' +
@@ -422,9 +404,6 @@ const LIVE_HOLDINGS_THEAD =
 const HIST_HOLDINGS_THEAD =
   '<tr>' +
   '<th class="l">标的</th>' +
-  '<th title="该收盘日账本股数；推断股显示约分后的股数，悬停可见精确值">股数</th>' +
-  '<th title="该收盘日券商摊薄成本（买入单价），不由收盘价倒推">买入单价</th>' +
-  '<th title="该收盘日买入价值（账本 costTotal）">买入价值</th>' +
   '<th title="该日官方收盘价">收盘价</th>' +
   '<th title="该日持仓市值">市值</th>' +
   '<th title="收盘市值 ÷ 券商摊薄成本 − 1；成本≤0 或超 +1000% 显示 —">较成本</th>' +
@@ -464,36 +443,6 @@ function showHistoricalHoldingsMode(date, n) {
   if (els.thead) els.thead.innerHTML = HIST_HOLDINGS_THEAD;
 }
 
-function shareCells(h) {
-  const sh = formatShareCount(h.shares, h.display_shares ?? h.displayShares, h.shares_source ?? h.sharesSource);
-  const unit = h.cost != null && Number.isFinite(Number(h.cost)) ? usdCents(Number(h.cost)) : '—';
-  const total = h.cost_total != null && Number.isFinite(Number(h.cost_total))
-    ? usdCents(Number(h.cost_total))
-    : h.costTotal != null && Number.isFinite(Number(h.costTotal))
-      ? usdCents(Number(h.costTotal))
-      : '—';
-  const unitCls = unit === '—' ? 'muted' : Number(h.cost) < 0 ? 'down' : '';
-  const totRaw = h.cost_total != null ? Number(h.cost_total) : h.costTotal != null ? Number(h.costTotal) : null;
-  const totCls = total === '—' ? 'muted' : totRaw < 0 ? 'down' : '';
-  return (
-    '<td title="' +
-    escapeHTML(sh.title) +
-    '">' +
-    escapeHTML(sh.text) +
-    '</td>' +
-    '<td class="' +
-    unitCls +
-    '" title="券商摊薄成本">' +
-    unit +
-    '</td>' +
-    '<td class="' +
-    totCls +
-    '" title="买入价值 = 股数 × 买入单价（账本 costTotal）">' +
-    total +
-    '</td>'
-  );
-}
-
 function renderHistoricalHoldingsTable(data) {
   const body = document.getElementById('d-rows');
   if (!body || !data) return;
@@ -520,7 +469,6 @@ function renderHistoricalHoldingsTable(data) {
         '</span>' +
         wBadge +
         '</div></td>' +
-        shareCells(h) +
         priceCell +
         mvCell +
         costCell({ costRet, costPer: h.cost }) +
@@ -535,7 +483,7 @@ function renderHistoricalHoldingsTable(data) {
     vn.innerHTML =
       escapeHTML(
         data.date +
-          ' 收盘持仓：股数、买入单价（券商摊薄成本）与买入价值来自该日官方账本，收盘价与市值为当日官方收盘。不编造缺失字段。'
+          ' 收盘持仓：收盘价与市值为当日官方收盘。不编造缺失字段。'
       ) +
       (cashLine ? ' ' + escapeHTML(cashLine) : ' ') +
       escapeHTML('上方总资产、当日盈亏等卡片仍为最新官方数据。');
@@ -661,7 +609,6 @@ function renderLiveHoldingsRows() {
           '</span>' +
           wBadge +
           '</div></td>' +
-          shareCells(r) +
           '<td class="muted">—</td>'.repeat(11) +
           '<td class="note-cell"><span class="tag tag-flat">加载中</span></td>' +
           '</tr>'
@@ -708,7 +655,6 @@ function renderLiveHoldingsRows() {
         '</span>' +
         wBadge +
         '</div></td>' +
-        shareCells(r) +
         '<td>$' +
         r.price.toLocaleString('en-US', {
           minimumFractionDigits: 2,
