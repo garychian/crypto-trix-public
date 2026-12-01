@@ -1,5 +1,333 @@
 [
   {
+    "type": "month",
+    "id": "2026-11",
+    "period_start": "2026-11-01",
+    "period_end": "2026-11-30",
+    "us": {
+      "pnl_usd": -3511,
+      "pct": -2.41,
+      "total_start": 145452.78,
+      "total_end": 145000.65,
+      "deposits_usd": 1900,
+      "closes": 20,
+      "daily": [
+        {
+          "date": "2026-11-02",
+          "pnl_usd": -484
+        },
+        {
+          "date": "2026-11-03",
+          "pnl_usd": 385
+        },
+        {
+          "date": "2026-11-04",
+          "pnl_usd": -76
+        },
+        {
+          "date": "2026-11-05",
+          "pnl_usd": -8193
+        },
+        {
+          "date": "2026-11-06",
+          "pnl_usd": 2513
+        },
+        {
+          "date": "2026-11-09",
+          "pnl_usd": 3858
+        },
+        {
+          "date": "2026-11-10",
+          "pnl_usd": -376
+        },
+        {
+          "date": "2026-11-11",
+          "pnl_usd": 1940
+        },
+        {
+          "date": "2026-11-12",
+          "pnl_usd": 677
+        },
+        {
+          "date": "2026-11-13",
+          "pnl_usd": -1503
+        },
+        {
+          "date": "2026-11-16",
+          "pnl_usd": -3016
+        },
+        {
+          "date": "2026-11-17",
+          "pnl_usd": -488
+        },
+        {
+          "date": "2026-11-18",
+          "pnl_usd": 669
+        },
+        {
+          "date": "2026-11-19",
+          "pnl_usd": -2878
+        },
+        {
+          "date": "2026-11-20",
+          "pnl_usd": -7515
+        },
+        {
+          "date": "2026-11-23",
+          "pnl_usd": 7363
+        },
+        {
+          "date": "2026-11-24",
+          "pnl_usd": -1247
+        },
+        {
+          "date": "2026-11-25",
+          "pnl_usd": -889
+        },
+        {
+          "date": "2026-11-27",
+          "pnl_usd": 3409
+        },
+        {
+          "date": "2026-11-30",
+          "pnl_usd": 2340
+        }
+      ],
+      "cash_pct_end": 23.92,
+      "unreconciled_usd": 1159,
+      "cash_pct_start": 24.06,
+      "top_gainers": [
+        {
+          "ticker": "TSLA",
+          "contribution_usd": 1392,
+          "price_pct": 3.48
+        },
+        {
+          "ticker": "GOOGL",
+          "contribution_usd": 475,
+          "price_pct": 5.47
+        },
+        {
+          "ticker": "AMZN",
+          "contribution_usd": 313,
+          "price_pct": 7.65
+        }
+      ],
+      "top_losers": [
+        {
+          "ticker": "NVDA",
+          "contribution_usd": -2188,
+          "price_pct": -25.45
+        },
+        {
+          "ticker": "AMD",
+          "contribution_usd": -616,
+          "price_pct": -15.26
+        },
+        {
+          "ticker": "MSFT",
+          "contribution_usd": -590,
+          "price_pct": -6.65
+        }
+      ],
+      "position_changes": [
+        {
+          "ticker": "AAPL",
+          "kind": "added",
+          "shares_delta": 0.1,
+          "shares_start": 6,
+          "shares_end": 6.095014
+        },
+        {
+          "ticker": "GOOGL",
+          "kind": "added",
+          "shares_delta": 2.19,
+          "shares_start": 31,
+          "shares_end": 33.190709
+        },
+        {
+          "ticker": "MSFT",
+          "kind": "trimmed",
+          "shares_delta": -2.81,
+          "shares_start": 17,
+          "shares_end": 14.188236
+        },
+        {
+          "ticker": "NVDA",
+          "kind": "trimmed",
+          "shares_delta": -22,
+          "shares_start": 42,
+          "shares_end": 20
+        },
+        {
+          "ticker": "QQQ",
+          "kind": "added",
+          "shares_delta": 8.37,
+          "shares_start": 15.14,
+          "shares_end": 23.509493
+        },
+        {
+          "ticker": "SPCX",
+          "kind": "added",
+          "shares_delta": 10,
+          "shares_start": 20,
+          "shares_end": 30
+        },
+        {
+          "ticker": "TSLA",
+          "kind": "trimmed",
+          "shares_delta": -3,
+          "shares_start": 100,
+          "shares_end": 97
+        },
+        {
+          "ticker": "VOO",
+          "kind": "added",
+          "shares_delta": 0.22,
+          "shares_start": 14,
+          "shares_end": 14.219352
+        }
+      ]
+    },
+    "cn": {
+      "as_of": "2026-11-13",
+      "total_wan_end": 105.07,
+      "total_wan_start": 104.06,
+      "change_wan": 1.01,
+      "category_changes": [
+        {
+          "name": "固收",
+          "change_wan": 0.66
+        },
+        {
+          "name": "A股",
+          "change_wan": 0.44
+        },
+        {
+          "name": "海外",
+          "change_wan": -0.18
+        },
+        {
+          "name": "港股",
+          "change_wan": 0.2
+        },
+        {
+          "name": "商品",
+          "change_wan": -0.11
+        }
+      ],
+      "fund_changes": [
+        {
+          "name": "债券",
+          "change_wan": 0.66
+        },
+        {
+          "name": "黄金",
+          "change_wan": -0.11
+        },
+        {
+          "name": "红利低波",
+          "change_wan": 0.67
+        },
+        {
+          "name": "纳指100",
+          "change_wan": -0.18
+        },
+        {
+          "name": "中证A500",
+          "change_wan": -0.22
+        },
+        {
+          "name": "沪深300",
+          "change_wan": 0.02
+        },
+        {
+          "name": "恒生科技",
+          "change_wan": 0.2
+        },
+        {
+          "name": "科创和创业板",
+          "change_wan": -0.03
+        }
+      ]
+    },
+    "combined": {
+      "fx_usdcny": 6.7146,
+      "total_usd_end": 301481,
+      "ytd_usd": 8978,
+      "ytd_pct": 6.6
+    },
+    "generated_at": "2026-12-01T00:08:43.663Z"
+  },
+  {
+    "type": "week",
+    "id": "2026-W49",
+    "period_start": "2026-11-30",
+    "period_end": "2026-11-30",
+    "us": {
+      "pnl_usd": 2340,
+      "pct": 1.64,
+      "total_start": 142661.14,
+      "total_end": 145000.65,
+      "closes": 1,
+      "daily": [
+        {
+          "date": "2026-11-30",
+          "pnl_usd": 2340
+        }
+      ],
+      "cash_pct_end": 23.92,
+      "cash_pct_start": 24.31,
+      "top_gainers": [
+        {
+          "ticker": "TSLA",
+          "contribution_usd": 1332,
+          "price_pct": 3.43
+        },
+        {
+          "ticker": "GOOGL",
+          "contribution_usd": 670,
+          "price_pct": 7.35
+        },
+        {
+          "ticker": "QQQ",
+          "contribution_usd": 168,
+          "price_pct": 1.1
+        }
+      ],
+      "top_losers": [
+        {
+          "ticker": "MSFT",
+          "contribution_usd": -80,
+          "price_pct": -1.15
+        },
+        {
+          "ticker": "PLTR",
+          "contribution_usd": -57,
+          "price_pct": -2.2
+        },
+        {
+          "ticker": "BRK.B",
+          "contribution_usd": -47,
+          "price_pct": -1.15
+        }
+      ],
+      "position_changes": []
+    },
+    "cn": {
+      "as_of": "2026-11-13",
+      "total_wan_end": 105.07
+    },
+    "combined": {
+      "fx_usdcny": 6.7146,
+      "total_usd_end": 301481,
+      "ytd_usd": 8978,
+      "ytd_pct": 6.6
+    },
+    "partial": true,
+    "generated_at": "2026-12-01T00:08:43.662Z"
+  },
+  {
     "type": "week",
     "id": "2026-W48",
     "period_start": "2026-11-23",
