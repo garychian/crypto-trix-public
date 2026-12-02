@@ -1,5 +1,77 @@
 [
   {
+    "type": "week",
+    "id": "2026-W49",
+    "period_start": "2026-11-30",
+    "period_end": "2026-12-01",
+    "us": {
+      "pnl_usd": 4461,
+      "pct": 3.13,
+      "total_start": 142661.14,
+      "total_end": 147121.22,
+      "closes": 2,
+      "daily": [
+        {
+          "date": "2026-11-30",
+          "pnl_usd": 2340
+        },
+        {
+          "date": "2026-12-01",
+          "pnl_usd": 2121
+        }
+      ],
+      "cash_pct_end": 23.58,
+      "cash_pct_start": 24.31,
+      "top_gainers": [
+        {
+          "ticker": "TSLA",
+          "contribution_usd": 2373,
+          "price_pct": 6.12
+        },
+        {
+          "ticker": "GOOGL",
+          "contribution_usd": 830,
+          "price_pct": 9.1
+        },
+        {
+          "ticker": "QQQ",
+          "contribution_usd": 447,
+          "price_pct": 2.92
+        }
+      ],
+      "top_losers": [
+        {
+          "ticker": "MSFT",
+          "contribution_usd": -247,
+          "price_pct": -3.53
+        },
+        {
+          "ticker": "BRK.B",
+          "contribution_usd": -49,
+          "price_pct": -1.22
+        },
+        {
+          "ticker": "AAPL",
+          "contribution_usd": -45,
+          "price_pct": -2.05
+        }
+      ],
+      "position_changes": []
+    },
+    "cn": {
+      "as_of": "2026-11-13",
+      "total_wan_end": 105.07
+    },
+    "combined": {
+      "fx_usdcny": 6.7146,
+      "total_usd_end": 303601,
+      "ytd_usd": 11098,
+      "ytd_pct": 8.16
+    },
+    "partial": true,
+    "generated_at": "2026-12-02T00:09:37.464Z"
+  },
+  {
     "type": "month",
     "id": "2026-11",
     "period_start": "2026-11-01",
@@ -258,74 +330,6 @@
       "ytd_pct": 6.6
     },
     "generated_at": "2026-12-01T00:08:43.663Z"
-  },
-  {
-    "type": "week",
-    "id": "2026-W49",
-    "period_start": "2026-11-30",
-    "period_end": "2026-11-30",
-    "us": {
-      "pnl_usd": 2340,
-      "pct": 1.64,
-      "total_start": 142661.14,
-      "total_end": 145000.65,
-      "closes": 1,
-      "daily": [
-        {
-          "date": "2026-11-30",
-          "pnl_usd": 2340
-        }
-      ],
-      "cash_pct_end": 23.92,
-      "cash_pct_start": 24.31,
-      "top_gainers": [
-        {
-          "ticker": "TSLA",
-          "contribution_usd": 1332,
-          "price_pct": 3.43
-        },
-        {
-          "ticker": "GOOGL",
-          "contribution_usd": 670,
-          "price_pct": 7.35
-        },
-        {
-          "ticker": "QQQ",
-          "contribution_usd": 168,
-          "price_pct": 1.1
-        }
-      ],
-      "top_losers": [
-        {
-          "ticker": "MSFT",
-          "contribution_usd": -80,
-          "price_pct": -1.15
-        },
-        {
-          "ticker": "PLTR",
-          "contribution_usd": -57,
-          "price_pct": -2.2
-        },
-        {
-          "ticker": "BRK.B",
-          "contribution_usd": -47,
-          "price_pct": -1.15
-        }
-      ],
-      "position_changes": []
-    },
-    "cn": {
-      "as_of": "2026-11-13",
-      "total_wan_end": 105.07
-    },
-    "combined": {
-      "fx_usdcny": 6.7146,
-      "total_usd_end": 301481,
-      "ytd_usd": 8978,
-      "ytd_pct": 6.6
-    },
-    "partial": true,
-    "generated_at": "2026-12-01T00:08:43.662Z"
   },
   {
     "type": "week",
