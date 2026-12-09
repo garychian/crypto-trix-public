@@ -5,23 +5,23 @@
     "period_start": "2026-12-07",
     "period_end": "2026-12-08",
     "us": {
-      "pnl_usd": -4233,
-      "pct": -2.95,
-      "total_start": 143480.41,
-      "total_end": 139247.8,
+      "pnl_usd": -3165,
+      "pct": -2.2,
+      "total_start": 143672.12,
+      "total_end": 140506.75,
       "closes": 2,
       "daily": [
         {
           "date": "2026-12-07",
-          "pnl_usd": -4604
+          "pnl_usd": -3605
         },
         {
           "date": "2026-12-08",
-          "pnl_usd": 371
+          "pnl_usd": 440
         }
       ],
-      "cash_pct_end": 24.91,
-      "cash_pct_start": 24.17,
+      "cash_pct_end": 24.47,
+      "cash_pct_start": 24.24,
       "top_gainers": [
         {
           "ticker": "MSFT",
@@ -64,12 +64,38 @@
     },
     "combined": {
       "fx_usdcny": 6.7146,
-      "total_usd_end": 295728,
-      "ytd_usd": 3225,
-      "ytd_pct": 2.37
+      "total_usd_end": 296987,
+      "ytd_usd": 4484,
+      "ytd_pct": 3.3
     },
     "partial": true,
-    "generated_at": "2026-12-09T00:15:01.581Z"
+    "user_operations": {
+      "locked": true,
+      "heading": "本周操作",
+      "items": [
+        {
+          "ticker": "EUV",
+          "label": "12/7 买入 +10 股 @ $17.41，投入 $174.10（50 → 60 股）",
+          "direction": "up"
+        },
+        {
+          "ticker": "SPCX",
+          "label": "12/7 买入 +9 股 @ $127.65、+1 股 @ $131.50，投入 $1,280.35（30 → 40 股）",
+          "direction": "up"
+        },
+        {
+          "ticker": "TBIL",
+          "label": "12/7 卖出 20 股 @ $49.87，卖款 $997.40 加入台账现金并计入 Day 139 盈亏。用户更正「tbil加进现金」；不新建 TBIL 持仓",
+          "direction": "down"
+        },
+        {
+          "ticker": "SGOV",
+          "label": "12/7 卖出 5 股 @ $100.48（257 → 252 股）。SGOV 本已计入现金、不进持仓，卖款 $502.40 不再加入台账现金",
+          "direction": "down"
+        }
+      ]
+    },
+    "generated_at": "2026-12-09T04:29:55.347Z"
   },
   {
     "type": "week",
@@ -77,10 +103,10 @@
     "period_start": "2026-11-30",
     "period_end": "2026-12-04",
     "us": {
-      "pnl_usd": 820,
-      "pct": 0.57,
+      "pnl_usd": 1012,
+      "pct": 0.71,
       "total_start": 142661.14,
-      "total_end": 143480.41,
+      "total_end": 143672.12,
       "closes": 5,
       "daily": [
         {
@@ -89,7 +115,7 @@
         },
         {
           "date": "2026-12-01",
-          "pnl_usd": 2121
+          "pnl_usd": 2213
         },
         {
           "date": "2026-12-02",
@@ -97,14 +123,14 @@
         },
         {
           "date": "2026-12-03",
-          "pnl_usd": 27
+          "pnl_usd": 28
         },
         {
           "date": "2026-12-04",
-          "pnl_usd": -3288
+          "pnl_usd": -3189
         }
       ],
-      "cash_pct_end": 24.17,
+      "cash_pct_end": 24.24,
       "cash_pct_start": 24.31,
       "top_gainers": [
         {
@@ -148,11 +174,32 @@
     },
     "combined": {
       "fx_usdcny": 6.7146,
-      "total_usd_end": 299960,
-      "ytd_usd": 7457,
-      "ytd_pct": 5.48
+      "total_usd_end": 300152,
+      "ytd_usd": 7649,
+      "ytd_pct": 5.62
     },
-    "generated_at": "2026-12-05T00:12:28.567Z"
+    "generated_at": "2026-12-05T00:12:28.567Z",
+    "user_operations": {
+      "locked": true,
+      "heading": "本周操作",
+      "items": [
+        {
+          "ticker": "QQQ",
+          "label": "12/1 买入 +0.067700 股等值（IQQ 2 股 @ $22.38，按当日官方收盘 2×$22.68÷$670.01），投入 $44.76（23.509493 → 23.577193 股）",
+          "direction": "up"
+        },
+        {
+          "ticker": "DRAM",
+          "label": "12/1 展期：买回平仓 DRAM 01/15/27 50 Put 1 张 @ $9.66，支出 $966；卖出开仓 DRAM 02/19/27 50 Put 1 张 @ $10.58，收入 $1,058。净现金 +$92 加入台账现金并计入 Day 135",
+          "direction": "up"
+        },
+        {
+          "ticker": "SGOV",
+          "label": "12/4 现金股息 $100.17 入账并计入 Day 138 盈亏",
+          "direction": "up"
+        }
+      ]
+    }
   },
   {
     "type": "month",

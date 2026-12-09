@@ -1,8 +1,8 @@
 {
   "date": "2026-12-08",
   "source": "public/data/holdings.json",
-  "total_usd": 139247.8,
-  "cash_usd": 34685.5,
+  "total_usd": 140506.75,
+  "cash_usd": 34375.86,
   "holdings": [
     {
       "ticker": "TSLA",
@@ -16,12 +16,12 @@
     },
     {
       "ticker": "QQQ",
-      "shares": 23.509493,
+      "shares": 23.577193,
       "price": 649.73,
-      "mv": 15274.82,
-      "cost_total": 15342.68,
-      "cost": 652.62,
-      "display_shares": 23.51,
+      "mv": 15318.81,
+      "cost_total": 15387.44,
+      "cost": 652.64,
+      "display_shares": 23.58,
       "shares_source": "inferred"
     },
     {
@@ -106,12 +106,12 @@
     },
     {
       "ticker": "SPCX",
-      "shares": 30,
+      "shares": 40,
       "price": 135.13,
-      "mv": 4053.9,
-      "cost_total": 3969,
-      "cost": 132.3,
-      "display_shares": 30,
+      "mv": 5405.2,
+      "cost_total": 5249.35,
+      "cost": 131.23,
+      "display_shares": 40,
       "shares_source": "exact"
     },
     {
@@ -136,12 +136,12 @@
     },
     {
       "ticker": "EUV",
-      "shares": 50,
+      "shares": 60,
       "price": 17.33,
-      "mv": 866.5,
-      "cost_total": 1302.7,
-      "cost": 26.05,
-      "display_shares": 50,
+      "mv": 1039.8,
+      "cost_total": 1476.8,
+      "cost": 24.61,
+      "display_shares": 60,
       "shares_source": "exact"
     }
   ]

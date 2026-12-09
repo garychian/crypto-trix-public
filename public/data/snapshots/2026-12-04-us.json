@@ -1,8 +1,8 @@
 {
   "date": "2026-12-04",
   "source": "public/data/holdings.json",
-  "total_usd": 143480.41,
-  "cash_usd": 34685.5,
+  "total_usd": 143672.12,
+  "cash_usd": 34832.91,
   "holdings": [
     {
       "ticker": "TSLA",
@@ -16,12 +16,12 @@
     },
     {
       "ticker": "QQQ",
-      "shares": 23.509493,
+      "shares": 23.577193,
       "price": 654.41,
-      "mv": 15384.85,
-      "cost_total": 15342.68,
-      "cost": 652.62,
-      "display_shares": 23.51,
+      "mv": 15429.15,
+      "cost_total": 15387.44,
+      "cost": 652.64,
+      "display_shares": 23.58,
       "shares_source": "inferred"
     },
     {

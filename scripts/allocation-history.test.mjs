@@ -31,15 +31,15 @@ test('every US snapshot file used by the picker is complete and has no SGOV/IQQ/
 test('latest official close snapshot still matches Day 140 holdings', () => {
   const s = load('2026-12-08-us.json');
   const data = snapshotToAllocData(s);
-  assert.equal(s.total_usd, 139247.8);
-  assert.equal(s.cash_usd, 34685.5);
+  assert.equal(s.total_usd, 140506.75);
+  assert.equal(s.cash_usd, 34375.86);
   const qqq = s.holdings.find((h) => h.ticker === 'QQQ');
   const nvda = s.holdings.find((h) => h.ticker === 'NVDA');
-  assert.equal(qqq.shares, 23.509493);
-  assert.equal(qqq.display_shares, 23.51);
+  assert.equal(qqq.shares, 23.577193);
+  assert.equal(qqq.display_shares, 23.58);
   assert.equal(nvda.shares, 20);
   assert.equal(nvda.shares_source, 'exact');
-  assert.ok(data.items.find((x) => x.label === 'QQQ' && x.value === 15274.82));
+  assert.ok(data.items.find((x) => x.label === 'QQQ' && x.value === 15318.81));
 });
 
 test('Day 133 11/27 snapshot stays frozen after the 11/30 check-in', () => {
@@ -62,54 +62,54 @@ test('Day 134 11/30 snapshot stays frozen after the 12/01 check-in', () => {
   assert.equal(qqq.price, 658.15);
 });
 
-test('Day 135 12/01 snapshot stays frozen after the 12/02 check-in', () => {
+test('Day 135 12/01 snapshot revised for 12/01 IQQ buy and DRAM roll', () => {
   const s = load('2026-12-01-us.json');
-  assert.equal(s.total_usd, 147121.22);
-  assert.equal(s.cash_usd, 34685.5);
+  assert.equal(s.total_usd, 147213.82);
+  assert.equal(s.cash_usd, 34732.74);
   const qqq = s.holdings.find((h) => h.ticker === 'QQQ');
-  assert.equal(qqq.shares, 23.509493);
-  assert.equal(qqq.mv, 15751.6);
+  assert.equal(qqq.shares, 23.577193);
+  assert.equal(qqq.mv, 15796.96);
   assert.equal(qqq.price, 670.01);
 });
 
-test('Day 136 12/02 snapshot stays frozen after the 12/03 check-in', () => {
+test('Day 136 12/02 snapshot revised for positions booked from 12/01', () => {
   const s = load('2026-12-02-us.json');
-  assert.equal(s.total_usd, 146741.39);
-  assert.equal(s.cash_usd, 34685.5);
+  assert.equal(s.total_usd, 146833.74);
+  assert.equal(s.cash_usd, 34732.74);
   const qqq = s.holdings.find((h) => h.ticker === 'QQQ');
-  assert.equal(qqq.shares, 23.509493);
-  assert.equal(qqq.mv, 15663.43);
+  assert.equal(qqq.shares, 23.577193);
+  assert.equal(qqq.mv, 15708.54);
   assert.equal(qqq.price, 666.26);
 });
 
-test('Day 137 12/03 snapshot stays frozen after the 12/04 check-in', () => {
+test('Day 137 12/03 snapshot revised for positions booked from 12/01', () => {
   const s = load('2026-12-03-us.json');
-  assert.equal(s.total_usd, 146768.72);
-  assert.equal(s.cash_usd, 34685.5);
+  assert.equal(s.total_usd, 146861.47);
+  assert.equal(s.cash_usd, 34732.74);
   const qqq = s.holdings.find((h) => h.ticker === 'QQQ');
-  assert.equal(qqq.shares, 23.509493);
-  assert.equal(qqq.mv, 15802.14);
+  assert.equal(qqq.shares, 23.577193);
+  assert.equal(qqq.mv, 15847.65);
   assert.equal(qqq.price, 672.16);
 });
 
-test('Day 138 12/04 snapshot stays frozen after the 12/07 check-in', () => {
+test('Day 138 12/04 snapshot revised for 12/01 bookings and 12/04 SGOV dividend', () => {
   const s = load('2026-12-04-us.json');
-  assert.equal(s.total_usd, 143480.41);
-  assert.equal(s.cash_usd, 34685.5);
+  assert.equal(s.total_usd, 143672.12);
+  assert.equal(s.cash_usd, 34832.91);
   const qqq = s.holdings.find((h) => h.ticker === 'QQQ');
-  assert.equal(qqq.shares, 23.509493);
-  assert.equal(qqq.mv, 15384.85);
+  assert.equal(qqq.shares, 23.577193);
+  assert.equal(qqq.mv, 15429.15);
   assert.equal(qqq.price, 654.41);
 });
 
 
-test('Day 139 12/07 snapshot stays frozen after the 12/08 check-in', () => {
+test('Day 139 12/07 snapshot revised for 12/07 trades including TBIL sale proceeds', () => {
   const s = load('2026-12-07-us.json');
-  assert.equal(s.total_usd, 138876.77);
-  assert.equal(s.cash_usd, 34685.5);
+  assert.equal(s.total_usd, 140066.83);
+  assert.equal(s.cash_usd, 34375.86);
   const qqq = s.holdings.find((h) => h.ticker === 'QQQ');
-  assert.equal(qqq.shares, 23.509493);
-  assert.equal(qqq.mv, 15143.88);
+  assert.equal(qqq.shares, 23.577193);
+  assert.equal(qqq.mv, 15187.48);
   assert.equal(qqq.price, 644.16);
 });
 
@@ -174,12 +174,12 @@ test('every complete snapshot has reconstructable shares, unit cost, and cost to
 test('latest 12/08 unit costs and shares still match the official Day 140 ledger', () => {
   const s = load('2026-12-08-us.json');
   const view = snapshotToHoldingsView(s);
-  assert.equal(s.total_usd, 139247.8);
-  assert.equal(s.cash_usd, 34685.5);
+  assert.equal(s.total_usd, 140506.75);
+  assert.equal(s.cash_usd, 34375.86);
   assert.equal(holdings.as_of, '2026-12-08');
   assert.equal(holdings.day, 140);
-  assert.equal(holdings.total_assets_usd, 139247.8);
-  assert.equal(holdings.cash_usd, 34685.5);
+  assert.equal(holdings.total_assets_usd, 140506.75);
+  assert.equal(holdings.cash_usd, 34375.86);
   const official = Object.fromEntries(holdings.holdings.map((h) => [h.ticker, h]));
   assert.equal(view.rows.length, holdings.holdings.length);
   for (const row of view.rows) {
@@ -192,10 +192,10 @@ test('latest 12/08 unit costs and shares still match the official Day 140 ledger
   }
   const qqq = view.rows.find((r) => r.ticker === 'QQQ');
   const nvda = view.rows.find((r) => r.ticker === 'NVDA');
-  assert.equal(qqq.shares, 23.509493);
-  assert.equal(qqq.display_shares, 23.51);
-  assert.equal(qqq.cost, 652.62);
-  assert.equal(qqq.cost_total, 15342.68);
+  assert.equal(qqq.shares, 23.577193);
+  assert.equal(qqq.display_shares, 23.58);
+  assert.equal(qqq.cost, 652.64);
+  assert.equal(qqq.cost_total, 15387.44);
   assert.equal(nvda.shares, 20);
   assert.equal(nvda.cost, 151.55);
   assert.equal(nvda.cost_total, 3031.05);
