@@ -2179,3 +2179,19 @@
 @media (max-width: 720px) {
   .div-home-grid { grid-template-columns: 1fr; }
 }
+
+/* ── 总资产构成 (personal assets donut, homepage) ──
+   Separate card directly under the 总资产 card; reuses the .alloc-panel donut styles. */
+#personal-assets.personal-assets {
+  margin: -2px 0 14px;
+  padding: 6px 8px 14px;
+}
+#personal-assets .panel-head { padding: 10px 16px 8px; }
+#personal-assets .alloc-body { gap: 40px; }
+#personal-assets .alloc-legend { max-width: 420px; }
+@media (max-width: 640px) {
+  #personal-assets.personal-assets { padding: 4px 6px 10px; }
+  #personal-assets .alloc-body { gap: 12px; }
+  #personal-assets .alloc-donut { width: min(220px, 64vw); height: min(220px, 64vw); }
+  #personal-assets .alloc-row { padding: 7px 6px; gap: 8px; }
+}

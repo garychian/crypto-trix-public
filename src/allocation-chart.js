@@ -57,10 +57,11 @@ function roundedPcts(values) {
 }
 
 /** Build slice list from holdings [{label, value}] + cash. Exported for testing. */
-export function buildSlices(items, cash, maxNamed = MAX_NAMED) {
-  const rows = (items || [])
-    .filter((x) => x && Number.isFinite(x.value) && x.value > 0)
-    .sort((a, b) => b.value - a.value);
+export function buildSlices(items, cash, maxNamed = MAX_NAMED, opts = {}) {
+  // opts.preserveOrder (homepage personal-assets donut): keep the caller's order,
+  // 12 o'clock clockwise. Default false → fund / cn-fund / 13f stay sorted by value.
+  const rows = (items || []).filter((x) => x && Number.isFinite(x.value) && x.value > 0);
+  if (!opts.preserveOrder) rows.sort((a, b) => b.value - a.value);
   let named = rows;
   let tail = [];
   // group the long tail once there are more than maxNamed+1 holdings
@@ -122,13 +123,16 @@ export function renderAllocation(el, data, opts = {}) {
     centerHtml: '', // optional HTML for a media slot in the hole (avatar, etc.)
     maxNamed: MAX_NAMED,
     twoColFrom: Infinity, // legend switches to 2 columns (desktop) at this many rows
+    preserveOrder: false, // true → slices follow data.items order (no value sort)
     fmtLegend: money, // legend $ column
     fmtCenter: money, // donut center total
     fmtHover: money, // hover 3rd line
     ...opts,
   };
   try {
-    const { slices, total } = buildSlices(data && data.items, data && data.cash, o.maxNamed);
+    const { slices, total } = buildSlices(data && data.items, data && data.cash, o.maxNamed, {
+      preserveOrder: !!o.preserveOrder,
+    });
     if (!slices.length || !(total > 0)) {
       el.hidden = true;
       return;

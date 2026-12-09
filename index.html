@@ -39,6 +39,16 @@
     <section class="nw-section panel" id="net-worth" aria-labelledby="nw-title">
       <div class="nw-loading muted">加载中…</div>
     </section>
+    <!-- 个人总资产构成 donut: data /data/personal-assets.json, rendered by src/personal-assets.js -->
+    <section class="panel alloc-panel personal-assets" id="personal-assets" aria-labelledby="personal-assets-title" hidden>
+      <div class="panel-head" data-alloc-keep>
+        <div class="alloc-head-text">
+          <h2 id="personal-assets-title">总资产构成</h2>
+          <span class="muted" data-alloc-meta>个人总资产 · 按类别</span>
+        </div>
+      </div>
+      <div data-alloc-body></div>
+    </section>
     <section class="panel div-home" id="div-hint" aria-label="股息收入" hidden></section>
 
     <section class="checkin-section panel" id="fund-checkin" aria-labelledby="checkin-title">

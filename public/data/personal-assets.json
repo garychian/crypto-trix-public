@@ -1,0 +1,15 @@
+{
+  "title": "总资产构成",
+  "subtitle": "个人总资产 · 按类别",
+  "center_label": "合计",
+  "items": [
+    { "key": "cash", "label": "现金", "value": 39.26 },
+    { "key": "personal_insurance", "label": "个人保险", "value": 4.64 },
+    { "key": "stock_RMB", "label": "人民币股票", "value": 57.88 },
+    { "key": "stock_USD", "label": "美元股票", "value": 93.20 },
+    { "key": "coin", "label": "加密货币", "value": 4.31 },
+    { "key": "car", "label": "汽车", "value": 11.50 },
+    { "key": "shebao", "label": "社保", "value": 17.02 },
+    { "key": "gongjijin", "label": "公积金", "value": 23.80 }
+  ]
+}

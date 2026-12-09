@@ -6,6 +6,7 @@ import { renderYield10Card } from './yield10-card.js';
 import { renderIndexPctCard } from './index-pct-card.js';
 import { renderJourneyRings } from './journey-rings.js';
 import { renderNetWorth } from './net-worth.js';
+import { renderPersonalAssets } from './personal-assets.js';
 import { renderSummaryFeed } from './summary-feed.js';
 import { loadHoldingsMarked } from './lib/holdings.js';
 import { escapeHTML } from './lib/format.js';
@@ -342,6 +343,7 @@ async function boot() {
   const data = await loadHoldingsMarked();
 
   renderNetWorth(data); // independent; handles its own failures
+  renderPersonalAssets(); // independent; static personal-assets.json
   await renderHeatmap();
   renderJourneyRings(data);
   await renderVixGauge();
@@ -353,6 +355,7 @@ async function boot() {
 // 保存为图片 buttons (re-attached automatically if a card re-renders)
 [
   ['#net-worth', 'total-assets'],
+  ['#personal-assets', 'personal-assets'],
   ['#journey-rings', 'journey-rings'],
   ['#vix-gauge', 'fear-greed'],
   ['#fund-checkin', 'checkin-heatmap'],
