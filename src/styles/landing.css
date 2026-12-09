@@ -2189,6 +2189,9 @@
 #personal-assets .panel-head { padding: 10px 16px 8px; }
 #personal-assets .alloc-body { gap: 40px; }
 #personal-assets .alloc-legend { max-width: 420px; }
+/* percentages only: legend = dot · name · % (amount column is not rendered) */
+#personal-assets .alloc-row { grid-template-columns: 12px minmax(0, 1fr) auto; }
+#personal-assets .al-pct { min-width: 48px; }
 @media (max-width: 640px) {
   #personal-assets.personal-assets { padding: 4px 6px 10px; }
   #personal-assets .alloc-body { gap: 12px; }

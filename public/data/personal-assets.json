@@ -1,15 +1,14 @@
 {
   "title": "总资产构成",
-  "subtitle": "个人总资产 · 按类别",
-  "center_label": "合计",
+  "subtitle": "个人总资产 · 按类别占比",
   "items": [
-    { "key": "cash", "label": "现金", "value": 39.26 },
-    { "key": "personal_insurance", "label": "个人保险", "value": 4.64 },
-    { "key": "stock_RMB", "label": "人民币股票", "value": 57.88 },
-    { "key": "stock_USD", "label": "美元股票", "value": 93.20 },
-    { "key": "coin", "label": "加密货币", "value": 4.31 },
-    { "key": "car", "label": "汽车", "value": 11.50 },
-    { "key": "shebao", "label": "社保", "value": 17.02 },
-    { "key": "gongjijin", "label": "公积金", "value": 23.80 }
+    { "key": "cash", "label": "现金", "pct": 15.603513 },
+    { "key": "personal_insurance", "label": "个人保险", "pct": 1.844124 },
+    { "key": "stock_RMB", "label": "人民币股票", "pct": 23.003855 },
+    { "key": "stock_USD", "label": "美元股票", "pct": 37.041453 },
+    { "key": "coin", "label": "加密货币", "pct": 1.712968 },
+    { "key": "car", "label": "汽车", "pct": 4.570566 },
+    { "key": "shebao", "label": "社保", "pct": 6.764437 },
+    { "key": "gongjijin", "label": "公积金", "pct": 9.459084 }
   ]
 }

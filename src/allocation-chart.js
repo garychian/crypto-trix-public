@@ -124,6 +124,8 @@ export function renderAllocation(el, data, opts = {}) {
     maxNamed: MAX_NAMED,
     twoColFrom: Infinity, // legend switches to 2 columns (desktop) at this many rows
     preserveOrder: false, // true → slices follow data.items order (no value sort)
+    hideAmounts: false, // true → percentages only: no legend amount column, no center total,
+                        // no hover amount line, no amount in slice aria-label (homepage 总资产构成)
     fmtLegend: money, // legend $ column
     fmtCenter: money, // donut center total
     fmtHover: money, // hover 3rd line
@@ -164,7 +166,7 @@ export function renderAllocation(el, data, opts = {}) {
                 ? '<small>' + esc(sl.sub) + '</small>'
                 : '') +
             '</span>' +
-            '<span class="al-val">' + esc(o.fmtLegend(sl.value)) + '</span>' +
+            (o.hideAmounts ? '' : '<span class="al-val">' + esc(o.fmtLegend(sl.value)) + '</span>') +
             '<span class="al-pct">' + sl.pct.toFixed(1) + '%</span>' +
             '</li>'
         )
@@ -224,7 +226,7 @@ export function renderAllocation(el, data, opts = {}) {
       p.setAttribute('tabindex', '0');
       p.setAttribute(
         'aria-label',
-        s.name + ' ' + s.pct.toFixed(1) + '% ' + o.fmtHover(s.value)
+        s.name + ' ' + s.pct.toFixed(1) + '%' + (o.hideAmounts ? '' : ' ' + o.fmtHover(s.value))
       );
       p.dataset.i = String(i);
       svg.appendChild(p);
@@ -246,7 +248,7 @@ export function renderAllocation(el, data, opts = {}) {
       // With a media slot, the avatar is the main hole content; keep a compact
       // total under it and drop the idle label / sub so text stays inside the ring.
       ck.textContent = o.centerHtml ? '' : o.centerLabel;
-      cv.textContent = o.fmtCenter(total);
+      cv.textContent = o.hideAmounts ? '' : o.fmtCenter(total);
       cs.textContent = o.centerHtml ? (o.centerLabel || '') : o.centerSub;
       cv.style.color = '';
     };
@@ -256,7 +258,7 @@ export function renderAllocation(el, data, opts = {}) {
       center.classList.add('is-slice');
       ck.textContent = s.name;
       cv.textContent = s.pct.toFixed(1) + '%';
-      cs.textContent = o.fmtHover(s.value);
+      cs.textContent = o.hideAmounts ? '' : o.fmtHover(s.value);
       cv.style.color = s.color;
     };
 
