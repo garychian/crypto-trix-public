@@ -1,12 +1,12 @@
 {
-  "as_of": "2026-12-08",
-  "source": "Yahoo Finance 过去 12 个月实际派息（TTM）；全部股票股数及价格按 2026-12-08 持仓和正规收盘对齐，QQQ 含折算等值股；每股派息仍为 2026-10-18 获取的 TTM；SGOV 股数按 11/24、11/27 与 12/7 卖出后 252 股，价格对齐 12/8 官方收盘 $100.49",
+  "as_of": "2026-12-09",
+  "source": "Yahoo Finance 过去 12 个月实际派息（TTM）；全部股票股数及价格按 2026-12-09 持仓和正规收盘对齐，QQQ 含折算等值股；每股派息仍为 2026-10-18 获取的 TTM；SGOV 股数按 11/24、11/27 与 12/7 卖出后 252 股，价格对齐 12/9 官方收盘 $100.49",
   "note": "税前估算，按过去 12 个月实际派息，不含期权收入",
   "stocks": [
     {
       "ticker": "VOO",
       "shares": 14.219352,
-      "price": 665.88,
+      "price": 666.08,
       "ttm_per_share": 7.428,
       "annual": 105.62,
       "yield_pct": 1.12
@@ -14,23 +14,23 @@
     {
       "ticker": "QQQ",
       "shares": 23.577193,
-      "price": 649.73,
+      "price": 653.69,
       "ttm_per_share": 3.091,
       "annual": 72.88,
-      "yield_pct": 0.48
+      "yield_pct": 0.47
     },
     {
       "ticker": "MSFT",
       "shares": 14.188236,
-      "price": 476.88,
+      "price": 457.89,
       "ttm_per_share": 3.64,
       "annual": 51.65,
-      "yield_pct": 0.76
+      "yield_pct": 0.79
     },
     {
       "ticker": "GOOGL",
       "shares": 33.190709,
-      "price": 284.55,
+      "price": 282.54,
       "ttm_per_share": 0.86,
       "annual": 28.54,
       "yield_pct": 0.3
@@ -38,7 +38,7 @@
     {
       "ticker": "META",
       "shares": 6.035647,
-      "price": 660.62,
+      "price": 651.17,
       "ttm_per_share": 2.1,
       "annual": 12.67,
       "yield_pct": 0.32
@@ -46,15 +46,15 @@
     {
       "ticker": "NVDA",
       "shares": 20,
-      "price": 129.86,
+      "price": 132.82,
       "ttm_per_share": 0.52,
       "annual": 10.4,
-      "yield_pct": 0.4
+      "yield_pct": 0.39
     },
     {
       "ticker": "AAPL",
       "shares": 6.095014,
-      "price": 354.05,
+      "price": 352.27,
       "ttm_per_share": 1.06,
       "annual": 6.46,
       "yield_pct": 0.3
@@ -70,9 +70,9 @@
     "EUV"
   ],
   "missing": [],
-  "stock_market_value": 106131,
+  "stock_market_value": 104631,
   "stock_subtotal": 288.22,
-  "stock_yield_pct": 0.27,
+  "stock_yield_pct": 0.28,
   "sgov": {
     "ticker": "SGOV",
     "shares": 252,
