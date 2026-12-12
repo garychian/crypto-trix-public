@@ -3,13 +3,13 @@
     "type": "week",
     "id": "2026-W50",
     "period_start": "2026-12-07",
-    "period_end": "2026-12-10",
+    "period_end": "2026-12-11",
     "us": {
-      "pnl_usd": -6906,
-      "pct": -4.81,
+      "pnl_usd": -6078,
+      "pct": -4.23,
       "total_start": 143672.12,
-      "total_end": 136765.64,
-      "closes": 4,
+      "total_end": 137593.69,
+      "closes": 5,
       "daily": [
         {
           "date": "2026-12-07",
@@ -26,42 +26,46 @@
         {
           "date": "2026-12-10",
           "pnl_usd": -2241
+        },
+        {
+          "date": "2026-12-11",
+          "pnl_usd": 828
         }
       ],
-      "cash_pct_end": 25.13,
+      "cash_pct_end": 24.98,
       "cash_pct_start": 24.24,
       "top_gainers": [
         {
           "ticker": "SPCX",
-          "contribution_usd": 216,
-          "price_pct": 5.46
+          "contribution_usd": 383,
+          "price_pct": 9.66
         },
         {
           "ticker": "META",
-          "contribution_usd": 143,
-          "price_pct": 3.78
+          "contribution_usd": 372,
+          "price_pct": 9.85
         },
         {
           "ticker": "PLTR",
-          "contribution_usd": 44,
-          "price_pct": 1.66
+          "contribution_usd": 29,
+          "price_pct": 1.07
         }
       ],
       "top_losers": [
         {
           "ticker": "TSLA",
-          "contribution_usd": -6090,
-          "price_pct": -15.29
-        },
-        {
-          "ticker": "QQQ",
-          "contribution_usd": -514,
-          "price_pct": -3.33
+          "contribution_usd": -5964,
+          "price_pct": -14.97
         },
         {
           "ticker": "GOOGL",
-          "contribution_usd": -445,
-          "price_pct": -4.7
+          "contribution_usd": -549,
+          "price_pct": -5.8
+        },
+        {
+          "ticker": "QQQ",
+          "contribution_usd": -326,
+          "price_pct": -2.11
         }
       ],
       "position_changes": []
@@ -72,11 +76,10 @@
     },
     "combined": {
       "fx_usdcny": 6.7146,
-      "total_usd_end": 293246,
-      "ytd_usd": 743,
-      "ytd_pct": 0.55
+      "total_usd_end": 294074,
+      "ytd_usd": 1571,
+      "ytd_pct": 1.15
     },
-    "partial": true,
     "user_operations": {
       "locked": true,
       "heading": "本周操作",
@@ -103,7 +106,7 @@
         }
       ]
     },
-    "generated_at": "2026-12-11T00:06:32.558Z"
+    "generated_at": "2026-12-12T00:11:54.519Z"
   },
   {
     "type": "week",
