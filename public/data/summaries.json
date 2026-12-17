@@ -5,10 +5,11 @@
     "period_start": "2026-12-14",
     "period_end": "2026-12-16",
     "us": {
-      "pnl_usd": 1071,
-      "pct": 0.78,
-      "total_start": 137593.69,
-      "total_end": 138664.64,
+      "pnl_usd": 3670,
+      "pct": 2.66,
+      "total_start": 138092.79,
+      "total_end": 143463.27,
+      "deposits_usd": 1700,
       "closes": 3,
       "daily": [
         {
@@ -17,15 +18,15 @@
         },
         {
           "date": "2026-12-15",
-          "pnl_usd": -145
+          "pnl_usd": -32
         },
         {
           "date": "2026-12-16",
-          "pnl_usd": 827
+          "pnl_usd": 3313
         }
       ],
-      "cash_pct_end": 24.79,
-      "cash_pct_start": 24.98,
+      "cash_pct_end": 26.85,
+      "cash_pct_start": 25.25,
       "top_gainers": [
         {
           "ticker": "TSLA",
@@ -68,12 +69,53 @@
     },
     "combined": {
       "fx_usdcny": 6.7146,
-      "total_usd_end": 295145,
-      "ytd_usd": 2642,
-      "ytd_pct": 1.94
+      "total_usd_end": 299943,
+      "ytd_usd": 5740,
+      "ytd_pct": 4.17
     },
     "partial": true,
-    "generated_at": "2026-12-17T00:07:24.316Z"
+    "user_operations": {
+      "locked": true,
+      "heading": "本周操作",
+      "items": [
+        {
+          "ticker": "GOOGL",
+          "label": "12/14 分红 $5.28 与 Other −$4.75，净额 +$0.53 计入现金与 Day 144 盈亏",
+          "direction": "up"
+        },
+        {
+          "ticker": "QQQ",
+          "label": "12/15 买入 +0.337893 股等值（IQQ 10 @ $21.37，按当日官方收盘 10×$21.17÷$626.53），投入 $213.70；12/16 买入 +0.675494 股等值（IQQ 10 @ $21.22 + 10 @ $21.46，按 12/16 官方收盘折算），投入 $426.80（23.577193 → 24.59058 股）",
+          "direction": "up"
+        },
+        {
+          "ticker": "DRAM",
+          "label": "12/15 展期：买回 DRAM 03/19/27 50 Put 1 张 @ $12.85，支出 $1,285；卖出开仓 DRAM 04/16/27 50 Put 1 张 @ $13.25，收入 $1,325。净现金 +$40。账本原到期日 2027-02-19 与买回合约对不上，未编造中间展期；最终空头记为 2027-04-16，权利金 $1,325",
+          "direction": "up"
+        },
+        {
+          "ticker": "SPCX",
+          "label": "12/15 展期净现金 +$76（买回 03/19/27 100 Put @ $2.09，卖出 04/16/27 100 Put @ $2.85）；12/16 再展期净现金 +$178（买回 04/16/27、卖出 06/17/27）。账本原到期日 2027-01-15 与买回 03/19/27 对不上，未编造中间展期；最终空头记为 2027-06-17，第二次展期无单独开仓权利金，权利金保留 12/15 开仓收入 $285",
+          "direction": "up"
+        },
+        {
+          "ticker": "SGOV",
+          "label": "12/15 买入 40 股 @ $100.57（252 → 292 股）。SGOV 本已计入现金、不进持仓，买入不增减台账现金",
+          "direction": "up"
+        },
+        {
+          "ticker": "NVDA",
+          "label": "12/16 卖出开仓 NVDA 12/17/27 120 Put 1 张 @ $23.00，权利金 $2,300 计入现金与 Day 146 盈亏；正股仍 20 股",
+          "direction": "up"
+        },
+        {
+          "ticker": "CASH",
+          "label": "12/16 入金 $1,700（累计入金 $30,700 → $32,400）；另含 QQQ Call 买入支出 $1 与 SPY 组合净支出 $1（均只记现金、不新增期权行）",
+          "direction": "up"
+        }
+      ]
+    },
+    "generated_at": "2026-12-17T06:17:17.629Z"
   },
   {
     "type": "week",
@@ -81,10 +123,10 @@
     "period_start": "2026-12-07",
     "period_end": "2026-12-11",
     "us": {
-      "pnl_usd": -6078,
-      "pct": -4.23,
+      "pnl_usd": -5579,
+      "pct": -3.88,
       "total_start": 143672.12,
-      "total_end": 137593.69,
+      "total_end": 138092.79,
       "closes": 5,
       "daily": [
         {
@@ -105,10 +147,10 @@
         },
         {
           "date": "2026-12-11",
-          "pnl_usd": 828
+          "pnl_usd": 1327
         }
       ],
-      "cash_pct_end": 24.98,
+      "cash_pct_end": 25.25,
       "cash_pct_start": 24.24,
       "top_gainers": [
         {
@@ -152,9 +194,9 @@
     },
     "combined": {
       "fx_usdcny": 6.7146,
-      "total_usd_end": 294074,
-      "ytd_usd": 1571,
-      "ytd_pct": 1.15
+      "total_usd_end": 294573,
+      "ytd_usd": 2070,
+      "ytd_pct": 1.52
     },
     "user_operations": {
       "locked": true,
@@ -178,6 +220,11 @@
         {
           "ticker": "SGOV",
           "label": "12/7 卖出 5 股 @ $100.48（257 → 252 股）。SGOV 本已计入现金、不进持仓，卖款 $502.40 不再加入台账现金",
+          "direction": "down"
+        },
+        {
+          "ticker": "TBIL",
+          "label": "12/11 卖出 10 股 @ $49.91，卖款 $499.10 加入台账现金并计入 Day 143 盈亏。用户更正「tbil加进现金」；不新建 TBIL 持仓",
           "direction": "down"
         }
       ]

@@ -30,7 +30,7 @@
     {
       "ticker": "GOOGL",
       "shares": 33.190709,
-      "price": 266.0,
+      "price": 266,
       "ttm_per_share": 0.86,
       "annual": 28.54,
       "yield_pct": 0.32
@@ -75,17 +75,17 @@
   "stock_yield_pct": 0.28,
   "sgov": {
     "ticker": "SGOV",
-    "shares": 252,
+    "shares": 292,
     "price": 100.58,
     "ttm_per_share": 3.666,
-    "annual": 923.83,
+    "annual": 1070.47,
     "yield_pct": 3.64,
     "last_div": 0.301,
     "last_div_date": "2026-10-01",
-    "run_rate_annual": 910.22,
+    "run_rate_annual": 1054.7,
     "run_rate_yield_pct": 3.59,
-    "label": "现金中的 SGOV（252 股）"
+    "label": "现金中的 SGOV（292 股）"
   },
-  "total_annual": 1212.05,
-  "monthly_avg": 101
+  "total_annual": 1358.69,
+  "monthly_avg": 113.22
 }

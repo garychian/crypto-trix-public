@@ -1,8 +1,8 @@
 {
   "date": "2026-12-14",
   "source": "public/data/holdings.json",
-  "total_usd": 137982.22,
-  "cash_usd": 34375.86,
+  "total_usd": 138481.85,
+  "cash_usd": 34875.49,
   "holdings": [
     {
       "ticker": "TSLA",
