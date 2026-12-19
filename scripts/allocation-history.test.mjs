@@ -31,8 +31,8 @@ test('every US snapshot file used by the picker is complete and has no SGOV/IQQ/
 test('latest official close snapshot still matches Day 148 holdings', () => {
   const s = load('2026-12-18-us.json');
   const data = snapshotToAllocData(s);
-  assert.equal(s.total_usd, 150860.4);
-  assert.equal(s.cash_usd, 38526.99);
+  assert.equal(s.total_usd, 150953.62);
+  assert.equal(s.cash_usd, 38337.72);
   const qqq = s.holdings.find((h) => h.ticker === 'QQQ');
   const nvda = s.holdings.find((h) => h.ticker === 'NVDA');
   assert.equal(qqq.shares, 24.59058);
@@ -254,12 +254,12 @@ test('every complete snapshot has reconstructable shares, unit cost, and cost to
 test('latest 12/18 unit costs and shares still match the official Day 148 ledger', () => {
   const s = load('2026-12-18-us.json');
   const view = snapshotToHoldingsView(s);
-  assert.equal(s.total_usd, 150860.4);
-  assert.equal(s.cash_usd, 38526.99);
+  assert.equal(s.total_usd, 150953.62);
+  assert.equal(s.cash_usd, 38337.72);
   assert.equal(holdings.as_of, '2026-12-18');
   assert.equal(holdings.day, 148);
-  assert.equal(holdings.total_assets_usd, 150860.4);
-  assert.equal(holdings.cash_usd, 38526.99);
+  assert.equal(holdings.total_assets_usd, 150953.62);
+  assert.equal(holdings.cash_usd, 38337.72);
   const official = Object.fromEntries(holdings.holdings.map((h) => [h.ticker, h]));
   assert.equal(view.rows.length, holdings.holdings.length);
   for (const row of view.rows) {

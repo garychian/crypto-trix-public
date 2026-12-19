@@ -5,10 +5,10 @@
     "period_start": "2026-12-14",
     "period_end": "2026-12-18",
     "us": {
-      "pnl_usd": 11067,
-      "pct": 8.01,
+      "pnl_usd": 11160,
+      "pct": 8.08,
       "total_start": 138092.79,
-      "total_end": 150860.4,
+      "total_end": 150953.62,
       "deposits_usd": 1700,
       "closes": 5,
       "daily": [
@@ -30,10 +30,10 @@
         },
         {
           "date": "2026-12-18",
-          "pnl_usd": 2923
+          "pnl_usd": 3016
         }
       ],
-      "cash_pct_end": 25.54,
+      "cash_pct_end": 25.4,
       "cash_pct_start": 25.25,
       "top_gainers": [
         {
@@ -67,9 +67,9 @@
     },
     "combined": {
       "fx_usdcny": 6.7146,
-      "total_usd_end": 307340,
-      "ytd_usd": 13137,
-      "ytd_pct": 9.54
+      "total_usd_end": 307434,
+      "ytd_usd": 13231,
+      "ytd_pct": 9.61
     },
     "user_operations": {
       "locked": true,
@@ -109,10 +109,25 @@
           "ticker": "CASH",
           "label": "12/16 入金 $1,700（累计入金 $30,700 → $32,400）；另含 QQQ Call 买入支出 $1 与 SPY 组合净支出 $1（均只记现金、不新增期权行）",
           "direction": "up"
+        },
+        {
+          "ticker": "GOOGL",
+          "label": "12/18 买入 +1 股 @ $281.50，投入 $281.50（33.190709 → 34.190709 股），成本合计 $4,574.48、每股 $133.79",
+          "direction": "up"
+        },
+        {
+          "ticker": "QQQ",
+          "label": "12/18 卖出 QQQ 等值标的 08/31/2027 25 Call 1 张 @ $0.80，权利金 $80.00 计入现金与 Day 148 盈亏；期权不盯市，仅记现金、不新增期权行",
+          "direction": "up"
+        },
+        {
+          "ticker": "CASH",
+          "label": "12/18 Other ISHARES TR +$12.23 现金入账并计入 Day 148 盈亏",
+          "direction": "up"
         }
       ]
     },
-    "generated_at": "2026-12-19T00:08:44.876Z"
+    "generated_at": "2026-12-19T05:05:14.999Z"
   },
   {
     "type": "week",

@@ -1,8 +1,8 @@
 {
   "date": "2026-12-18",
   "source": "public/data/holdings.json",
-  "total_usd": 150860.4,
-  "cash_usd": 38526.99,
+  "total_usd": 150953.62,
+  "cash_usd": 38337.72,
   "holdings": [
     {
       "ticker": "TSLA",
@@ -26,12 +26,12 @@
     },
     {
       "ticker": "GOOGL",
-      "shares": 33.190709,
+      "shares": 34.190709,
       "price": 282.49,
-      "mv": 9376.04,
-      "cost_total": 4292.98,
-      "cost": 129.34,
-      "display_shares": 33,
+      "mv": 9658.53,
+      "cost_total": 4574.48,
+      "cost": 133.79,
+      "display_shares": 34,
       "shares_source": "inferred"
     },
     {

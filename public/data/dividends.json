@@ -29,10 +29,10 @@
     },
     {
       "ticker": "GOOGL",
-      "shares": 33.190709,
+      "shares": 34.190709,
       "price": 282.49,
       "ttm_per_share": 0.86,
-      "annual": 28.54,
+      "annual": 29.4,
       "yield_pct": 0.3
     },
     {
@@ -70,8 +70,8 @@
     "EUV"
   ],
   "missing": [],
-  "stock_market_value": 112333,
-  "stock_subtotal": 291.35,
+  "stock_market_value": 112616,
+  "stock_subtotal": 292.21,
   "stock_yield_pct": 0.26,
   "sgov": {
     "ticker": "SGOV",
@@ -86,6 +86,6 @@
     "run_rate_yield_pct": 3.6,
     "label": "现金中的 SGOV（292 股）"
   },
-  "total_annual": 1361.82,
-  "monthly_avg": 113.49
+  "total_annual": 1362.68,
+  "monthly_avg": 113.56
 }
