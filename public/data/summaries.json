@@ -3,14 +3,14 @@
     "type": "week",
     "id": "2026-W51",
     "period_start": "2026-12-14",
-    "period_end": "2026-12-17",
+    "period_end": "2026-12-18",
     "us": {
-      "pnl_usd": 8144,
-      "pct": 5.9,
+      "pnl_usd": 11067,
+      "pct": 8.01,
       "total_start": 138092.79,
-      "total_end": 147937.49,
+      "total_end": 150860.4,
       "deposits_usd": 1700,
-      "closes": 4,
+      "closes": 5,
       "daily": [
         {
           "date": "2026-12-14",
@@ -27,37 +27,36 @@
         {
           "date": "2026-12-17",
           "pnl_usd": 4474
+        },
+        {
+          "date": "2026-12-18",
+          "pnl_usd": 2923
         }
       ],
-      "cash_pct_end": 26.04,
+      "cash_pct_end": 25.54,
       "cash_pct_start": 25.25,
       "top_gainers": [
         {
           "ticker": "TSLA",
-          "contribution_usd": 2605,
-          "price_pct": 7.69
-        },
-        {
-          "ticker": "AMD",
-          "contribution_usd": 695,
-          "price_pct": 20.68
+          "contribution_usd": 4284,
+          "price_pct": 12.65
         },
         {
           "ticker": "QQQ",
-          "contribution_usd": 632,
-          "price_pct": 4.19
+          "contribution_usd": 880,
+          "price_pct": 5.83
+        },
+        {
+          "ticker": "AMD",
+          "contribution_usd": 740,
+          "price_pct": 22.02
         }
       ],
       "top_losers": [
         {
           "ticker": "AAPL",
-          "contribution_usd": -60,
-          "price_pct": -2.93
-        },
-        {
-          "ticker": "MSFT",
-          "contribution_usd": -10,
-          "price_pct": -0.16
+          "contribution_usd": -5,
+          "price_pct": -0.26
         }
       ],
       "position_changes": []
@@ -68,11 +67,10 @@
     },
     "combined": {
       "fx_usdcny": 6.7146,
-      "total_usd_end": 304417,
-      "ytd_usd": 10214,
-      "ytd_pct": 7.42
+      "total_usd_end": 307340,
+      "ytd_usd": 13137,
+      "ytd_pct": 9.54
     },
-    "partial": true,
     "user_operations": {
       "locked": true,
       "heading": "本周操作",
@@ -114,7 +112,7 @@
         }
       ]
     },
-    "generated_at": "2026-12-18T00:12:08.886Z"
+    "generated_at": "2026-12-19T00:08:44.876Z"
   },
   {
     "type": "week",

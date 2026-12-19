@@ -28,10 +28,10 @@ test('every US snapshot file used by the picker is complete and has no SGOV/IQQ/
   }
 });
 
-test('latest official close snapshot still matches Day 147 holdings', () => {
-  const s = load('2026-12-17-us.json');
+test('latest official close snapshot still matches Day 148 holdings', () => {
+  const s = load('2026-12-18-us.json');
   const data = snapshotToAllocData(s);
-  assert.equal(s.total_usd, 147937.49);
+  assert.equal(s.total_usd, 150860.4);
   assert.equal(s.cash_usd, 38526.99);
   const qqq = s.holdings.find((h) => h.ticker === 'QQQ');
   const nvda = s.holdings.find((h) => h.ticker === 'NVDA');
@@ -39,7 +39,17 @@ test('latest official close snapshot still matches Day 147 holdings', () => {
   assert.equal(qqq.display_shares, 24.59);
   assert.equal(nvda.shares, 20);
   assert.equal(nvda.shares_source, 'exact');
-  assert.ok(data.items.find((x) => x.label === 'QQQ' && x.value === 16411.51));
+  assert.ok(data.items.find((x) => x.label === 'QQQ' && x.value === 16669.95));
+});
+
+test('Day 147 12/17 snapshot stays frozen after the 12/18 check-in', () => {
+  const s = load('2026-12-17-us.json');
+  assert.equal(s.total_usd, 147937.49);
+  assert.equal(s.cash_usd, 38526.99);
+  const qqq = s.holdings.find((h) => h.ticker === 'QQQ');
+  assert.equal(qqq.shares, 24.59058);
+  assert.equal(qqq.mv, 16411.51);
+  assert.equal(qqq.price, 667.39);
 });
 
 test('Day 146 12/16 snapshot stays frozen after the 12/17 check-in', () => {
@@ -191,7 +201,7 @@ test('us-index.json lists only complete snapshot dates, newest first, and omits 
     .map((f) => f.replace(/-us\.json$/, ''))
     .sort((a, b) => b.localeCompare(a));
   assert.deepEqual(index.dates, files);
-  assert.equal(index.as_of, '2026-12-17');
+  assert.equal(index.as_of, '2026-12-18');
   assert.equal(index.count, files.length);
   for (const gap of ['2026-10-05', '2026-10-08', '2026-10-12', '2026-10-15', '2026-11-26']) {
     assert.ok(!index.dates.includes(gap), 'must not invent ' + gap);
@@ -241,14 +251,14 @@ test('every complete snapshot has reconstructable shares, unit cost, and cost to
   }
 });
 
-test('latest 12/17 unit costs and shares still match the official Day 147 ledger', () => {
-  const s = load('2026-12-17-us.json');
+test('latest 12/18 unit costs and shares still match the official Day 148 ledger', () => {
+  const s = load('2026-12-18-us.json');
   const view = snapshotToHoldingsView(s);
-  assert.equal(s.total_usd, 147937.49);
+  assert.equal(s.total_usd, 150860.4);
   assert.equal(s.cash_usd, 38526.99);
-  assert.equal(holdings.as_of, '2026-12-17');
-  assert.equal(holdings.day, 147);
-  assert.equal(holdings.total_assets_usd, 147937.49);
+  assert.equal(holdings.as_of, '2026-12-18');
+  assert.equal(holdings.day, 148);
+  assert.equal(holdings.total_assets_usd, 150860.4);
   assert.equal(holdings.cash_usd, 38526.99);
   const official = Object.fromEntries(holdings.holdings.map((h) => [h.ticker, h]));
   assert.equal(view.rows.length, holdings.holdings.length);
