@@ -1,0 +1,152 @@
+{
+  "market_dates": [
+    "2026-12-21"
+  ],
+  "revised_closes": [],
+  "report_date_asia_shanghai": "2026-12-22",
+  "source": "用户券商 History 截图（Dec 21, 2026 一笔：Bought MSFT 4 shares @ $460.00）",
+  "fees": "No fee information provided; no fees invented",
+  "capital": {
+    "deposits_total_usd": 32400,
+    "capital_base_usd": 137723,
+    "deposit": null,
+    "note": "无入金，累计入金与资本基数不变"
+  },
+  "msft_buy": {
+    "date": "2026-12-21",
+    "shares_bought": 4,
+    "fill": 460.0,
+    "cash_out_usd": 1840.0,
+    "msft_shares": {
+      "before": 14.188236,
+      "after": 18.188236
+    },
+    "display_shares": {
+      "before": 14,
+      "after": 18
+    },
+    "cost_total": {
+      "before": 5491.05,
+      "after": 7331.05
+    },
+    "cost_per_share": {
+      "before": 387.01,
+      "after": 403.07
+    },
+    "close_price": 458.76,
+    "mv": {
+      "before": 6415.21,
+      "after": 8344.04
+    }
+  },
+  "unchanged": {
+    "qqq_shares": 24.59058,
+    "nvda_shares": 20,
+    "sgov_dividend_card_shares": 292,
+    "options": "5 open short puts unchanged"
+  },
+  "prices": {
+    "source": "Yahoo Finance v8 chart daily-bar official closes (query1, HTTP 200); no regularMarketPrice fallback",
+    "verified_2026_12_18": "Yahoo 12/18 daily closes match all 14 ledger prices in the 12/18 snapshot",
+    "close_2026_12_18": {
+      "TSLA": 393.33,
+      "QQQ": 677.9,
+      "GOOGL": 282.49,
+      "VOO": 670.7,
+      "MSFT": 452.15,
+      "NVDA": 141.22,
+      "AMD": 512.84,
+      "META": 712.46,
+      "AMZN": 264.38,
+      "BRK.B": 576.17,
+      "SPCX": 154.0,
+      "PLTR": 204.26,
+      "AAPL": 337.76,
+      "EUV": 19.08,
+      "SGOV": 100.29
+    },
+    "close_2026_12_21": {
+      "TSLA": 391.54,
+      "QQQ": 677.99,
+      "GOOGL": 290.16,
+      "VOO": 672.5,
+      "MSFT": 458.76,
+      "NVDA": 141.44,
+      "AMD": 504.94,
+      "META": 722.49,
+      "AMZN": 269.62,
+      "BRK.B": 577.74,
+      "SPCX": 151.77,
+      "PLTR": 207.04,
+      "AAPL": 342.01,
+      "EUV": 18.9,
+      "SGOV": 100.3
+    }
+  },
+  "cash_path": [
+    {
+      "date": "2026-12-18",
+      "cash_usd": 38337.72
+    },
+    {
+      "date": "2026-12-21",
+      "cash_usd": 36497.72,
+      "moves": [
+        "MSFT -1840.00"
+      ]
+    }
+  ],
+  "cash_path_text": "38337.72 - 1840.00 = 36497.72 (12/21)",
+  "previous_settlement": {
+    "day": 148,
+    "close_date": "2026-12-18",
+    "total_usd": 150953.62,
+    "cash_usd": 38337.72,
+    "stock_mv_usd": 112615.9,
+    "pnl_usd": 3016.13,
+    "checkin_pnl": 3016
+  },
+  "settlements": [
+    {
+      "day": 149,
+      "close_date": "2026-12-21",
+      "posting_date": "2026-12-22",
+      "stock_mv_usd": 114730.57,
+      "total_usd": 151228.29,
+      "cash_usd": 36497.72,
+      "pnl_usd": 274.67,
+      "checkin_pnl": 275,
+      "prior_total_usd": 150953.62
+    }
+  ],
+  "day_contributions_usd": {
+    "basis": "12/18 shares × (12/21 close − 12/18 close); MSFT new 4 shares marked from fill: 4 × (458.76 − 460.00) = −4.96",
+    "GOOGL": 262.24,
+    "MSFT_existing": 93.78,
+    "MSFT_new_vs_fill": -4.96,
+    "AMZN": 89.08,
+    "META": 60.54,
+    "PLTR": 41.7,
+    "AAPL": 25.9,
+    "VOO": 25.59,
+    "BRK.B": 10.99,
+    "NVDA": 4.4,
+    "QQQ": 2.21,
+    "EUV": -10.8,
+    "AMD": -63.2,
+    "SPCX": -89.2,
+    "TSLA": -173.63
+  },
+  "weeks": {
+    "2026-W52": {
+      "pnl_usd": 275,
+      "pct": 0.18,
+      "total_start": 150953.62,
+      "total_end": 151228.29,
+      "deposits_usd": 0,
+      "partial": true,
+      "ytd_usd": 13505,
+      "ytd_pct": 9.81
+    }
+  }
+}

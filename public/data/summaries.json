@@ -1,6 +1,85 @@
 [
   {
     "type": "week",
+    "id": "2026-W52",
+    "period_start": "2026-12-21",
+    "period_end": "2026-12-21",
+    "us": {
+      "pnl_usd": 275,
+      "pct": 0.18,
+      "total_start": 150953.62,
+      "total_end": 151228.29,
+      "closes": 1,
+      "daily": [
+        {
+          "date": "2026-12-21",
+          "pnl_usd": 275
+        }
+      ],
+      "cash_pct_end": 24.13,
+      "cash_pct_start": 25.4,
+      "top_gainers": [
+        {
+          "ticker": "GOOGL",
+          "contribution_usd": 262,
+          "price_pct": 2.72
+        },
+        {
+          "ticker": "MSFT",
+          "contribution_usd": 94,
+          "price_pct": 1.46
+        },
+        {
+          "ticker": "AMZN",
+          "contribution_usd": 89,
+          "price_pct": 1.98
+        }
+      ],
+      "top_losers": [
+        {
+          "ticker": "TSLA",
+          "contribution_usd": -174,
+          "price_pct": -0.46
+        },
+        {
+          "ticker": "SPCX",
+          "contribution_usd": -89,
+          "price_pct": -1.45
+        },
+        {
+          "ticker": "AMD",
+          "contribution_usd": -63,
+          "price_pct": -1.54
+        }
+      ],
+      "position_changes": []
+    },
+    "cn": {
+      "as_of": "2026-11-13",
+      "total_wan_end": 105.07
+    },
+    "combined": {
+      "fx_usdcny": 6.7146,
+      "total_usd_end": 307708,
+      "ytd_usd": 13505,
+      "ytd_pct": 9.81
+    },
+    "partial": true,
+    "user_operations": {
+      "locked": true,
+      "heading": "本周操作",
+      "items": [
+        {
+          "ticker": "MSFT",
+          "label": "12/21 买入 +4 股 @ $460.00，投入 $1,840.00（14.188236 → 18.188236 股），成本合计 $7,331.05、每股 $403.07",
+          "direction": "up"
+        }
+      ]
+    },
+    "generated_at": "2026-12-21T23:18:22.541Z"
+  },
+  {
+    "type": "week",
     "id": "2026-W51",
     "period_start": "2026-12-14",
     "period_end": "2026-12-18",

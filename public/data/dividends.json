@@ -1,36 +1,36 @@
 {
-  "as_of": "2026-12-18",
-  "source": "Yahoo Finance 过去 12 个月实际派息（TTM）；全部股票股数及价格按 2026-12-18 持仓和正规收盘对齐，QQQ 含折算等值股；每股派息仍为 2026-10-18 获取的 TTM；SGOV 股数按 12/15 买入 40 股后 292 股，价格对齐 12/18 官方收盘 $100.29",
+  "as_of": "2026-12-21",
+  "source": "Yahoo Finance 过去 12 个月实际派息（TTM）；全部股票股数及价格按 2026-12-21 持仓和正规收盘对齐，QQQ 含折算等值股，MSFT 股数按 12/21 买入 4 股后 18.188236 股；每股派息仍为 2026-10-18 获取的 TTM；SGOV 股数按 12/15 买入 40 股后 292 股，价格对齐 12/21 官方收盘 $100.30",
   "note": "税前估算，按过去 12 个月实际派息，不含期权收入",
   "stocks": [
     {
       "ticker": "VOO",
       "shares": 14.219352,
-      "price": 670.7,
+      "price": 672.5,
       "ttm_per_share": 7.428,
       "annual": 105.62,
-      "yield_pct": 1.11
+      "yield_pct": 1.1
     },
     {
       "ticker": "QQQ",
       "shares": 24.59058,
-      "price": 677.9,
+      "price": 677.99,
       "ttm_per_share": 3.091,
       "annual": 76.01,
       "yield_pct": 0.46
     },
     {
       "ticker": "MSFT",
-      "shares": 14.188236,
-      "price": 452.15,
+      "shares": 18.188236,
+      "price": 458.76,
       "ttm_per_share": 3.64,
-      "annual": 51.65,
-      "yield_pct": 0.81
+      "annual": 66.21,
+      "yield_pct": 0.79
     },
     {
       "ticker": "GOOGL",
       "shares": 34.190709,
-      "price": 282.49,
+      "price": 290.16,
       "ttm_per_share": 0.86,
       "annual": 29.4,
       "yield_pct": 0.3
@@ -38,7 +38,7 @@
     {
       "ticker": "META",
       "shares": 6.035647,
-      "price": 712.46,
+      "price": 722.49,
       "ttm_per_share": 2.1,
       "annual": 12.67,
       "yield_pct": 0.29
@@ -46,7 +46,7 @@
     {
       "ticker": "NVDA",
       "shares": 20,
-      "price": 141.22,
+      "price": 141.44,
       "ttm_per_share": 0.52,
       "annual": 10.4,
       "yield_pct": 0.37
@@ -54,7 +54,7 @@
     {
       "ticker": "AAPL",
       "shares": 6.095014,
-      "price": 337.76,
+      "price": 342.01,
       "ttm_per_share": 1.06,
       "annual": 6.46,
       "yield_pct": 0.31
@@ -70,13 +70,13 @@
     "EUV"
   ],
   "missing": [],
-  "stock_market_value": 112616,
-  "stock_subtotal": 292.21,
-  "stock_yield_pct": 0.26,
+  "stock_market_value": 114731,
+  "stock_subtotal": 306.77,
+  "stock_yield_pct": 0.27,
   "sgov": {
     "ticker": "SGOV",
     "shares": 292,
-    "price": 100.29,
+    "price": 100.3,
     "ttm_per_share": 3.666,
     "annual": 1070.47,
     "yield_pct": 3.66,
@@ -86,6 +86,6 @@
     "run_rate_yield_pct": 3.6,
     "label": "现金中的 SGOV（292 股）"
   },
-  "total_annual": 1362.68,
-  "monthly_avg": 113.56
+  "total_annual": 1377.24,
+  "monthly_avg": 114.77
 }

@@ -190,6 +190,9 @@ export function layoutNavLabels({
     for (let k = 1; k <= laneCount + 1; k++) {
       cands.push(clampX(mk(ex - 4, ey - 14 - k * rowH, 'end', 'above-step')));
     }
+    // just below the end dot and every deposit marker dot near the right edge
+    const dotsBottom = Math.max(...dots.map((b) => b.y1));
+    cands.push(clampX(mk(ex - 4, dotsBottom + 3 + asc, 'end', 'below-dots')));
     end = cands.find(free) || cands[0];
     end.text = text;
     end.ex = ex;

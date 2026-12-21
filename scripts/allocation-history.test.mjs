@@ -28,18 +28,33 @@ test('every US snapshot file used by the picker is complete and has no SGOV/IQQ/
   }
 });
 
-test('latest official close snapshot still matches Day 148 holdings', () => {
-  const s = load('2026-12-18-us.json');
+test('latest official close snapshot still matches Day 149 holdings', () => {
+  const s = load('2026-12-21-us.json');
   const data = snapshotToAllocData(s);
-  assert.equal(s.total_usd, 150953.62);
-  assert.equal(s.cash_usd, 38337.72);
+  assert.equal(s.total_usd, 151228.29);
+  assert.equal(s.cash_usd, 36497.72);
   const qqq = s.holdings.find((h) => h.ticker === 'QQQ');
   const nvda = s.holdings.find((h) => h.ticker === 'NVDA');
   assert.equal(qqq.shares, 24.59058);
   assert.equal(qqq.display_shares, 24.59);
   assert.equal(nvda.shares, 20);
   assert.equal(nvda.shares_source, 'exact');
-  assert.ok(data.items.find((x) => x.label === 'QQQ' && x.value === 16669.95));
+  assert.ok(data.items.find((x) => x.label === 'QQQ' && x.value === 16672.17));
+  const msft = s.holdings.find((h) => h.ticker === 'MSFT');
+  assert.equal(msft.shares, 18.188236);
+  assert.equal(msft.display_shares, 18);
+});
+
+test('Day 148 12/18 snapshot stays frozen after the 12/21 check-in', () => {
+  const s = load('2026-12-18-us.json');
+  assert.equal(s.total_usd, 150953.62);
+  assert.equal(s.cash_usd, 38337.72);
+  const qqq = s.holdings.find((h) => h.ticker === 'QQQ');
+  assert.equal(qqq.shares, 24.59058);
+  assert.equal(qqq.mv, 16669.95);
+  assert.equal(qqq.price, 677.9);
+  const msft = s.holdings.find((h) => h.ticker === 'MSFT');
+  assert.equal(msft.shares, 14.188236);
 });
 
 test('Day 147 12/17 snapshot stays frozen after the 12/18 check-in', () => {
@@ -201,7 +216,7 @@ test('us-index.json lists only complete snapshot dates, newest first, and omits 
     .map((f) => f.replace(/-us\.json$/, ''))
     .sort((a, b) => b.localeCompare(a));
   assert.deepEqual(index.dates, files);
-  assert.equal(index.as_of, '2026-12-18');
+  assert.equal(index.as_of, '2026-12-21');
   assert.equal(index.count, files.length);
   for (const gap of ['2026-10-05', '2026-10-08', '2026-10-12', '2026-10-15', '2026-11-26']) {
     assert.ok(!index.dates.includes(gap), 'must not invent ' + gap);
@@ -251,15 +266,15 @@ test('every complete snapshot has reconstructable shares, unit cost, and cost to
   }
 });
 
-test('latest 12/18 unit costs and shares still match the official Day 148 ledger', () => {
-  const s = load('2026-12-18-us.json');
+test('latest 12/21 unit costs and shares still match the official Day 149 ledger', () => {
+  const s = load('2026-12-21-us.json');
   const view = snapshotToHoldingsView(s);
-  assert.equal(s.total_usd, 150953.62);
-  assert.equal(s.cash_usd, 38337.72);
-  assert.equal(holdings.as_of, '2026-12-18');
-  assert.equal(holdings.day, 148);
-  assert.equal(holdings.total_assets_usd, 150953.62);
-  assert.equal(holdings.cash_usd, 38337.72);
+  assert.equal(s.total_usd, 151228.29);
+  assert.equal(s.cash_usd, 36497.72);
+  assert.equal(holdings.as_of, '2026-12-21');
+  assert.equal(holdings.day, 149);
+  assert.equal(holdings.total_assets_usd, 151228.29);
+  assert.equal(holdings.cash_usd, 36497.72);
   const official = Object.fromEntries(holdings.holdings.map((h) => [h.ticker, h]));
   assert.equal(view.rows.length, holdings.holdings.length);
   for (const row of view.rows) {
@@ -280,6 +295,11 @@ test('latest 12/18 unit costs and shares still match the official Day 148 ledger
   assert.equal(nvda.cost, 151.55);
   assert.equal(nvda.cost_total, 3031.05);
   assert.ok(!view.rows.some((r) => r.ticker === 'SGOV' || r.ticker === 'IQQ'));
+  const msft = view.rows.find((r) => r.ticker === 'MSFT');
+  assert.equal(msft.shares, 18.188236);
+  assert.equal(msft.display_shares, 18);
+  assert.equal(msft.cost_total, 7331.05);
+  assert.equal(msft.cost, 403.07);
 });
 
 test('11/20 and 11/23 mid-range trade dates keep booked QQQ-equivalent and NVDA cost basis', () => {
