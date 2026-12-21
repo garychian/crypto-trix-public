@@ -10,6 +10,8 @@
  * day change / change since range start), clip-reveal draw-in animation.
  */
 
+import { layoutNavLabels, estimateTextWidth } from './lib/nav-labels.js';
+
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const RANGES = {
   // week/month = calendar period (Mon–latest / month-start–latest), same window as
@@ -255,6 +257,32 @@ function pickAxisTicks(n, maxTicks) {
   return out;
 }
 
+let _measureCtx;
+/** Measure SVG label text width with canvas (falls back to an estimate). */
+function measureLabel(text, kind) {
+  const size = kind === 'end' ? 12 : 11;
+  try {
+    if (typeof document !== 'undefined') {
+      _measureCtx ||= document.createElement('canvas').getContext('2d');
+      if (_measureCtx) {
+        const fam =
+          (typeof getComputedStyle !== 'undefined' &&
+            getComputedStyle(document.body).fontFamily) ||
+          'sans-serif';
+        _measureCtx.font = `800 ${size}px ${fam}`;
+        const w = _measureCtx.measureText(text).width;
+        if (w > 0) {
+          const spacing = kind === 'dep' ? 0.02 * size * Math.max(0, text.length - 1) : 0;
+          return w + spacing + 1; // small safety margin
+        }
+      }
+    }
+  } catch {
+    /* ignore */
+  }
+  return estimateTextWidth(text, size);
+}
+
 export function mountEquityChart(root, { points, defaultRange = 'month', deposits = [] } = {}) {
   if (!root) return { destroy() {} };
 
@@ -404,12 +432,36 @@ export function mountEquityChart(root, { points, defaultRange = 'month', deposit
     }
     const pad = padFor();
     const innerW = W - pad.l - pad.r;
-    const innerH = H - pad.t - pad.b;
     const ys = slice.map((p) => p.equity);
     const sc = yScale(ys);
     const n = slice.length;
+    // Label layout (deposit labels + end value) with collision avoidance.
+    // Stacked deposit labels may need extra top headroom → padTop ≥ pad.t.
+    const depByDate = new Map(depositList.map((d) => [d.date, d]));
+    const labelSlice = slice.map((p, i) => {
+      const dep = depByDate.get(p.date);
+      const row = { equity: p.equity };
+      if (dep) {
+        row.dep = {
+          amount: dep.amount,
+          text: '入金 +$' + Math.round(Math.abs(dep.amount)).toLocaleString('en-US'),
+        };
+      }
+      if (i === n - 1) row.endText = fmtFull(p.equity);
+      return row;
+    });
+    const labels = layoutNavLabels({
+      W,
+      H,
+      pad,
+      scale: sc,
+      slice: labelSlice,
+      measure: measureLabel,
+    });
+    const padTop = labels.padTop;
+    const innerH = H - padTop - pad.b;
     const px = (i) => pad.l + (n > 1 ? (i / (n - 1)) * innerW : innerW / 2);
-    const py = (v) => pad.t + (1 - (v - sc.min) / (sc.max - sc.min)) * innerH;
+    const py = (v) => padTop + (1 - (v - sc.min) / (sc.max - sc.min)) * innerH;
     const pts = slice.map((p, i) => [px(i), py(p.equity)]);
     geo = { pad, innerW, innerH, px, py, pts };
 
@@ -445,38 +497,31 @@ export function mountEquityChart(root, { points, defaultRange = 'month', deposit
       .join('');
 
     // Deposit markers (capital.json) — annotation only; never added to pnl/equity.
+    // Labels are placed by layoutNavLabels(): clamped inside the plot and
+    // staggered into rows when they would overlap each other.
     if (depEl) {
-      const yTop = pad.t + 2;
-      const yBot = H - pad.b;
-      depEl.innerHTML = depositList
-        .map((dep) => {
-          const i = slice.findIndex((p) => p.date === dep.date);
-          if (i < 0) return '';
-          const x = px(i);
-          const y = py(slice[i].equity);
-          const label = '入金 +$' + Math.round(Math.abs(dep.amount)).toLocaleString('en-US');
-          const labelX = x + 8 > W - pad.r - 70 ? x - 8 : x + 8;
-          const anchor = labelX < x ? 'end' : 'start';
-          return (
-            `<line class="eq-dep-line" x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${yTop}" y2="${yBot}"/>` +
-            `<circle class="eq-dep-dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.5"/>` +
-            `<circle class="eq-dep-dot-core" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.6"/>` +
-            `<text class="eq-dep-label" x="${labelX.toFixed(1)}" y="${(yTop + 11).toFixed(1)}" text-anchor="${anchor}">${label}</text>`
-          );
-        })
+      depEl.innerHTML = labels.deposits
+        .map(
+          (d) =>
+            `<line class="eq-dep-line" x1="${d.x.toFixed(1)}" x2="${d.x.toFixed(1)}" y1="${d.lineTop.toFixed(1)}" y2="${d.lineBottom.toFixed(1)}"/>` +
+            `<circle class="eq-dep-dot" cx="${d.x.toFixed(1)}" cy="${d.y.toFixed(1)}" r="5.5"/>` +
+            `<circle class="eq-dep-dot-core" cx="${d.x.toFixed(1)}" cy="${d.y.toFixed(1)}" r="2.6"/>` +
+            `<text class="eq-dep-label" x="${d.labelX.toFixed(1)}" y="${d.baseline.toFixed(1)}" text-anchor="${d.anchor}">${d.text}</text>`
+        )
         .join('');
     }
 
-    // end point: glowing dot + latest value
+    // end point: glowing dot + latest value (placed clear of deposit labels)
     const [ex, ey] = pts[n - 1];
     [endHalo, endDot].forEach((c) => {
       c.setAttribute('cx', ex.toFixed(1));
       c.setAttribute('cy', ey.toFixed(1));
     });
+    const endPos = labels.end;
     endLabel.textContent = fmtFull(slice[n - 1].equity);
-    endLabel.setAttribute('x', (ex - 4).toFixed(1));
-    endLabel.setAttribute('y', (ey - 14).toFixed(1));
-    endLabel.setAttribute('text-anchor', 'end');
+    endLabel.setAttribute('x', (endPos ? endPos.x : ex - 4).toFixed(1));
+    endLabel.setAttribute('y', (endPos ? endPos.baseline : ey - 14).toFixed(1));
+    endLabel.setAttribute('text-anchor', endPos ? endPos.anchor : 'end');
     endEl.removeAttribute('hidden');
 
     // header stats
