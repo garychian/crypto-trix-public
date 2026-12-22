@@ -75,6 +75,84 @@ export function fitContentInFrame(srcW, srcH, box = xPostContentBox()) {
   };
 }
 
+/**
+ * Holdings PNG typography, sized so the rows fill the 16:9 content box.
+ * Sizes are logical px on the 1600×900 frame (the PNG is 2×). 14 rows → ticker 24 / numbers 22 /
+ * weight 17 / column header 16; as rows are added the type eases down (never below the floors),
+ * and the card is only scaled down by fitContentInFrame if it still overflows.
+ */
+export function holdingsExportMetrics(rowCount, boxHeight = xPostContentBox().height) {
+  const n = Math.max(1, Math.round(Number(rowCount) || 1));
+  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+  const r1 = (v) => Math.round(v * 10) / 10;
+  // budget per row: card padding (18) + column header (~50)
+  const perRow = (boxHeight - 68) / n;
+  const k = clamp(perRow / 49.8, 0.62, 1); // 1 at 14 rows
+  return {
+    rows: n,
+    fillHeight: boxHeight,
+    ticker: r1(clamp(24 * k, 16, 24)),
+    weight: r1(clamp(17 * k, 12.5, 17)),
+    num: r1(clamp(22 * k, 15, 22)),
+    head: r1(clamp(16 * k, 12, 16)),
+    bar: Math.round(clamp(96 * k, 56, 96)),
+    rowPad: r1(clamp(6 * k, 3, 6)),
+  };
+}
+
+/**
+ * Prepare the off-screen holdings export clone: large-type CSS variables, a weight bar next to each
+ * weight badge (length ∝ weight / max weight), pill wrappers on 涨跌 / 较成本, and a min-height equal
+ * to the content box so the rows stretch to fill the frame (no dead bands above/below the card).
+ */
+function prepareHoldingsExport(clone) {
+  if (!clone || !clone.classList.contains('snap-export-holdings')) return;
+  const tables = [...clone.querySelectorAll('table.data')];
+  const rowCount = tables.reduce((m, t) => Math.max(m, t.tBodies[0] ? t.tBodies[0].rows.length : 0), 0);
+  const m = holdingsExportMetrics(rowCount || 14);
+  const set = (k, v) => clone.style.setProperty(k, v);
+  set('--hx-ticker', m.ticker + 'px');
+  set('--hx-weight', m.weight + 'px');
+  set('--hx-num', m.num + 'px');
+  set('--hx-head', m.head + 'px');
+  set('--hx-bar', m.bar + 'px');
+  set('--hx-row-pad', m.rowPad + 'px');
+  clone.style.setProperty('min-height', m.fillHeight + 'px', 'important');
+
+  const badges = [...clone.querySelectorAll('.t-tick .w-badge')];
+  const vals = badges.map((b) => parseFloat(b.textContent)).filter((v) => Number.isFinite(v) && v > 0);
+  const max = vals.length ? Math.max(...vals) : 0;
+  for (const b of badges) {
+    if (b.nextElementSibling && b.nextElementSibling.classList.contains('hx-bar')) continue;
+    const v = parseFloat(b.textContent);
+    const pct = max > 0 && Number.isFinite(v) && v > 0 ? Math.max(3, (v / max) * 100) : 0;
+    const bar = document.createElement('span');
+    bar.className = 'hx-bar';
+    bar.setAttribute('aria-hidden', 'true');
+    const fill = document.createElement('i');
+    fill.style.width = pct.toFixed(1) + '%';
+    bar.appendChild(fill);
+    b.after(bar);
+  }
+  for (const t of tables) {
+    const heads = t.tHead && t.tHead.rows[0] ? [...t.tHead.rows[0].cells] : [];
+    const idx = heads
+      .map((th, i) => [th.textContent.trim(), i])
+      .filter(([txt]) => txt === '涨跌' || txt === '较成本')
+      .map(([, i]) => i);
+    for (const tr of t.tBodies[0] ? [...t.tBodies[0].rows] : []) {
+      for (const i of idx) {
+        const td = tr.cells[i];
+        if (!td || td.querySelector(':scope > span')) continue;
+        const span = document.createElement('span');
+        while (td.firstChild) span.appendChild(td.firstChild);
+        td.appendChild(span);
+        td.classList.add('hx-pill');
+      }
+    }
+  }
+}
+
 const CAMERA_SVG =
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
   '<path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2.2l1.1-1.7A1.5 1.5 0 0 1 10.05 4.6h3.9a1.5 1.5 0 0 1 1.25.7L16.3 7h2.2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/>' +
@@ -292,7 +370,7 @@ function fitText(g, text, maxW) {
   return t + '…';
 }
 
-async function compose(card, cssW, cssH, pr, meta) {
+async function compose(card, cssW, cssH, pr, meta, big = false) {
   const { W, H, padX } = frameSize();
   const fit = fitContentInFrame(cssW, cssH);
   const c = document.createElement('canvas');
@@ -330,39 +408,40 @@ async function compose(card, cssW, cssH, pr, meta) {
   const p = shanghaiParts();
   const logo = await loadImage('/favicon.svg');
   const ly = 16;
-  if (logo) g.drawImage(logo, padX, ly, 36, 36);
+  const logoS = big ? 46 : 36;
+  if (logo) g.drawImage(logo, padX, ly, logoS, logoS);
   else {
     g.fillStyle = GOLD;
-    rrect(g, padX, ly, 36, 36, 9);
+    rrect(g, padX, ly, logoS, logoS, 9);
     g.fill();
   }
   g.textBaseline = 'alphabetic';
   g.textAlign = 'right';
   g.fillStyle = '#E8EBF0';
-  g.font = `700 15px ${FONT}`;
+  g.font = `700 ${big ? 20 : 15}px ${FONT}`;
   const when = `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute}`;
   g.fillText(when, W - padX, ly + 18);
   g.fillStyle = '#69707C';
-  g.font = `500 11.5px ${FONT}`;
+  g.font = `600 ${big ? 15 : 11.5}px ${FONT}`;
   g.fillText('Asia/Shanghai · UTC+8', W - padX, ly + 36);
   const rightW = Math.max(g.measureText('Asia/Shanghai · UTC+8').width, 130) + 20;
 
-  const tx = padX + 50;
+  const tx = padX + (big ? 60 : 50);
   const maxTitle = W - padX - rightW - tx;
   g.textAlign = 'left';
   g.fillStyle = '#F2F4F7';
-  g.font = `800 21px ${FONT}`;
+  g.font = `800 ${big ? 31 : 21}px ${FONT}`;
   const brandOnly = meta.title === 'CryptoTrix';
-  g.fillText(fitText(g, meta.title, maxTitle), tx, ly + 17);
-  g.font = `600 12.5px ${FONT}`;
+  g.fillText(fitText(g, meta.title, maxTitle), tx, ly + (big ? 21 : 17));
+  g.font = `600 ${big ? 18 : 12.5}px ${FONT}`;
   let sx = tx;
   g.fillStyle = GOLD;
   const brand = brandOnly ? '@CryptoTrix1' : 'CryptoTrix';
-  g.fillText(brand, sx, ly + 35);
+  g.fillText(brand, sx, ly + (big ? 44 : 35));
   sx += g.measureText(brand).width;
   if (meta.sub) {
     g.fillStyle = '#9AA4B2';
-    g.fillText(fitText(g, '  ·  ' + meta.sub, maxTitle - (sx - tx)), sx, ly + 35);
+    g.fillText(fitText(g, '  ·  ' + meta.sub, maxTitle - (sx - tx)), sx, ly + (big ? 44 : 35));
   }
 
   // card fitted into the 16:9 content box (contain, no crop, no upscale)
@@ -393,11 +472,11 @@ async function compose(card, cssW, cssH, pr, meta) {
   g.stroke();
   g.textAlign = 'left';
   g.fillStyle = GOLD;
-  g.font = `800 14px ${FONT}`;
+  g.font = `800 ${big ? 20 : 14}px ${FONT}`;
   g.fillText('@CryptoTrix1', padX, fy + 34);
   g.textAlign = 'right';
   g.fillStyle = '#69707C';
-  g.font = `600 12px ${FONT}`;
+  g.font = `600 ${big ? 16 : 12}px ${FONT}`;
   g.fillText('#NFA · Not financial advice', W - padX, fy + 34);
   return { canvas: c, stamp: `${p.year}${p.month}${p.day}-${p.hour}${p.minute}` };
 }
@@ -567,6 +646,7 @@ export async function snapshotElement(el, name = 'card', opts = {}) {
     const meta = metaFor(el, opts);
     const built = buildExportClone(el, opts);
     stage = built.stage;
+    prepareHoldingsExport(built.clone);
     maybeFitHoldingsTable(built.clone);
     const rect = built.clone.getBoundingClientRect();
     const cssW = Math.ceil(rect.width);
@@ -574,7 +654,8 @@ export async function snapshotElement(el, name = 'card', opts = {}) {
     const { W, H } = frameSize();
     const pr = pickRatio(W, H);
     const raw = await render(built.clone, pr);
-    const { canvas, stamp } = await compose(raw, cssW, cssH, pr, meta);
+    const isHoldings = built.clone.classList.contains('snap-export-holdings');
+    const { canvas, stamp } = await compose(raw, cssW, cssH, pr, meta, isHoldings);
     raw.width = raw.height = 0; // free memory early (iOS)
     stage.remove();
     stage = null;

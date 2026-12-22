@@ -112,3 +112,36 @@ test('page holdings tables and the X export omit 股数, 买入单价, and 买�
   }
   assert.match(exportCss, /keep 标的, 现价, 涨跌/);
 });
+
+import { holdingsExportMetrics } from '../src/lib/snapshot.js';
+
+test('holdings export type is large at 14 rows and eases down for 15–18 rows', () => {
+  const m14 = holdingsExportMetrics(14);
+  assert.ok(m14.ticker >= 22 && m14.ticker <= 24, 'ticker ~22–24px at 14 rows, got ' + m14.ticker);
+  assert.ok(m14.num >= 20 && m14.num <= 22, 'numbers ~20–22px at 14 rows, got ' + m14.num);
+  assert.ok(m14.weight >= 16 && m14.weight <= 18, 'weight ~16–18px at 14 rows, got ' + m14.weight);
+  assert.ok(m14.head >= 14, 'column headers enlarged, got ' + m14.head);
+  assert.equal(m14.fillHeight, xPostContentBox().height);
+  let prev = m14;
+  for (const n of [15, 16, 17, 18]) {
+    const m = holdingsExportMetrics(n);
+    assert.ok(m.ticker <= prev.ticker && m.num <= prev.num, 'type should not grow with more rows');
+    assert.ok(m.ticker >= 16 && m.num >= 15, 'type stays legible at ' + n + ' rows');
+    prev = m;
+  }
+  // degenerate input falls back to a sane size
+  assert.equal(holdingsExportMetrics(0).ticker, holdingsExportMetrics(1).ticker);
+});
+
+test('holdings export decoration stays export-only and keeps the privacy rules', () => {
+  const js = fs.readFileSync(path.join(root, 'src/lib/snapshot.js'), 'utf8');
+  assert.match(js, /prepareHoldingsExport\(built\.clone\)/);
+  assert.match(js, /hx-bar/, 'weight bar added to the export clone');
+  const css = fs.readFileSync(path.join(root, 'src/styles/fund.css'), 'utf8');
+  // large-type rules only target the export clone
+  for (const line of css.split('\n')) {
+    if (/--hx-|\.hx-bar|hx-pill/.test(line) && line.includes('{')) {
+      assert.ok(line.includes('.snap-export-holdings'), 'export-only selector: ' + line.trim());
+    }
+  }
+});
