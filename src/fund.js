@@ -1,5 +1,6 @@
 import './nav.js';
 import { attachSnapshotButton, xPostContentBox } from './lib/snapshot.js';
+import { registerPortraitData, isoWeek } from './lib/holdings-portrait.js';
 import { renderDividendCard } from './dividends.js';
 import { DEMO_NOTES } from './data/demo.js';
 import { loadHoldingsData, holdingsSourceBadge, markToMarketTotal } from './lib/holdings.js';
@@ -57,6 +58,7 @@ let options = [];
 let cashUSD = null;
 let notes = { ...DEMO_NOTES };
 let snapshotDay = null;
+let portraitLive = null; // latest computed values for the 4:5 holdings export
 let capital = null;
 let checkins = null;
 let snapshotTotal = null;
@@ -907,6 +909,17 @@ function computeAndRender() {
       minute: '2-digit',
     });
 
+  portraitLive = {
+    day: dayN,
+    closeDate: (holdingsMeta && holdingsMeta.as_of) || null,
+    dayPnl: settledDay ?? dailyPnL,
+    totalAssets,
+    cash: cashUSD,
+    stocksMV: cashUSD != null && Number.isFinite(totalAssets) ? totalAssets - cashUSD : holdingsMV,
+    week: wtd ? { pnl: wtd.pnl, pct: wtd.pct } : null,
+    ytd: ytd ? { pnl: ytd.profit, pct: ytd.pct } : null,
+  };
+
   const m = marketStatus();
   document.getElementById('mkt').innerHTML =
     '<span class="dot ' +
@@ -980,6 +993,34 @@ async function boot() {
   });
 }
 
+/**
+ * Data for the 4:5 portrait holdings export: headline figures from the latest computeAndRender,
+ * rows from the live holdings ledger + live quotes (independent of a historical allocation view).
+ */
+registerPortraitData(() => {
+  if (!portraitLive || !holdings.length) return null;
+  const rows = holdings
+    .filter((h) => String(h.ticker || '').toUpperCase() !== 'SGOV')
+    .map((h) => {
+      const p = getP(h);
+      const mv = mvOf(h);
+      return {
+        ticker: h.ticker,
+        weight: h.weight,
+        price: p ? p.price : null,
+        cp: p ? p.changePct || 0 : null,
+        costRet: costRetOf(mv, costOf(h)),
+      };
+    });
+  const closeDate = portraitLive.closeDate;
+  const series = (checkins && checkins.series) || [];
+  const hit = [...series].reverse().find((r) => r && (r.day === portraitLive.day || (closeDate && r.close_date === closeDate)));
+  const postDate =
+    (hit && hit.date) ||
+    new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  return { ...portraitLive, postDate, weekNo: isoWeek(closeDate), rows };
+});
+
 [
   ['#stat-cards', 'fund-stats'],
   ['#equity-chart', 'nav-chart'],
@@ -999,6 +1040,8 @@ async function boot() {
       exportWidth: xPostContentBox().width,
       maxExportWidth: xPostContentBox().width,
       exportClass: 'snap-export-holdings',
+      // X check-in card: 4:5 portrait (2160×2700). Other cards keep the 16:9 frame.
+      format: 'portrait-4x5',
     },
   ],
   ['#dividend-card', 'dividends'],

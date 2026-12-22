@@ -11,6 +11,7 @@
  * Delivery: desktop → download; mobile → navigator.share({files}) when supported, else a full-screen
  * preview (long-press to save) with share/download/close.
  */
+import { X_PORTRAIT_EXPORT, buildPortraitHTML, getPortraitData } from './holdings-portrait.js';
 
 const BG = '#0B0D10';
 const GOLD = '#F0B90B';
@@ -150,6 +151,38 @@ function prepareHoldingsExport(clone) {
         td.classList.add('hx-pill');
       }
     }
+  }
+}
+
+/**
+ * Render the 4:5 portrait holdings check-in card (1080×1350 @2× = 2160×2700) from live page data.
+ * Returns null when the data provider has nothing yet (caller falls back to the 16:9 export).
+ */
+async function renderPortraitHoldings() {
+  const data = getPortraitData();
+  if (!data || !Array.isArray(data.rows) || !data.rows.length) return null;
+  const stage = document.createElement('div');
+  stage.className = 'snap-stage';
+  stage.setAttribute('aria-hidden', 'true');
+  stage.innerHTML = buildPortraitHTML(data);
+  document.body.appendChild(stage);
+  try {
+    const card = stage.firstElementChild;
+    const x = X_PORTRAIT_EXPORT;
+    const pr = Math.max(0.5, Math.floor(Math.min(x.pixelRatio, Math.sqrt(MAX_PIXELS / (x.cssWidth * x.cssHeight))) * 100) / 100);
+    const raw = await render(card, pr);
+    const c = document.createElement('canvas');
+    c.width = Math.round((x.width / x.pixelRatio) * pr);
+    c.height = Math.round((x.height / x.pixelRatio) * pr);
+    const g = c.getContext('2d');
+    g.fillStyle = BG;
+    g.fillRect(0, 0, c.width, c.height);
+    g.drawImage(raw, 0, 0, c.width, c.height);
+    raw.width = raw.height = 0;
+    const p = shanghaiParts();
+    return { canvas: c, stamp: `${p.year}${p.month}${p.day}-${p.hour}${p.minute}` };
+  } finally {
+    stage.remove();
   }
 }
 
@@ -633,7 +666,7 @@ function maybeFitHoldingsTable(clone) {
  * @param {Element} el
  * @param {string} name   file-name slug
  * @param {{ title?: string|Function, sub?: string|Function, exportWidth?: number, maxExportWidth?: number,
- *           exportClass?: string }} [opts]
+ *           exportClass?: string, format?: 'portrait-4x5' }} [opts]
  */
 export async function snapshotElement(el, name = 'card', opts = {}) {
   if (busy || !el) return;
@@ -644,6 +677,17 @@ export async function snapshotElement(el, name = 'card', opts = {}) {
   try {
     await settle();
     const meta = metaFor(el, opts);
+    if (opts.format === 'portrait-4x5') {
+      const portrait = await renderPortraitHoldings();
+      if (portrait) {
+        const blob = await new Promise((res) => portrait.canvas.toBlob(res, 'image/png'));
+        portrait.canvas.width = portrait.canvas.height = 0;
+        if (!blob) throw new Error('toBlob failed');
+        document.documentElement.classList.remove('snap-capturing');
+        await deliver(blob, `cryptotrix-${name}-${portrait.stamp}.png`);
+        return;
+      }
+    }
     const built = buildExportClone(el, opts);
     stage = built.stage;
     prepareHoldingsExport(built.clone);
