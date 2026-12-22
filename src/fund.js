@@ -1,6 +1,6 @@
 import './nav.js';
 import { attachSnapshotButton, xPostContentBox } from './lib/snapshot.js';
-import { registerPortraitData, isoWeek } from './lib/holdings-portrait.js';
+import { registerPortraitData, isoWeek, resolvePortraitDayPnl } from './lib/holdings-portrait.js';
 import { renderDividendCard } from './dividends.js';
 import { DEMO_NOTES } from './data/demo.js';
 import { loadHoldingsData, holdingsSourceBadge, markToMarketTotal } from './lib/holdings.js';
@@ -912,7 +912,8 @@ function computeAndRender() {
   portraitLive = {
     day: dayN,
     closeDate: (holdingsMeta && holdingsMeta.as_of) || null,
-    dayPnl: settledDay ?? dailyPnL,
+    quotePnl: dailyPnL,
+    liveQuotes: srcLabel === 'live',
     totalAssets,
     cash: cashUSD,
     stocksMV: cashUSD != null && Number.isFinite(totalAssets) ? totalAssets - cashUSD : holdingsMV,
@@ -1018,7 +1019,17 @@ registerPortraitData(() => {
   const postDate =
     (hit && hit.date) ||
     new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
-  return { ...portraitLive, postDate, weekNo: isoWeek(closeDate), rows };
+  // Settled close outside regular hours → official check-in P&L for close_date === as_of (heatmap),
+  // so a same-day buy doesn't inflate the hero via the raw quote sum.
+  const dayPnl = resolvePortraitDayPnl({
+    asOf: closeDate,
+    checkins,
+    dailyPnl: holdingsMeta && holdingsMeta.daily_pnl,
+    quotePnl: portraitLive.quotePnl,
+    marketOpen: marketStatus().open,
+    liveQuotes: portraitLive.liveQuotes,
+  });
+  return { ...portraitLive, dayPnl, postDate, weekNo: isoWeek(closeDate), rows };
 });
 
 [

@@ -48,6 +48,31 @@ export function getPortraitData() {
   }
 }
 
+/**
+ * Hero 当日盈利 for the 4:5 portrait export.
+ *
+ * The raw quote sum Σ shares×(price − prevClose) counts the whole day's move on shares bought that
+ * day (e.g. 12/21 MSFT 4 @ $460 → +$304 instead of the settled +$275). So when the US regular
+ * session is NOT in progress and the page is showing the settled close (holdings.as_of):
+ *   1. the official check-in in fund-checkins.json whose close_date === holdings.as_of (heatmap value)
+ *   2. else holdings.json daily_pnl (if numeric and dated to as_of)
+ *   3. else the quote sum.
+ * While the regular session is in progress (and the quotes are live) the live intraday quote sum is kept.
+ */
+export function resolvePortraitDayPnl({ asOf, checkins, dailyPnl, quotePnl, marketOpen = false, liveQuotes = true } = {}) {
+  const quote = num(quotePnl);
+  if (marketOpen && liveQuotes) return quote;
+  const series = Array.isArray(checkins) ? checkins : checkins && Array.isArray(checkins.series) ? checkins.series : [];
+  if (asOf) {
+    const hit = [...series].reverse().find((r) => r && r.close_date === asOf && num(r.pnl) != null);
+    if (hit) return num(hit.pnl);
+    if (dailyPnl && typeof dailyPnl === 'object' && dailyPnl.close_date === asOf && num(dailyPnl.pnl_usd) != null) {
+      return num(dailyPnl.pnl_usd);
+    }
+  }
+  return quote;
+}
+
 const finite = (v) => v != null && Number.isFinite(Number(v));
 const num = (v) => (finite(v) ? Number(v) : null);
 

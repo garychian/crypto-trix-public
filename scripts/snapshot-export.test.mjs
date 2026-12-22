@@ -307,3 +307,45 @@ test('portrait sign formatting and hero label', () => {
   assert.ok(loss.includes('-1.20%'));
   assert.ok(loss.includes('#F6465D'));
 });
+
+// ── portrait hero 当日盈利: settled check-in precedence ──
+import { resolvePortraitDayPnl } from '../src/lib/holdings-portrait.js';
+
+const day149 = {
+  asOf: '2026-12-21',
+  checkins: { series: [{ close_date: '2026-12-18', pnl: 3016, day: 148 }, { close_date: '2026-12-21', pnl: 275, day: 149 }] },
+  dailyPnl: { close_date: '2026-12-21', pnl_usd: 274.67 },
+  quotePnl: 304.1, // raw Σ shares×(close − prevClose), inflated by the 12/21 MSFT 4-share buy
+};
+
+test('portrait hero uses the official settled check-in P&L when the market is closed', () => {
+  assert.equal(resolvePortraitDayPnl({ ...day149, marketOpen: false, liveQuotes: true }), 275);
+  const html = buildPortraitHTML(portraitSample(14, { dayPnl: resolvePortraitDayPnl({ ...day149, marketOpen: false }) }));
+  assert.ok(html.includes('当日盈利 · 12/21 收盘'));
+  assert.ok(html.includes('+$275'));
+  assert.equal(html.includes('+$304'), false);
+  // weekend / holiday: still settled
+  assert.equal(resolvePortraitDayPnl({ ...day149, marketOpen: false, liveQuotes: false }), 275);
+});
+
+test('portrait hero falls back to holdings daily_pnl, then the quote sum, when closed without a check-in', () => {
+  assert.equal(resolvePortraitDayPnl({ ...day149, checkins: { series: [{ close_date: '2026-12-18', pnl: 3016 }] }, marketOpen: false }), 274.67);
+  assert.equal(resolvePortraitDayPnl({ ...day149, checkins: null, marketOpen: false }), 274.67);
+  // stale daily_pnl (other close date) is not reused
+  assert.equal(resolvePortraitDayPnl({ ...day149, checkins: null, dailyPnl: { close_date: '2026-12-18', pnl_usd: 3016 }, marketOpen: false }), 304.1);
+  assert.equal(resolvePortraitDayPnl({ ...day149, checkins: null, dailyPnl: null, marketOpen: false }), 304.1);
+});
+
+test('portrait hero keeps the live intraday quote sum while the regular session is open', () => {
+  assert.equal(resolvePortraitDayPnl({ ...day149, marketOpen: true, liveQuotes: true }), 304.1);
+  // open clock but quotes fell back to the snapshot → still the settled close
+  assert.equal(resolvePortraitDayPnl({ ...day149, marketOpen: true, liveQuotes: false }), 275);
+});
+
+test('portrait data provider resolves the hero through resolvePortraitDayPnl', () => {
+  const fund = fs.readFileSync(path.join(root, 'src/fund.js'), 'utf8');
+  const prov = fund.slice(fund.indexOf('registerPortraitData(() => {'), fund.indexOf("'#stat-cards'"));
+  assert.match(prov, /resolvePortraitDayPnl\(\{/);
+  assert.match(prov, /marketOpen: marketStatus\(\)\.open/);
+  assert.match(fund, /quotePnl: dailyPnL/);
+});
