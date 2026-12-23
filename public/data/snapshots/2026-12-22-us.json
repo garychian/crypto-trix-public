@@ -1,0 +1,148 @@
+{
+  "date": "2026-12-22",
+  "source": "public/data/holdings.json",
+  "total_usd": 150678.35,
+  "cash_usd": 36497.72,
+  "holdings": [
+    {
+      "ticker": "TSLA",
+      "shares": 97,
+      "price": 392.16,
+      "mv": 38039.52,
+      "cost_total": 20491.32,
+      "cost": 211.25,
+      "display_shares": 97,
+      "shares_source": "exact"
+    },
+    {
+      "ticker": "QQQ",
+      "shares": 24.59058,
+      "price": 669.19,
+      "mv": 16455.77,
+      "cost_total": 16027.94,
+      "cost": 651.79,
+      "display_shares": 24.59,
+      "shares_source": "inferred"
+    },
+    {
+      "ticker": "GOOGL",
+      "shares": 34.190709,
+      "price": 289.92,
+      "mv": 9912.57,
+      "cost_total": 4574.48,
+      "cost": 133.79,
+      "display_shares": 34,
+      "shares_source": "inferred"
+    },
+    {
+      "ticker": "VOO",
+      "shares": 14.219352,
+      "price": 669.94,
+      "mv": 9526.11,
+      "cost_total": 7382.91,
+      "cost": 519.22,
+      "display_shares": 14,
+      "shares_source": "inferred"
+    },
+    {
+      "ticker": "MSFT",
+      "shares": 18.188236,
+      "price": 458.91,
+      "mv": 8346.76,
+      "cost_total": 7331.05,
+      "cost": 403.07,
+      "display_shares": 18,
+      "shares_source": "inferred"
+    },
+    {
+      "ticker": "NVDA",
+      "shares": 20,
+      "price": 134.93,
+      "mv": 2698.6,
+      "cost_total": 3031.05,
+      "cost": 151.55,
+      "display_shares": 20,
+      "shares_source": "exact"
+    },
+    {
+      "ticker": "AMD",
+      "shares": 8,
+      "price": 475.64,
+      "mv": 3805.12,
+      "cost_total": -490.37,
+      "cost": -61.3,
+      "display_shares": 8,
+      "shares_source": "exact"
+    },
+    {
+      "ticker": "META",
+      "shares": 6.035647,
+      "price": 732.04,
+      "mv": 4418.34,
+      "cost_total": 484.88,
+      "cost": 80.34,
+      "display_shares": 6,
+      "shares_source": "inferred"
+    },
+    {
+      "ticker": "AMZN",
+      "shares": 17,
+      "price": 272.83,
+      "mv": 4638.11,
+      "cost_total": 3435.04,
+      "cost": 202.06,
+      "display_shares": 17,
+      "shares_source": "exact"
+    },
+    {
+      "ticker": "BRK.B",
+      "shares": 7,
+      "price": 584.17,
+      "mv": 4089.19,
+      "cost_total": 3549.41,
+      "cost": 507.06,
+      "display_shares": 7,
+      "shares_source": "exact"
+    },
+    {
+      "ticker": "SPCX",
+      "shares": 40,
+      "price": 150.35,
+      "mv": 6014,
+      "cost_total": 5249.35,
+      "cost": 131.23,
+      "display_shares": 40,
+      "shares_source": "exact"
+    },
+    {
+      "ticker": "PLTR",
+      "shares": 15,
+      "price": 205.75,
+      "mv": 3086.25,
+      "cost_total": 53.8,
+      "cost": 3.59,
+      "display_shares": 15,
+      "shares_source": "exact"
+    },
+    {
+      "ticker": "AAPL",
+      "shares": 6.095014,
+      "price": 341.54,
+      "mv": 2081.69,
+      "cost_total": 884.4,
+      "cost": 145.1,
+      "display_shares": 6,
+      "shares_source": "inferred"
+    },
+    {
+      "ticker": "EUV",
+      "shares": 60,
+      "price": 17.81,
+      "mv": 1068.6,
+      "cost_total": 1476.8,
+      "cost": 24.61,
+      "display_shares": 60,
+      "shares_source": "exact"
+    }
+  ]
+}
