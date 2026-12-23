@@ -1,8 +1,8 @@
 {
   "date": "2026-12-22",
   "source": "public/data/holdings.json",
-  "total_usd": 150678.35,
-  "cash_usd": 36497.72,
+  "total_usd": 150821.11,
+  "cash_usd": 36339.78,
   "holdings": [
     {
       "ticker": "TSLA",
@@ -106,12 +106,12 @@
     },
     {
       "ticker": "SPCX",
-      "shares": 40,
+      "shares": 42,
       "price": 150.35,
-      "mv": 6014,
-      "cost_total": 5249.35,
-      "cost": 131.23,
-      "display_shares": 40,
+      "mv": 6314.7,
+      "cost_total": 5530.45,
+      "cost": 131.68,
+      "display_shares": 42,
       "shares_source": "exact"
     },
     {

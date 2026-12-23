@@ -1,0 +1,168 @@
+{
+  "market_dates": [
+    "2026-12-22"
+  ],
+  "revised_closes": [
+    "2026-12-22"
+  ],
+  "report_date_asia_shanghai": "2026-12-23",
+  "source": "用户券商截图（Dec 22, 2026 三笔：入金 $123.16；Bought SPCX 1 share @ $131.50；Bought SPCX 1 share @ $149.60）",
+  "fees": "No fee information provided; no fees invented",
+  "capital": {
+    "deposit": {
+      "date": "2026-12-22",
+      "amount_usd": 123.16
+    },
+    "deposits_total_usd": {
+      "before": 32400,
+      "after": 32523.16
+    },
+    "capital_base_usd": {
+      "before": 137723,
+      "after": 137846.16
+    },
+    "note": "入金计入台账现金与 capital.json；不计入当日、本周 W52 与今年盈亏"
+  },
+  "spcx_buys": {
+    "date": "2026-12-22",
+    "fills": [
+      {
+        "shares": 1,
+        "fill": 131.5,
+        "amount_usd": 131.5
+      },
+      {
+        "shares": 1,
+        "fill": 149.6,
+        "amount_usd": 149.6
+      }
+    ],
+    "shares_bought": 2,
+    "cash_out_usd": 281.1,
+    "spcx_shares": {
+      "before": 40,
+      "after": 42
+    },
+    "display_shares": {
+      "before": 40,
+      "after": 42
+    },
+    "cost_total": {
+      "before": 5249.35,
+      "after": 5530.45
+    },
+    "cost_per_share": {
+      "before": 131.23,
+      "after": 131.68
+    },
+    "close_price": 150.35,
+    "mv": {
+      "before": 6014,
+      "after": 6314.7
+    },
+    "weight_pct": {
+      "before": 3.99,
+      "after": 4.19
+    },
+    "vs_cost_pct": {
+      "before": 14.57,
+      "after": 14.18
+    },
+    "new_shares_vs_fill_usd": 19.6,
+    "new_shares_basis": "2 × 150.35 − 281.10 = +19.60"
+  },
+  "unchanged": {
+    "qqq_shares": 24.59058,
+    "nvda_shares": 20,
+    "sgov_dividend_card_shares": 292,
+    "options": "5 open short puts unchanged",
+    "prices": "Yahoo Finance 2026-12-22 official daily-bar closes unchanged; no regularMarketPrice"
+  },
+  "prices": {
+    "source": "Yahoo Finance official daily-bar closes already booked by the Day 150 check-in; unchanged",
+    "close_2026_12_22": {
+      "TSLA": 392.16,
+      "QQQ": 669.19,
+      "GOOGL": 289.92,
+      "VOO": 669.94,
+      "MSFT": 458.91,
+      "NVDA": 134.93,
+      "AMD": 475.64,
+      "META": 732.04,
+      "AMZN": 272.83,
+      "BRK.B": 584.17,
+      "SPCX": 150.35,
+      "PLTR": 205.75,
+      "AAPL": 341.54,
+      "EUV": 17.81,
+      "SGOV": 100.3
+    }
+  },
+  "cash_path": [
+    {
+      "date": "2026-12-21",
+      "cash_usd": 36497.72
+    },
+    {
+      "date": "2026-12-22",
+      "cash_usd": 36339.78,
+      "moves": [
+        "deposit +123.16",
+        "SPCX -131.50",
+        "SPCX -149.60"
+      ]
+    }
+  ],
+  "cash_path_text": "36497.72 + 123.16 - 131.50 - 149.60 = 36339.78 (12/22)",
+  "previous_settlement": {
+    "day": 149,
+    "close_date": "2026-12-21",
+    "total_usd": 151228.29,
+    "cash_usd": 36497.72,
+    "pnl_usd": 274.67,
+    "checkin_pnl": 275
+  },
+  "previous_day150_before_revision": {
+    "day": 150,
+    "close_date": "2026-12-22",
+    "stock_mv_usd": 114180.63,
+    "cash_usd": 36497.72,
+    "total_usd": 150678.35,
+    "pnl_usd": -549.94,
+    "checkin_pnl": -550
+  },
+  "revised_settlements": [
+    {
+      "day": 150,
+      "close_date": "2026-12-22",
+      "posting_date": "2026-12-23",
+      "stock_mv_usd": 114481.33,
+      "cash_usd": 36339.78,
+      "total_usd": 150821.11,
+      "deposit_usd": 123.16,
+      "pnl_usd": -530.34,
+      "checkin_pnl": -530,
+      "prior_total_usd": 151228.29,
+      "pnl_basis": "150821.11 − 151228.29 − 123.16 = −530.34"
+    }
+  ],
+  "weeks": {
+    "2026-W52": {
+      "pnl_usd": -255,
+      "pct": -0.17,
+      "total_start": 150953.62,
+      "total_end": 150821.11,
+      "deposits_usd": 123.16,
+      "partial": true,
+      "ytd_usd": 12975,
+      "ytd_pct": 9.41,
+      "ytd_exact_usd": 12974.95,
+      "capital_base_usd": 137846.16
+    }
+  },
+  "beacon_pct": {
+    "300000": 50.27,
+    "800000": 18.85,
+    "2000000": 7.54
+  }
+}

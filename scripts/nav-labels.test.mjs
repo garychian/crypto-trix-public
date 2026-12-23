@@ -53,7 +53,7 @@ function layoutFor(points, W, H, range) {
 const RANGES = ['week', 'month', 'quarter', 'year', 'all'];
 
 test('NAV labels: current deposits never overlap on mobile, desktop or export widths', () => {
-  const pts = buildEquitySeries(checkins, 151228.29, capital.deposits);
+  const pts = buildEquitySeries(checkins, 150821.11, capital.deposits);
   for (let W = 280; W <= 1400; W += 5) {
     for (const H of [200, 240, 280]) {
       for (const range of RANGES) {
@@ -73,13 +73,13 @@ test('NAV labels: current deposits never overlap on mobile, desktop or export wi
   }
 });
 
-test('NAV labels: phone-width 一年 view staggers the three deposits into separate rows', () => {
-  const pts = buildEquitySeries(checkins, 151228.29, capital.deposits);
+test('NAV labels: phone-width 一年 view staggers the four deposits into separate rows', () => {
+  const pts = buildEquitySeries(checkins, 150821.11, capital.deposits);
   const { L } = layoutFor(pts, 340, 200, 'year');
-  assert.equal(L.deposits.length, 3);
-  assert.equal(L.laneCount, 3);
+  assert.equal(L.deposits.length, 4);
+  assert.equal(L.laneCount, 4);
   assert.ok(L.padTop > 16, 'extra top headroom for stacked rows');
-  assert.equal(new Set(L.deposits.map((d) => d.baseline)).size, 3);
+  assert.equal(new Set(L.deposits.map((d) => d.baseline)).size, 4);
   const newest = L.deposits.reduce((a, b) => (b.i > a.i ? b : a));
   assert.equal(newest.lane, 0);
   for (const d of L.deposits) assert.ok(d.lineTop > d.baseline && d.lineTop < d.y);
@@ -92,7 +92,7 @@ test('NAV labels: future deposits close to the end date still separate from the 
     { date: '2026-12-17', amount_usd: 1500 },
     { date: '2026-12-18', amount_usd: 3000 },
   ];
-  const pts = buildEquitySeries(checkins, 151228.29, deps);
+  const pts = buildEquitySeries(checkins, 150821.11, deps);
   for (const W of [300, 335, 375, 390, 430, 600, 800, 1200]) {
     for (const range of RANGES) {
       const { L } = layoutFor(pts, W, 200, range);
@@ -103,8 +103,8 @@ test('NAV labels: future deposits close to the end date still separate from the 
 });
 
 test('NAV labels: a single deposit keeps the original top padding', () => {
-  const pts = buildEquitySeries(checkins, 151228.29, capital.deposits);
-  const { L } = layoutFor(pts, 340, 200, 'month'); // week view no longer holds a deposit once the latest close is 12/21 (W52); month view holds only the 12/16 deposit
+  const pts = buildEquitySeries(checkins, 150821.11, capital.deposits);
+  const { L } = layoutFor(pts, 340, 200, 'week'); // W52 week view holds only the 12/22 deposit
   assert.equal(L.deposits.length, 1);
   assert.equal(L.padTop, 16);
 });

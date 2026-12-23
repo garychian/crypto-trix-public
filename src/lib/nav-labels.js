@@ -174,7 +174,7 @@ export function layoutNavLabels({
     dots.push({ x0: ex - 6, x1: ex + 6, y0: ey - 6, y1: ey + 6 });
     const free = (c) =>
       c.box.y0 >= 1 &&
-      c.box.y1 <= yBot &&
+      c.box.y1 <= (c.place === 'below-dots-low' ? H - 2 : yBot) &&
       !obstacles.some((b) => rectsOverlap(c.box, b, 3, 2)) &&
       !dots.some((b) => rectsOverlap(c.box, b, 1, 1));
 
@@ -193,6 +193,12 @@ export function layoutNavLabels({
     // just below the end dot and every deposit marker dot near the right edge
     const dotsBottom = Math.max(...dots.map((b) => b.y1));
     cands.push(clampX(mk(ex - 4, dotsBottom + 3 + asc, 'end', 'below-dots')));
+    // Crowded narrow charts: many deposit rows push the label band down onto the
+    // end label's default spot. The bottom padding (axis dates) has room, so let
+    // the below-dots fallback sit lower, down to the SVG edge, when needed.
+    for (let k = 1; k <= 4; k++) {
+      cands.push(clampX(mk(ex - 4, dotsBottom + 3 + asc + k * 4, 'end', 'below-dots-low')));
+    }
     end = cands.find(free) || cands[0];
     end.text = text;
     end.ex = ex;
