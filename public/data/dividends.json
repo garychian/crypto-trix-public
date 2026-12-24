@@ -1,20 +1,20 @@
 {
-  "as_of": "2026-12-22",
-  "source": "Yahoo Finance 过去 12 个月实际派息（TTM）；全部股票股数及价格按 2026-12-22 持仓和正规收盘对齐（含 12/22 买入 SPCX 2 股后 42 股，SPCX 不分红），QQQ 含折算等值股；每股派息仍为 2026-10-18 获取的 TTM；SGOV 股数按 12/15 买入 40 股后 292 股，价格对齐 12/22 官方收盘 $100.30",
+  "as_of": "2026-12-23",
+  "source": "Yahoo Finance 过去 12 个月实际派息（TTM）；全部股票股数及价格按 2026-12-23 持仓和正规收盘对齐，QQQ 含折算等值股；每股派息仍为 2026-10-18 获取的 TTM；SGOV 股数按 12/15 买入 40 股后 292 股，价格对齐 12/23 官方收盘 $100.33",
   "note": "税前估算，按过去 12 个月实际派息，不含期权收入",
   "stocks": [
     {
       "ticker": "VOO",
       "shares": 14.219352,
-      "price": 669.94,
+      "price": 675.39,
       "ttm_per_share": 7.428,
       "annual": 105.62,
-      "yield_pct": 1.11
+      "yield_pct": 1.1
     },
     {
       "ticker": "QQQ",
       "shares": 24.59058,
-      "price": 669.19,
+      "price": 677.26,
       "ttm_per_share": 3.091,
       "annual": 76.01,
       "yield_pct": 0.46
@@ -22,7 +22,7 @@
     {
       "ticker": "MSFT",
       "shares": 18.188236,
-      "price": 458.91,
+      "price": 460.21,
       "ttm_per_share": 3.64,
       "annual": 66.21,
       "yield_pct": 0.79
@@ -30,7 +30,7 @@
     {
       "ticker": "GOOGL",
       "shares": 34.190709,
-      "price": 289.92,
+      "price": 289.42,
       "ttm_per_share": 0.86,
       "annual": 29.4,
       "yield_pct": 0.3
@@ -38,7 +38,7 @@
     {
       "ticker": "META",
       "shares": 6.035647,
-      "price": 732.04,
+      "price": 730.22,
       "ttm_per_share": 2.1,
       "annual": 12.67,
       "yield_pct": 0.29
@@ -46,15 +46,15 @@
     {
       "ticker": "NVDA",
       "shares": 20,
-      "price": 134.93,
+      "price": 140.81,
       "ttm_per_share": 0.52,
       "annual": 10.4,
-      "yield_pct": 0.39
+      "yield_pct": 0.37
     },
     {
       "ticker": "AAPL",
       "shares": 6.095014,
-      "price": 341.54,
+      "price": 342.43,
       "ttm_per_share": 1.06,
       "annual": 6.46,
       "yield_pct": 0.31
@@ -70,16 +70,16 @@
     "EUV"
   ],
   "missing": [],
-  "stock_market_value": 114481,
+  "stock_market_value": 115402,
   "stock_subtotal": 306.77,
   "stock_yield_pct": 0.27,
   "sgov": {
     "ticker": "SGOV",
     "shares": 292,
-    "price": 100.3,
+    "price": 100.33,
     "ttm_per_share": 3.666,
     "annual": 1070.47,
-    "yield_pct": 3.66,
+    "yield_pct": 3.65,
     "last_div": 0.301,
     "last_div_date": "2026-10-01",
     "run_rate_annual": 1054.7,
