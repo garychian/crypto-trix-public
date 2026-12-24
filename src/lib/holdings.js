@@ -60,6 +60,7 @@ function normalizeOption(o) {
     strike: Number(o.strike),
     expiry: o.expiry,
     premium: Number(o.premium) || 0,
+    qty: Number(o.qty) > 0 ? Number(o.qty) : 1,
   };
 }
 

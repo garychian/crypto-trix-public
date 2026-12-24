@@ -96,9 +96,16 @@ const options = parseCsv(optionsCsv)
     strike: Number(r.Strike),
     expiry: r.Expiry,
     premium: Number(r.Premium),
+    qty: Number(r.Qty) > 0 ? Number(r.Qty) : 1,
   }));
 
 const prices = {};
+// Keep fallback prices for symbols that are not stock holdings (e.g. option-only underlyings).
+if (existing.prices && typeof existing.prices === 'object') {
+  for (const [k, v] of Object.entries(existing.prices)) {
+    if (Number.isFinite(Number(v))) prices[k] = Number(v);
+  }
+}
 for (const h of holdings) {
   if (h.price != null && Number.isFinite(h.price)) {
     prices[h.ticker] = h.price;
@@ -150,6 +157,7 @@ if (cashNote) {
 }
 
 const data = {
+  ...existing,
   as_of: asOf,
   day,
   goal_usd: Number(process.env.GOAL_USD || existing.goal_usd || 2_000_000),

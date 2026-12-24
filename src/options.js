@@ -23,6 +23,11 @@ function typeZh(t) {
     .replace('BUY ', '买');
 }
 
+function qtyOf(o) {
+  const q = Number(o.qty);
+  return Number.isFinite(q) && q > 0 ? q : 1;
+}
+
 function dteOf(o) {
   return Math.ceil(
     (new Date(o.expiry + 'T23:59:59').getTime() - Date.now()) / 86400000
@@ -48,7 +53,7 @@ function render() {
     document.getElementById('d-syms').textContent = '0';
     document.getElementById('d-syms-sub').textContent = '';
     tb.innerHTML =
-      '<tr><td colspan="9" class="opt-empty">暂无期权合约 · options[] 为空</td></tr>';
+      '<tr><td colspan="10" class="opt-empty">暂无期权合约 · options[] 为空</td></tr>';
     sum.textContent = '无合约';
     finishMeta();
     return;
@@ -61,6 +66,7 @@ function render() {
 
   const symbols = new Set(options.map((o) => o.symbol));
   const totalPrem = options.reduce((s, o) => s + (o.premium || 0), 0);
+  const totalQty = options.reduce((s, o) => s + qtyOf(o), 0);
   let itm = 0;
   let nearest = null;
 
@@ -129,6 +135,9 @@ function render() {
         '<td class="l"><span class="opt-type">' +
         typeZh(o.type) +
         '</span></td>' +
+        '<td style="font-weight:700">' +
+        qtyOf(o) +
+        '</td>' +
         '<td style="font-weight:700">$' +
         o.strike +
         '</td>' +
@@ -155,7 +164,7 @@ function render() {
 
   document.getElementById('d-count').textContent = String(options.length);
   document.getElementById('d-count-sub').textContent =
-    itm > 0 ? itm + ' 笔价内' : '全部价外 🟢';
+    '共 ' + totalQty + ' 张 · ' + (itm > 0 ? itm + ' 笔价内' : '全部价外 🟢');
 
   const premEl = document.getElementById('d-prem');
   premEl.textContent = '+$' + totalPrem.toLocaleString('en-US');
@@ -185,7 +194,9 @@ function render() {
     symbols.size +
     ' 标的 ' +
     options.length +
-    ' 笔';
+    ' 笔（' +
+    totalQty +
+    ' 张）';
   html += itm > 0 ? ' · <span class="down">' + itm + ' 笔价内</span>' : ' · 全部价外 🟢';
   if (nearest) {
     html +=
