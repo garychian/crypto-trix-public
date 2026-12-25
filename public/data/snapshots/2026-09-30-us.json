@@ -1,0 +1,120 @@
+{
+  "date": "2026-09-30",
+  "source": "git 06695a1 public/data/holdings.json (backfilled)",
+  "total_usd": 144755.62,
+  "cash_usd": 33067.75,
+  "holdings": [
+    {
+      "ticker": "TSLA",
+      "shares": 101,
+      "price": 354.81,
+      "mv": 35835.81,
+      "cost_total": 21911.95,
+      "cost": 216.95
+    },
+    {
+      "ticker": "QQQ",
+      "shares": 15.14,
+      "price": 739.77,
+      "mv": 11200.12,
+      "cost_total": 9090.66,
+      "cost": 600.44
+    },
+    {
+      "ticker": "GOOGL",
+      "shares": 30.19,
+      "price": 344.08,
+      "mv": 10387.78,
+      "cost_total": 3380.37,
+      "cost": 111.97
+    },
+    {
+      "ticker": "VOO",
+      "shares": 14.22,
+      "price": 700.86,
+      "mv": 9966.23,
+      "cost_total": 7383.31,
+      "cost": 519.22
+    },
+    {
+      "ticker": "NVDA",
+      "shares": 41,
+      "price": 228.38,
+      "mv": 9363.58,
+      "cost_total": 5085.64,
+      "cost": 124.04
+    },
+    {
+      "ticker": "MSFT",
+      "shares": 18.19,
+      "price": 512.9,
+      "mv": 9329.65,
+      "cost_total": 6545.13,
+      "cost": 359.82
+    },
+    {
+      "ticker": "AMD",
+      "shares": 8,
+      "price": 611.76,
+      "mv": 4894.08,
+      "cost_total": -490.4,
+      "cost": -61.3
+    },
+    {
+      "ticker": "META",
+      "shares": 6.03,
+      "price": 725.18,
+      "mv": 4372.84,
+      "cost_total": 484.45,
+      "cost": 80.34
+    },
+    {
+      "ticker": "AMZN",
+      "shares": 17,
+      "price": 249.15,
+      "mv": 4235.55,
+      "cost_total": 3435.02,
+      "cost": 202.06
+    },
+    {
+      "ticker": "BRK.B",
+      "shares": 6,
+      "price": 497.95,
+      "mv": 2987.7,
+      "cost_total": 3049.44,
+      "cost": 508.24
+    },
+    {
+      "ticker": "SPCX",
+      "shares": 20,
+      "price": 150.86,
+      "mv": 3017.2,
+      "cost_total": 2736,
+      "cost": 136.8
+    },
+    {
+      "ticker": "PLTR",
+      "shares": 15,
+      "price": 187.05,
+      "mv": 2805.75,
+      "cost_total": 53.85,
+      "cost": 3.59
+    },
+    {
+      "ticker": "AAPL",
+      "shares": 6.09,
+      "price": 333.02,
+      "mv": 2028.09,
+      "cost_total": 883.66,
+      "cost": 145.1
+    },
+    {
+      "ticker": "EUV",
+      "shares": 50,
+      "price": 25.27,
+      "mv": 1263.5,
+      "cost_total": 1302.5,
+      "cost": 26.05
+    }
+  ]
+}

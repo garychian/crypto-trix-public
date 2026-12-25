@@ -1,0 +1,260 @@
+{
+  "market_dates": [
+    "2026-12-01",
+    "2026-12-04",
+    "2026-12-07"
+  ],
+  "revised_closes": [
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-07",
+    "2026-12-08"
+  ],
+  "report_date_asia_shanghai": "2026-12-09",
+  "source": "用户券商 History 截图；原始 IQQ 成交仅作内部审计，网站统一按当日官方收盘市值折成 QQQ 等值记账",
+  "fees": "No fee information provided; no fees invented",
+  "capital": {
+    "base_usd": 136023,
+    "deposits_total_usd": 30700,
+    "note": "No new deposit; capital base unchanged"
+  },
+  "already_booked_not_repeated": [
+    "2026-11-27 Bought IQQ 50 @ $21.68; Sold SGOV 10 @ $100.70",
+    "2026-11-25 Bought IQQ 20 @ $20.82; TBIL dividend $28.48"
+  ],
+  "user_decisions": {
+    "tbil": "用户更正「tbil加进现金」。2026-12-07 Sold TBIL 20 @ $49.87 = $997.40 加入 ledger cash_usd，并计入 Day 139 P&L（close 2026-12-07 / posting 2026-12-08）。不把 TBIL 当作 SGOV。不新建 TBIL 持仓。此前“不加入 TBIL 卖款”的处理尚未写入或部署，因此直接按新口径入账。",
+    "dram": "12/1 是展期。Bought DRAM 01/15/27 50 Put 1 @ $9.66 = 买回平仓，支出 $966。Sold DRAM 02/19/27 50 Put 1 @ $10.58 = 卖出开仓，收入 $1,058。净现金 +$92 加入台账现金和 Day 135 P&L。新权利金字段为开仓收入 $1,058。期权不计入总资产盯市。不重放 Day 129 的 $1,365 期权平仓支出。"
+  },
+  "tbil": {
+    "holding_in_ledger": false,
+    "date": "2026-12-07",
+    "shares_sold": 20,
+    "fill": 49.87,
+    "proceeds_usd": 997.4,
+    "added_to_cash_usd": true,
+    "included_in_day_139_pnl": true,
+    "treated_like_sgov": false
+  },
+  "sgov": {
+    "date": "2026-12-07",
+    "shares_sold": 5,
+    "fill": 100.48,
+    "proceeds_usd": 502.4,
+    "dividend_card_shares": {
+      "before": 257,
+      "after": 252
+    },
+    "added_to_cash_usd": false,
+    "dividend": {
+      "date": "2026-12-04",
+      "amount_usd": 100.17,
+      "added_to_cash_usd": true,
+      "included_in_day_138_pnl": true
+    }
+  },
+  "dram_roll": {
+    "date": "2026-12-01",
+    "buy_to_close": {
+      "contract": "DRAM 01/15/27 50 Put",
+      "contracts": 1,
+      "price": 9.66,
+      "debit_usd": 966
+    },
+    "sell_to_open": {
+      "contract": "DRAM 02/19/27 50 Put",
+      "contracts": 1,
+      "price": 10.58,
+      "credit_usd": 1058
+    },
+    "net_cash_usd": 92,
+    "options_before": {
+      "symbol": "DRAM",
+      "type": "SELL PUT",
+      "strike": 50,
+      "expiry": "2027-01-15",
+      "premium": 929
+    },
+    "options_after": {
+      "symbol": "DRAM",
+      "type": "SELL PUT",
+      "strike": 50,
+      "expiry": "2027-02-19",
+      "premium": 1058
+    },
+    "premium_unit": "contract total dollars, 已收权利金"
+  },
+  "qqq_equivalent_buy": {
+    "date": "2026-12-01",
+    "source_symbol": "IQQ",
+    "source_shares": 2,
+    "fill": 22.38,
+    "cash_out_usd": 44.76,
+    "iqq_close": 22.68,
+    "qqq_close": 670.01,
+    "formula": "2 * 22.68 / 670.01",
+    "equivalent_shares": "0.067700",
+    "qqq_shares": {
+      "before": 23.509493,
+      "after": 23.577193
+    },
+    "cost_total": {
+      "before": 15342.68,
+      "after": 15387.44
+    },
+    "unit_cost": {
+      "before": 652.62,
+      "after": 652.64
+    }
+  },
+  "stock_buys_2026_12_07": [
+    {
+      "ticker": "EUV",
+      "shares": 10,
+      "fill": 17.41,
+      "cash_out_usd": 174.1,
+      "shares_before": 50,
+      "shares_after": 60,
+      "cost_total_before": 1302.7,
+      "cost_total_after": 1476.8,
+      "unit_cost_after": 24.61
+    },
+    {
+      "ticker": "SPCX",
+      "fills": [
+        {
+          "shares": 9,
+          "fill": 127.65
+        },
+        {
+          "shares": 1,
+          "fill": 131.5
+        }
+      ],
+      "cash_out_usd": 1280.35,
+      "shares_before": 30,
+      "shares_after": 40,
+      "cost_total_before": 3969,
+      "cost_total_after": 5249.35,
+      "unit_cost_after": 131.23
+    }
+  ],
+  "cash_path": [
+    {
+      "date": "2026-11-30",
+      "cash_usd": 34685.5,
+      "note": "unchanged from 11/27"
+    },
+    {
+      "date": "2026-12-01",
+      "cash_usd": 34732.74,
+      "moves": [
+        "IQQ buy -44.76",
+        "DRAM roll net +92"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "cash_usd": 34732.74
+    },
+    {
+      "date": "2026-12-03",
+      "cash_usd": 34732.74
+    },
+    {
+      "date": "2026-12-04",
+      "cash_usd": 34832.91,
+      "moves": [
+        "SGOV dividend +100.17"
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "cash_usd": 34375.86,
+      "moves": [
+        "EUV buy -174.10",
+        "SPCX buy -1280.35",
+        "TBIL sale +997.40",
+        "SGOV sale proceeds +0 (not added)"
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "cash_usd": 34375.86
+    }
+  ],
+  "cash_path_text": "34685.50 − 44.76 + 92 = 34732.74 (12/1) + 100.17 = 34832.91 (12/4) − 174.10 − 1280.35 + 997.40 = 34375.86 (12/7); 12/8 unchanged 34375.86",
+  "revised_settlements": [
+    {
+      "day": 135,
+      "close_date": "2026-12-01",
+      "posting_date": "2026-12-02",
+      "total_usd": 147213.82,
+      "cash_usd": 34732.74,
+      "pnl_usd": 2213.17,
+      "checkin_pnl": 2213
+    },
+    {
+      "day": 136,
+      "close_date": "2026-12-02",
+      "posting_date": "2026-12-03",
+      "total_usd": 146833.74,
+      "cash_usd": 34732.74,
+      "pnl_usd": -380.08,
+      "checkin_pnl": -380
+    },
+    {
+      "day": 137,
+      "close_date": "2026-12-03",
+      "posting_date": "2026-12-04",
+      "total_usd": 146861.47,
+      "cash_usd": 34732.74,
+      "pnl_usd": 27.73,
+      "checkin_pnl": 28
+    },
+    {
+      "day": 138,
+      "close_date": "2026-12-04",
+      "posting_date": "2026-12-05",
+      "total_usd": 143672.12,
+      "cash_usd": 34832.91,
+      "pnl_usd": -3189.35,
+      "checkin_pnl": -3189
+    },
+    {
+      "day": 139,
+      "close_date": "2026-12-07",
+      "posting_date": "2026-12-08",
+      "total_usd": 140066.83,
+      "cash_usd": 34375.86,
+      "pnl_usd": -3605.29,
+      "checkin_pnl": -3605
+    },
+    {
+      "day": 140,
+      "close_date": "2026-12-08",
+      "posting_date": "2026-12-09",
+      "total_usd": 140506.75,
+      "cash_usd": 34375.86,
+      "pnl_usd": 439.92,
+      "checkin_pnl": 440
+    }
+  ],
+  "weeks": {
+    "2026-W49": {
+      "pnl_usd": 1012,
+      "basis": "sum of rounded daily check-in pnl 2340+2213-380+28-3189",
+      "total_start": 142661.14,
+      "total_end": 143672.12
+    },
+    "2026-W50": {
+      "pnl_usd": -3165,
+      "basis": "sum of rounded daily check-in pnl -3605+440",
+      "total_start": 143672.12,
+      "total_end": 140506.75,
+      "ytd_usd": 4484
+    }
+  }
+}
