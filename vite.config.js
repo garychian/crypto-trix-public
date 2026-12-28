@@ -10,6 +10,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, 'index.html'),
+        market: resolve(__dirname, 'market.html'),
         fund: resolve(__dirname, 'fund.html'),
         'cn-fund': resolve(__dirname, 'cn-fund.html'),
         assets: resolve(__dirname, 'assets.html'),

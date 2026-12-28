@@ -11,6 +11,7 @@ import './chat-widget.js';
 import './presence.js';
 
 const ICON = {
+  market: '<path d="M2 13h5l3-9 4 16 3-9h5"/>',
   home: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',
   fund: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
   options: '<path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/>',
@@ -26,6 +27,7 @@ const svg = (id) =>
   `<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICON[id]}</svg>`;
 
 const TABS = [
+  { id: 'market', label: '行情观察室', href: '/market.html' },
   { id: 'home', label: '首页', href: '/' },
   { id: 'fund', label: '财富自由基金', href: '/fund.html' },
   { id: 'options', label: '期权', href: '/options.html' },
@@ -39,6 +41,7 @@ const PREV_KEY = 'ct-nav-prev';
 function resolveActive() {
   const path = (location.pathname || '/').replace(/\/+$/, '') || '/';
   const file = path.split('/').pop() || '';
+  if (file === 'market.html' || path.endsWith('/market')) return 'market';
   if (file === 'fund.html' || path.endsWith('/fund')) return 'fund';
   if (file === 'options.html' || path.endsWith('/options')) return 'options';
   if (file === 'portfolio.html' || path.endsWith('/portfolio')) return 'fund'; // merged into 财富自由基金
