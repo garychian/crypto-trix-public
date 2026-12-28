@@ -17,7 +17,7 @@
 #room dialog::backdrop{background:#000a}#room textarea{width:100%;height:160px}#room #original{color:var(--accent)}#room p{margin:14px 0}
 @media(max-width:930px){#room .grid{grid-template-columns:1fr}#room form{width:100%}#room :is(article,aside){padding:15px}#room #metrics{grid-template-columns:repeat(2,1fr)}#room #plot{height:230px}}
 </style></head><body><header data-site-nav></header><main id="room">
-<div class="line"><h1>行情观察室</h1><form id="search"><input id="code" required maxlength="14" aria-label="股票代码" placeholder="美股 NVDA 或港股 0700.HK"><button class="gold">查询</button></form><button id="save">↓ 导出 Excel</button></div>
+<div class="line"><h1>行情观察室</h1><a href="/api/studio" style="color:var(--accent)">私人观察室 ↗</a><form id="search"><input id="code" required maxlength="14" aria-label="股票代码" placeholder="美股 NVDA 或港股 0700.HK"><button class="gold">查询</button></form><button id="save">↓ 导出 Excel</button></div>
 <div class="line" id="quick"></div>
 <div class="grid"><article>
 <div class="line"><h2 id="name"></h2><small id="symbol"></small><button id="refresh" style="margin-left:auto">刷新</button></div>
@@ -29,8 +29,5 @@
 <p class="sub" id="status" role="status"></p><div id="feed"></div></aside></div>
 <dialog id="reader"><div class="line"><small id="meta" style="margin-right:auto"></small><button id="close">关闭 ×</button></div>
 <h2 id="headline"></h2><p id="summary"></p><a id="original" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
-<p class="sub">仅展示来源公开提供的内容，原站可能要求订阅。可粘贴有权使用的正文，文本仅在当前页面处理。</p>
-<textarea id="bodytext" placeholder="可选：粘贴文章正文，留空则使用公开摘要"></textarea>
-<div class="line"><select id="format" aria-label="写作模式"><option value="deep">深度分析</option><option value="brief">中文快讯</option><option value="zh">中文翻译和摘要</option></select><button id="copyDraft" class="gold">复制文章和提示词</button></div>
-<div id="manualCopy" hidden>请手动复制下方内容<textarea id="manualText" readonly></textarea></div></dialog></main>
+<p class="sub">仅展示来源公开提供的摘要，原站可能要求订阅。</p></dialog></main>
 <script type="module" src="/src/market.js"></script></body></html>
