@@ -1,6 +1,74 @@
 [
   {
     "type": "week",
+    "id": "2026-W53",
+    "period_start": "2026-12-28",
+    "period_end": "2026-12-28",
+    "us": {
+      "pnl_usd": -1033,
+      "pct": -0.68,
+      "total_start": 152154.9,
+      "total_end": 151122.22,
+      "closes": 1,
+      "daily": [
+        {
+          "date": "2026-12-28",
+          "pnl_usd": -1033
+        }
+      ],
+      "cash_pct_end": 24.05,
+      "cash_pct_start": 23.88,
+      "top_gainers": [
+        {
+          "ticker": "AMD",
+          "contribution_usd": 24,
+          "price_pct": 0.63
+        },
+        {
+          "ticker": "EUV",
+          "contribution_usd": 10,
+          "price_pct": 0.96
+        },
+        {
+          "ticker": "BRK.B",
+          "contribution_usd": 9,
+          "price_pct": 0.23
+        }
+      ],
+      "top_losers": [
+        {
+          "ticker": "TSLA",
+          "contribution_usd": -746,
+          "price_pct": -1.95
+        },
+        {
+          "ticker": "GOOGL",
+          "contribution_usd": -94,
+          "price_pct": -0.94
+        },
+        {
+          "ticker": "QQQ",
+          "contribution_usd": -53,
+          "price_pct": -0.32
+        }
+      ],
+      "position_changes": []
+    },
+    "cn": {
+      "as_of": "2026-11-13",
+      "total_wan_end": 105.07
+    },
+    "combined": {
+      "fx_usdcny": 6.7146,
+      "total_usd_end": 307602,
+      "ytd_usd": 13276,
+      "ytd_pct": 9.63
+    },
+    "partial": true,
+    "generated_at": "2026-12-29T00:07:13.036Z"
+  },
+  {
+    "type": "week",
     "id": "2026-W52",
     "period_start": "2026-12-21",
     "period_end": "2026-12-24",

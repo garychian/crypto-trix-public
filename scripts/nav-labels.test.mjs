@@ -104,7 +104,9 @@ test('NAV labels: future deposits close to the end date still separate from the 
 
 test('NAV labels: a single deposit keeps the original top padding', () => {
   const pts = buildEquitySeries(checkins, 150821.11, capital.deposits);
-  const { L } = layoutFor(pts, 340, 200, 'week'); // W52 week view holds only the 12/22 deposit
+  // Pin the W52 window (posting dates through 2026-12-25). Later weeks, including W53, have no deposit.
+  const w52 = pts.filter((p) => p.date <= '2026-12-25');
+  const { L } = layoutFor(w52, 340, 200, 'week'); // W52 week view holds only the 12/22 deposit
   assert.equal(L.deposits.length, 1);
   assert.equal(L.padTop, 16);
 });
