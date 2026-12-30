@@ -3,53 +3,52 @@
     "type": "week",
     "id": "2026-W53",
     "period_start": "2026-12-28",
-    "period_end": "2026-12-28",
+    "period_end": "2026-12-29",
     "us": {
-      "pnl_usd": -1033,
-      "pct": -0.68,
+      "pnl_usd": -1631,
+      "pct": -1.07,
       "total_start": 152154.9,
-      "total_end": 151122.22,
-      "closes": 1,
+      "total_end": 150524.21,
+      "closes": 2,
       "daily": [
         {
           "date": "2026-12-28",
           "pnl_usd": -1033
+        },
+        {
+          "date": "2026-12-29",
+          "pnl_usd": -598
         }
       ],
-      "cash_pct_end": 24.05,
+      "cash_pct_end": 24.14,
       "cash_pct_start": 23.88,
       "top_gainers": [
         {
-          "ticker": "AMD",
-          "contribution_usd": 24,
-          "price_pct": 0.63
-        },
-        {
-          "ticker": "EUV",
-          "contribution_usd": 10,
-          "price_pct": 0.96
-        },
-        {
           "ticker": "BRK.B",
-          "contribution_usd": 9,
-          "price_pct": 0.23
+          "contribution_usd": 21,
+          "price_pct": 0.52
+        },
+        {
+          "ticker": "PLTR",
+          "contribution_usd": 6,
+          "price_pct": 0.18
         }
       ],
       "top_losers": [
         {
           "ticker": "TSLA",
-          "contribution_usd": -746,
-          "price_pct": -1.95
+          "contribution_usd": -900,
+          "price_pct": -2.36
         },
         {
           "ticker": "GOOGL",
-          "contribution_usd": -94,
-          "price_pct": -0.94
+          "contribution_usd": -252,
+          "price_pct": -2.51
         },
         {
           "ticker": "QQQ",
-          "contribution_usd": -53,
-          "price_pct": -0.32
+          "contribution_usd": -150,
+          "price_pct": -0.9
         }
       ],
       "position_changes": []
@@ -60,12 +59,12 @@
     },
     "combined": {
       "fx_usdcny": 6.7146,
-      "total_usd_end": 307602,
-      "ytd_usd": 13276,
-      "ytd_pct": 9.63
+      "total_usd_end": 307004,
+      "ytd_usd": 12678,
+      "ytd_pct": 9.2
     },
     "partial": true,
-    "generated_at": "2026-12-29T00:07:13.036Z"
+    "generated_at": "2026-12-30T00:05:54.825Z"
   },
   {
     "type": "week",
