@@ -1,0 +1,118 @@
+{
+  "market_dates": [
+    "2026-12-18"
+  ],
+  "revised_closes": [
+    "2026-12-18"
+  ],
+  "report_date_asia_shanghai": "2026-12-19",
+  "source": "用户券商 History 截图（Dec 18, 2026 三笔）；原始 IQQ 期权合约仅作内部审计",
+  "fees": "No fee information provided; no fees invented",
+  "capital": {
+    "deposits_total_usd": 32400,
+    "capital_base_usd": 137723,
+    "deposit": null,
+    "note": "无入金，累计入金与资本基数不变"
+  },
+  "googl_buy": {
+    "date": "2026-12-18",
+    "shares_bought": 1,
+    "fill": 281.5,
+    "cash_out_usd": 281.5,
+    "googl_shares": {
+      "before": 33.190709,
+      "after": 34.190709
+    },
+    "display_shares": {
+      "before": 33,
+      "after": 34
+    },
+    "cost_total": {
+      "before": 4292.98,
+      "after": 4574.48
+    },
+    "cost_per_share": {
+      "before": 129.34,
+      "after": 133.79
+    },
+    "close_price": 282.49,
+    "mv": {
+      "before": 9376.04,
+      "after": 9658.53
+    }
+  },
+  "short_call_open": {
+    "date": "2026-12-18",
+    "contract": "IQQ 08/31/2027 25.000 Call",
+    "side": "SELL (open assumed; screenshot does not say open/close)",
+    "contracts": 1,
+    "multiplier": 100,
+    "price": 0.8,
+    "credit_usd": 80.0,
+    "added_to_cash_usd": true,
+    "options_array": "unchanged",
+    "accounting": "权利金 $80 计入台账现金与 Day 148 盈亏；期权不计入总资产盯市。未写入 holdings.json options[]：options.js 期权页按 o.symbol 原样显示代码，写入会公开显示 IQQ，违反「可见文本只显示 QQQ」规则；沿用 12/15 买入 QQQ Call、12/16 SPY 组合只记现金的先例。若日后用户确认这是平仓或要求展示，再调整。"
+  },
+  "other_ishares": {
+    "date": "2026-12-18",
+    "label": "Other — ISHARES TR",
+    "amount_usd": 12.23,
+    "added_to_cash_usd": true,
+    "note": "iShares 分配/其他现金入账，计入 Day 148 现金与盈亏"
+  },
+  "unchanged": {
+    "qqq_shares": 24.59058,
+    "nvda_shares": 20,
+    "sgov_dividend_card_shares": 292,
+    "options": "5 open short puts unchanged"
+  },
+  "cash_path": [
+    {
+      "date": "2026-12-17",
+      "cash_usd": 38526.99
+    },
+    {
+      "date": "2026-12-18",
+      "cash_usd": 38337.72,
+      "moves": [
+        "GOOGL -281.50",
+        "IQQ call +80.00",
+        "Other ISHARES TR +12.23"
+      ]
+    }
+  ],
+  "cash_path_text": "38526.99 - 281.50 + 80.00 + 12.23 = 38337.72 (12/18)",
+  "previous_settlement": {
+    "day": 148,
+    "close_date": "2026-12-18",
+    "total_usd": 150860.4,
+    "cash_usd": 38526.99,
+    "stock_mv_usd": 112333.41,
+    "pnl_usd": 2922.91,
+    "checkin_pnl": 2923
+  },
+  "revised_settlements": [
+    {
+      "day": 148,
+      "close_date": "2026-12-18",
+      "posting_date": "2026-12-19",
+      "stock_mv_usd": 112615.9,
+      "total_usd": 150953.62,
+      "cash_usd": 38337.72,
+      "pnl_usd": 3016.13,
+      "checkin_pnl": 3016,
+      "prior_total_usd": 147937.49
+    }
+  ],
+  "weeks": {
+    "2026-W51": {
+      "pnl_usd": 11160,
+      "pct": 8.08,
+      "total_start": 138092.79,
+      "total_end": 150953.62,
+      "deposits_usd": 1700,
+      "ytd_usd": 13231,
+      "ytd_pct": 9.61
+    }
+  }
+}

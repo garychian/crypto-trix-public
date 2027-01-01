@@ -1,0 +1,33 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>行情观察室 · CryptoTrix</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/src/styles/shared.css">
+<style>
+#room{max-width:1360px;margin:auto;padding:32px 3%}#room .line,#room form{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+#room :is(button,input,textarea,select){font:inherit;font-size:14px;padding:10px 13px;color:inherit;border:1px solid var(--border-strong);background:var(--panel-2);border-radius:9px;min-width:0}
+#room button{cursor:pointer}#room button:hover,#room button.on{background:var(--accent-dim);color:var(--accent);border-color:#80672a}
+#room button.gold{background:var(--accent);color:#141414;font-weight:700}
+#room button:disabled{opacity:.55}#room h1{font-size:28px;margin-right:auto}#room input{flex:1}
+#room .grid{display:grid;grid-template-columns:1.6fr 1fr;gap:20px}
+#room :is(article,aside,dialog){background:var(--panel);padding:24px;border:1px solid var(--border-strong);border-radius:18px;min-width:0;color:var(--text)}
+#room small,#room .sub{color:var(--muted);font-size:13px}#room .line{margin:14px 0}#room #price{font-size:42px;font-weight:700}#room #plot{width:100%;height:300px;display:block}
+#room #metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;border-top:1px solid var(--border);padding:20px 0}
+#room b{display:block}#room #feed{max-height:550px;overflow:auto}#room #feed button{display:block;text-align:left;border:0;background:none;border-radius:0;border-bottom:1px solid var(--border-strong);width:100%;padding:16px 4px;font-size:16px;line-height:1.5}
+#room #feed small{display:block;margin-bottom:6px}
+#room dialog{margin:auto;width:min(700px,96vw);max-height:88vh;line-height:1.7}
+#room dialog::backdrop{background:#000a}#room textarea{width:100%;height:160px}#room #original{color:var(--accent)}#room p{margin:14px 0}
+@media(max-width:930px){#room .grid{grid-template-columns:1fr}#room form{width:100%}#room :is(article,aside){padding:15px}#room #metrics{grid-template-columns:repeat(2,1fr)}#room #plot{height:230px}}
+</style></head><body><header data-site-nav></header><main id="room">
+<div class="line"><h1>行情观察室</h1><a href="/api/studio" style="color:var(--accent)">私人观察室 ↗</a><form id="search"><input id="code" required maxlength="14" aria-label="股票代码" placeholder="美股 NVDA 或港股 0700.HK"><button class="gold">查询</button></form><button id="save">↓ 导出 Excel</button></div>
+<div class="line" id="quick"></div>
+<div class="grid"><article>
+<div class="line"><h2 id="name"></h2><small id="symbol"></small><button id="refresh" style="margin-left:auto">刷新</button></div>
+<div class="line"><span id="price">—</span><b id="delta"></b></div><small id="stamp"></small>
+<div class="line" id="ranges"></div><canvas id="plot" aria-label="历史价格曲线"></canvas><div id="metrics"></div>
+<small>Yahoo Finance · 报价可能延迟 · 日线按交易日期，日内时间按本地时区显示</small></article>
+<aside><h2>新闻与研究</h2><div class="line" id="providers"></div><div class="line" id="channels"></div>
+<form id="filter"><input id="term" placeholder="筛选当前栏目 · 英文关键词" aria-label="筛选文章"><button>筛选</button></form>
+<p class="sub" id="status" role="status"></p><div id="feed"></div></aside></div>
+<dialog id="reader"><div class="line"><small id="meta" style="margin-right:auto"></small><button id="close">关闭 ×</button></div>
+<h2 id="headline"></h2><p id="summary"></p><a id="original" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+<p class="sub">仅展示来源公开提供的摘要，原站可能要求订阅。</p></dialog></main>
+<script type="module" src="/src/market.js"></script></body></html>

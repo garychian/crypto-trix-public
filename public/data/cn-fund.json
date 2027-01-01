@@ -1,0 +1,114 @@
+{
+  "as_of": "2027-01-01",
+  "currency": "CNY",
+  "unit": "万元",
+  "title": "A股基金",
+  "subtitle": "人民币国内配置 · 资产配置快照",
+  "total_wan": 102.26,
+  "note": "配置快照（非实时行情）· 数据来自仓库 cn-fund.json · #NFA",
+  "categories": [
+    {
+      "name": "固收",
+      "amount_wan": 41.11,
+      "weight_pct": 40.2
+    },
+    {
+      "name": "A股",
+      "amount_wan": 37.26,
+      "weight_pct": 36.44
+    },
+    {
+      "name": "海外",
+      "amount_wan": 15.12,
+      "weight_pct": 14.79
+    },
+    {
+      "name": "港股",
+      "amount_wan": 5.59,
+      "weight_pct": 5.47
+    },
+    {
+      "name": "商品",
+      "amount_wan": 3.18,
+      "weight_pct": 3.11
+    }
+  ],
+  "holdings": [
+    {
+      "name": "债券",
+      "amount_wan": 41.11,
+      "weight_pct": 40.2,
+      "category": "固收"
+    },
+    {
+      "name": "黄金",
+      "amount_wan": 3.18,
+      "weight_pct": 3.11,
+      "category": "商品"
+    },
+    {
+      "name": "红利低波",
+      "amount_wan": 21.74,
+      "weight_pct": 21.26,
+      "category": "A股"
+    },
+    {
+      "name": "标普500",
+      "amount_wan": 5.49,
+      "weight_pct": 5.37,
+      "category": "海外"
+    },
+    {
+      "name": "纳指100",
+      "amount_wan": 9.63,
+      "weight_pct": 9.42,
+      "category": "海外"
+    },
+    {
+      "name": "中证A500",
+      "amount_wan": 8.91,
+      "weight_pct": 8.71,
+      "category": "A股"
+    },
+    {
+      "name": "沪深300",
+      "amount_wan": 5.51,
+      "weight_pct": 5.39,
+      "category": "A股"
+    },
+    {
+      "name": "恒生科技",
+      "amount_wan": 5.59,
+      "weight_pct": 5.47,
+      "category": "港股"
+    },
+    {
+      "name": "科创和创业板",
+      "amount_wan": 1.1,
+      "weight_pct": 1.08,
+      "category": "A股"
+    }
+  ],
+  "income": {
+    "note": "按当前配置金额 × 约定年化估算（固收 3.5%、红利低波 5%），税前，非实际到账 · #NFA",
+    "items": [
+      {
+        "name": "固收",
+        "source": "债券",
+        "amount_wan": 41.11,
+        "yield_pct": 3.5,
+        "annual_yuan": 14389
+      },
+      {
+        "name": "红利低波",
+        "source": "红利低波",
+        "amount_wan": 21.74,
+        "yield_pct": 5.0,
+        "annual_yuan": 10870
+      }
+    ],
+    "total_annual_yuan": 25259,
+    "monthly_avg_yuan": 2105,
+    "portfolio_yield_pct": 2.47
+  }
+}

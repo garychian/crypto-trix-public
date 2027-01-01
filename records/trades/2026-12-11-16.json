@@ -1,0 +1,257 @@
+{
+  "market_dates": [
+    "2026-12-11",
+    "2026-12-15",
+    "2026-12-16"
+  ],
+  "revised_closes": [
+    "2026-12-11",
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-16"
+  ],
+  "report_date_asia_shanghai": "2026-12-17",
+  "source": "用户券商 History / Order Status / Activity 截图；原始 IQQ 成交仅作内部审计，网站统一按当日官方收盘市值折成 QQQ 等值记账",
+  "fees": "No fee information provided; no fees invented",
+  "date_assumptions": {
+    "undated_block_above_dec14": "历史截图上半段无日期标题、位于 Dec 14 之上，记为 2026-12-15",
+    "spcx_second_roll_order_status": "另一张 Order Status 买回的是 04/16/27 put（即 12/15 卖出的那张），记为 2026-12-16",
+    "deposit_1700": "入金日期未知，记为 2026-12-16"
+  },
+  "excluded": [
+    "带「雪球：大道无形我有型」水印的参考图：Sold 1000 NVDA Dec17 27 120 Put @ 20.26 — 不入账"
+  ],
+  "capital": {
+    "deposits_total_before_usd": 30700,
+    "deposit": {
+      "date": "2026-12-16",
+      "amount_usd": 1700
+    },
+    "deposits_total_after_usd": 32400,
+    "capital_base_after_usd": 137723
+  },
+  "user_decisions": {
+    "tbil": "12/11 TBIL 卖款 $499.10 加入现金并计入 Day 143",
+    "sgov": "买入 SGOV 不增减 cash_usd；股息卡 252→292",
+    "nvda_shares": "正股仍 20",
+    "expiry_mismatch": "DRAM/SPCX 账本到期日与截图买回合约对不上；不编造中间展期；最终空头用截图最后卖出合约"
+  },
+  "tbil": {
+    "date": "2026-12-11",
+    "shares_sold": 10,
+    "fill": 49.91,
+    "proceeds_usd": 499.1,
+    "added_to_cash_usd": true
+  },
+  "googl_dividend_net": {
+    "date": "2026-12-14",
+    "dividend_usd": 5.28,
+    "other_usd": -4.75,
+    "net_usd": 0.53
+  },
+  "sgov": {
+    "date": "2026-12-15",
+    "shares_bought": 40,
+    "fill": 100.57,
+    "dividend_card_shares": {
+      "before": 252,
+      "after": 292
+    },
+    "cash_usd_change": 0
+  },
+  "qqq_equivalent_buys": [
+    {
+      "date": "2026-12-15",
+      "source_shares": 10,
+      "fill": 21.37,
+      "cash_out_usd": 213.7,
+      "iqq_close": 21.17,
+      "qqq_close": 626.53,
+      "formula": "10 * 21.17 / 626.53",
+      "equivalent_shares": 0.337893,
+      "qqq_shares": {
+        "before": 23.577193,
+        "after": 23.915086
+      }
+    },
+    {
+      "date": "2026-12-16",
+      "lots": [
+        {
+          "fill": 21.22,
+          "cash_out_usd": 212.2
+        },
+        {
+          "fill": 21.46,
+          "cash_out_usd": 214.6
+        }
+      ],
+      "cash_out_usd": 426.8,
+      "iqq_close": 21.58,
+      "qqq_close": 638.94,
+      "formula": "10 * 21.58 / 638.94 twice",
+      "equivalent_shares": 0.675494,
+      "qqq_shares": {
+        "before": 23.915086,
+        "after": 24.59058
+      }
+    }
+  ],
+  "dram_roll": {
+    "date": "2026-12-15",
+    "net_cash_usd": 40,
+    "buy_to_close": {
+      "contract": "DRAM 03/19/27 50 Put",
+      "price": 12.85,
+      "debit_usd": 1285
+    },
+    "sell_to_open": {
+      "contract": "DRAM 04/16/27 50 Put",
+      "price": 13.25,
+      "credit_usd": 1325
+    },
+    "ledger_before": {
+      "expiry": "2027-02-19",
+      "premium": 1058
+    },
+    "options_after": {
+      "expiry": "2027-04-16",
+      "premium": 1325
+    }
+  },
+  "spcx_rolls": [
+    {
+      "date": "2026-12-15",
+      "net_cash_usd": 76,
+      "sell_to_open_premium_usd": 285,
+      "options_after_this_roll": {
+        "expiry": "2027-04-16",
+        "premium": 285
+      },
+      "ledger_before": {
+        "expiry": "2027-01-15",
+        "premium": 719
+      }
+    },
+    {
+      "date": "2026-12-16",
+      "net_cash_usd": 178,
+      "open_premium_unit_price": null,
+      "options_after": {
+        "expiry": "2027-06-17",
+        "premium": 285
+      },
+      "premium_note": "第二次展期只给净收入 $1.78；保留展期前权利金 $285"
+    }
+  ],
+  "nvda_put_open": {
+    "date": "2026-12-16",
+    "contract": "NVDA 12/17/27 120 Put",
+    "credit_usd": 2300
+  },
+  "cash_only_options": [
+    {
+      "date": "2026-12-15",
+      "note": "QQQ 12/18/26 785 Call @ $0.01 = -$1; not in options[]"
+    },
+    {
+      "date": "2026-12-16",
+      "note": "SPY 825/820 call combo net -$1; cash only"
+    }
+  ],
+  "cash_path_text": "34375.86 + 499.10 = 34874.96 (12/11) + 0.53 = 34875.49 (12/14) + 40 - 213.70 - 1 + 76 = 34776.79 (12/15) - 212.20 - 214.60 + 2300 + 178 - 1 + 1700 = 38526.99 (12/16)",
+  "cash_path": [
+    {
+      "date": "2026-12-10",
+      "cash_usd": 34375.86
+    },
+    {
+      "date": "2026-12-11",
+      "cash_usd": 34874.96,
+      "moves": [
+        "TBIL +499.10"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "cash_usd": 34875.49,
+      "moves": [
+        "GOOGL net +0.53"
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "cash_usd": 34776.79,
+      "moves": [
+        "DRAM +40",
+        "IQQ -213.70",
+        "QQQ call -1",
+        "SGOV +0",
+        "SPCX +76"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "cash_usd": 38526.99,
+      "moves": [
+        "IQQ -426.80",
+        "NVDA put +2300",
+        "SPCX +178",
+        "SPY -1",
+        "deposit +1700"
+      ]
+    }
+  ],
+  "revised_settlements": [
+    {
+      "day": 143,
+      "close_date": "2026-12-11",
+      "posting_date": "2026-12-12",
+      "total_usd": 138092.79,
+      "cash_usd": 34874.96,
+      "pnl_usd": 1327.15,
+      "checkin_pnl": 1327
+    },
+    {
+      "day": 144,
+      "close_date": "2026-12-14",
+      "posting_date": "2026-12-15",
+      "total_usd": 138481.85,
+      "cash_usd": 34875.49,
+      "pnl_usd": 389.06,
+      "checkin_pnl": 389
+    },
+    {
+      "day": 145,
+      "close_date": "2026-12-15",
+      "posting_date": "2026-12-16",
+      "total_usd": 138450.23,
+      "cash_usd": 34776.79,
+      "pnl_usd": -31.62,
+      "checkin_pnl": -32
+    },
+    {
+      "day": 146,
+      "close_date": "2026-12-16",
+      "posting_date": "2026-12-17",
+      "total_usd": 143463.27,
+      "cash_usd": 38526.99,
+      "pnl_usd": 3313.04,
+      "checkin_pnl": 3313,
+      "deposit_usd": 1700
+    }
+  ],
+  "weeks": {
+    "2026-W50": {
+      "pnl_usd": -5579,
+      "total_end": 138092.79
+    },
+    "2026-W51": {
+      "pnl_usd": 3670,
+      "total_start": 138092.79,
+      "total_end": 143463.27,
+      "deposits_usd": 1700,
+      "ytd_usd": 5740
+    }
+  }
+}
